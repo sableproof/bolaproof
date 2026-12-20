@@ -13,10 +13,17 @@ Owner for all remaining items: Muse unless marked ashly.
   (Dec 12 check also: domains NXDOMAIN, no exact trademark hit,
   nearest BolaWrap unrelated; not legal advice).
 - [x] Version bump 16.11.0 → 16.12.0 for the rename release.
-- [ ] GitHub repo rename sableproof/aegisops → sableproof/bolaproof
-  (old URL redirects; Pages URL becomes sableproof.github.io/bolaproof/).
+- [x] GitHub repo renamed sableproof/aegisops → sableproof/bolaproof
+  Dec 20 (old URL redirects; Pages URL sableproof.github.io/bolaproof/).
+- [ ] CI workflow files still reference old package name: push token
+  lacks `workflow` scope, so workflow edits are rejected. A minimal
+  `aegisops/` shim package keeps old CI green. Fix: ashly re-auths gh
+  with workflow scope (or edits workflows in GitHub UI), then apply
+  bolaproof names in ci/codeql/sbom, add juice-matrix workflow from
+  docs/juice-matrix-workflow.yml, delete shim.
 - [ ] Juice Shop legs B/C + stock rerun on current build — workflow
-  `.github/workflows/juice-matrix.yml` added Dec 20 (hosted runner,
+  `docs/juice-matrix-workflow.yml` prepared Dec 20 (move to
+  .github/workflows/ once workflow scope available) (hosted runner,
   md5-verified 20.5.0, pre-registered flips in matrix.py). Run it,
   read evidence, commit evidence-fixed/broken/stock-current JSON,
   update MATRIX.md/RESULTS.md/README counts only with proven numbers.
