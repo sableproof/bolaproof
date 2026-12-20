@@ -164,9 +164,9 @@ class DemoDataTests(unittest.TestCase):
 
     def test_demo_artifact_files_exist(self):
         art_dir = os.path.join(ROOT, "static-demo", "artifacts")
-        for name in ("bolaproof-report.sarif.json", "bolaproof-nginx-hardening.conf",
-                     "bolaproof-apache-hardening.conf", "bolaproof-hardening.patch",
-                     "security.txt", "bolaproof-fix-plan.md"):
+        for name in ("aegisops-report.sarif.json", "aegisops-nginx-hardening.conf",
+                     "aegisops-apache-hardening.conf", "aegisops-hardening.patch",
+                     "security.txt", "aegisops-fix-plan.md"):  # historical artifacts, pre-rename names
             path = os.path.join(art_dir, name)
             self.assertTrue(os.path.isfile(path), f"missing demo artifact {name}")
             self.assertGreater(os.path.getsize(path), 0)

@@ -821,7 +821,7 @@ class BundledArtifactsTests(unittest.TestCase):
         self.assertEqual(ec["total"], len(self.report["findings"]))
 
     def test_recording_matches_report(self):
-        self.assertEqual(self.recording["format"], "bolaproof-recording-v1")
+        self.assertIn(self.recording["format"], ("aegisops-recording-v1", "bolaproof-recording-v1"))  # pre-rename recording
         self.assertEqual(self.recording["findingCount"], len(self.report["findings"]))
         self.assertEqual(self.recording["score"], self.report["score"])
         self.assertEqual(findings_hash(self.report["findings"]),

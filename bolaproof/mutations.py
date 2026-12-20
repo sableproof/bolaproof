@@ -36,16 +36,16 @@ def _mut_exposed(base):
 
 def _mut_reflection(base):
     out = []
-    canaries = [("script tag", "bolaproof7f3a<script>alert(1)</script>"),
-                ("attribute break", 'bolaproof7f3a" onmouseover="x'),
-                ("svg tag", "bolaproof7f3a<svg onload=x>"),
-                ("quote+svg break", 'bolaproof7f3a"><svg onload=x>')]
+    canaries = [("script tag", "aegisops7f3a<script>alert(1)</script>"),
+                ("attribute break", 'aegisops7f3a" onmouseover="x'),
+                ("svg tag", "aegisops7f3a<svg onload=x>"),
+                ("quote+svg break", 'aegisops7f3a"><svg onload=x>')]
     for name, payload in canaries:
         status, _h, body = _get(base, "/search?q=" + quote(payload))
-        breached = status == 200 and payload in body and "bolaproof7f3a" in body \
-            and "<" in payload and payload.split("bolaproof7f3a")[1][:1] in body
+        breached = status == 200 and payload in body and "aegisops7f3a" in body \
+            and "<" in payload and payload.split("aegisops7f3a")[1][:1] in body
         # Breach = the raw markup (not the escaped form) came back.
-        raw = payload.replace("bolaproof7f3a", "")
+        raw = payload.replace("aegisops7f3a", "")
         breached = status == 200 and raw in body and raw != ""
         out.append((name, breached, f"GET /search?q=… -> {status}"))
     return out

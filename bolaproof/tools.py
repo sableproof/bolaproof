@@ -106,10 +106,16 @@ def replay_active():
     return _REPLAY is not None
 
 def _replay_key(method, url, body, headers=None):
+    # Rename compat (Dec 20, 2026): probe markers changed
+    # aegisops* -> bolaproof*; normalize so pre-rename recordings
+    # still answer post-rename probes bit-for-bit.
+    def _norm(s):
+        return s.replace("bolaproof", "aegisops") if isinstance(s, str) else s
     raw = body.encode() if isinstance(body, str) else (body or b"")
-    hdrs = tuple(sorted((k.lower(), v) for k, v in (headers or {}).items()
+    raw = _norm(raw.decode("utf-8", "replace")).encode()
+    hdrs = tuple(sorted((k.lower(), _norm(v)) for k, v in (headers or {}).items()
                         if k.lower() != "user-agent"))
-    return (method, url, _hashlib.sha256(raw).hexdigest(), hdrs)
+    return (method, _norm(url), _hashlib.sha256(raw).hexdigest(), hdrs)
 
 def set_replay(exchanges):
     global _REPLAY
@@ -699,7 +705,7 @@ def check_exposed_paths(base, routes=None):
     """
     findings = []
     base = base.rstrip("/")
-    bstatus, _bh, bbody = http_get(base + "/bolaproof-nonexistent-9f3a-baseline", timeout=5)
+    bstatus, _bh, bbody = http_get(base + "/aegisops-nonexistent-9f3a-baseline", timeout=5)
     baseline_hash = _hashlib.sha256((bbody or "").encode()).hexdigest() if bstatus == 200 else None
     # v11: discovered sensitive-looking paths join the conventional list
     # (S2 lesson: /private/keys.txt is not in any hard-coded list).
@@ -1277,7 +1283,7 @@ def check_cookies(url, headers):
 
 def check_cors(url):
     findings = []
-    status, headers, _ = http_request(url, headers={"Origin": "https://bolaproof-probe.example"}, timeout=6)
+    status, headers, _ = http_request(url, headers={"Origin": "https://aegisops-probe.example"}, timeout=6)
     lower = {k.lower(): v for k, v in headers.items()}
     acao = lower.get("access-control-allow-origin", "")
     acac = lower.get("access-control-allow-credentials", "").lower() == "true"
@@ -1287,7 +1293,7 @@ def check_cors(url):
                          "evidence": "Access-Control-Allow-Origin: * + Allow-Credentials: true",
                          "why": "Any site can read authenticated responses cross-origin.",
                          "fix": "Reflect only allow-listed origins; never combine * with credentials."})
-    elif acao == "https://bolaproof-probe.example" and acac:
+    elif acao == "https://aegisops-probe.example" and acac:
         findings.append({"check": "cors", "severity": "high",
                          "title": "CORS reflects arbitrary Origin with credentials", "target": url,
                          "evidence": f"Origin reflected: {acao}",
@@ -1464,7 +1470,10 @@ def check_security_txt(base):
              "why": "A blocked or failed fetch cannot prove a security.txt is absent.",
              "fix": "Re-run from a network position the site serves normally."}]
 
-REFLECTION_CANARY = "bolaproof7f3a<probe>"
+# Canary/marker strings keep pre-rename aegisops* spelling: they are
+# internal probe identifiers baked into recorded evidence/replay
+# fixtures, not product branding (rename Dec 20, 2026).
+REFLECTION_CANARY = "aegisops7f3a<probe>"
 
 def check_reflection(base):
     findings = []
@@ -1486,7 +1495,7 @@ def check_open_redirect(base):
     findings = []
     base = base.rstrip("/")
     for path in ("/redirect?next=", "/redirect?url=", "/login?next="):
-        status, headers, _ = http_request(base + path + "https://example.com/bolaproof-probe",
+        status, headers, _ = http_request(base + path + "https://example.com/aegisops-probe",
                                           timeout=5, follow_redirects=False)
         loc = headers.get("Location", "") or headers.get("location", "")
         if status in (301, 302, 303, 307, 308) and "example.com" in loc:
@@ -1558,7 +1567,7 @@ def http_send(url, method="POST", data=None, headers=None, timeout=8):
         _record(method, url, hdrs, body or b"", 0, {}, f"error: {e}")
         return 0, {}, f"error: {e}"
 
-POISON_HOST = "bolaproof-poison.example"
+POISON_HOST = "aegisops-poison.example"
 
 def check_cache_key(base):
     """Unkeyed-header reflection + missing Vary on cacheable responses.
@@ -1823,7 +1832,7 @@ def check_idempotency_race(base):
                  "fix": "Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest."}]
     return []
 
-SSRF_CANARY = "BOLAPROOF-INTERNAL-CANARY"
+SSRF_CANARY = "AEGISOPS-INTERNAL-CANARY"
 
 def check_ssrf_surface(base):
     """SSRF guard probe: URL-fetch endpoints must refuse internal targets.
@@ -1862,7 +1871,7 @@ def check_template_injection(base):
     findings = []
     base = base.rstrip("/")
     from urllib.parse import quote
-    _bs, _bh, baseline = http_get(base + "/greet?name=bolaproof-baseline", timeout=5)
+    _bs, _bh, baseline = http_get(base + "/greet?name=aegisops-baseline", timeout=5)
     for open_tok, close_tok in (("{{", "}}"), ("${", "}")):
         p49 = f"{open_tok}7*7{close_tok}"
         p64 = f"{open_tok}8*8{close_tok}"
@@ -1904,7 +1913,7 @@ def check_sibling_sweep(base):
                                  "why": "The fix covered one spelling of the route; sibling spellings reach the same privileged surface.",
                                  "fix": "Canonicalize paths before authorization and guard the route family, not one literal string; retest siblings."})
                 break
-    s, headers, _ = http_request(base + "/go?next=//example.com/bolaproof-probe",
+    s, headers, _ = http_request(base + "/go?next=//example.com/aegisops-probe",
                                  timeout=5, follow_redirects=False)
     loc = headers.get("Location", "") or headers.get("location", "")
     # Parse the Location: a relative path merely containing the string
@@ -1955,13 +1964,13 @@ def check_jwt_none(base):
     """
     base = base.rstrip("/")
     attack = _b64url({"alg": "none", "typ": "JWT"}) + "." + \
-        _b64url({"sub": "bolaproof-probe", "role": "admin"}) + "."
+        _b64url({"sub": "aegisops-probe", "role": "admin"}) + "."
     status, _, body = http_request(base + "/api/profile",
                                    headers={"Authorization": f"Bearer {attack}"}, timeout=5)
     if status != 200 or not _jwt_admin_markers(body):
         return []
     control = _b64url({"alg": "none", "typ": "JWT"}) + "." + \
-        _b64url({"sub": "bolaproof-probe", "role": "user"}) + "."
+        _b64url({"sub": "aegisops-probe", "role": "user"}) + "."
     cstatus, _ch, cbody = http_request(base + "/api/profile",
                                        headers={"Authorization": f"Bearer {control}"}, timeout=5)
     if cstatus == 200 and _jwt_admin_markers(cbody):
@@ -1993,9 +2002,9 @@ def check_jwt_kid(base):
     """
     base = base.rstrip("/")
     endpoint = base + "/api/profile2"
-    payload = {"sub": "bolaproof-probe", "role": "admin"}
+    payload = {"sub": "aegisops-probe", "role": "admin"}
     control = _jwt_hs256({"alg": "HS256", "typ": "JWT", "kid": "key1"},
-                         payload, b"bolaproof-wrong-key")
+                         payload, b"aegisops-wrong-key")
     cstatus, _ch, _cb = http_request(endpoint,
                                      headers={"Authorization": f"Bearer {control}"},
                                      timeout=5)
@@ -2028,8 +2037,8 @@ def check_user_enumeration(base, auth=None):
     base = base.rstrip("/")
     auth = auth or {}
     login_path = auth.get("login_path", "/login")
-    unknown_user = "bolaproof-nonexistent-user"
-    wrong = "bolaproof-wrong-password-probe"
+    unknown_user = "aegisops-nonexistent-user"
+    wrong = "aegisops-wrong-password-probe"
     # Known-user candidates: the configured test account when auth is
     # provided; otherwise a short list of common usernames (one attempt
     # each — enumeration probing, not credential stuffing).
@@ -2104,7 +2113,7 @@ def check_https_redirect(url):
     status, headers, _body = http_request(http_url, timeout=6, follow_redirects=False)
     return evaluate_https_redirect(status, headers, url)
 
-TRAVERSAL_CANARY = "BOLAPROOF-TRAVERSAL-CANARY"
+TRAVERSAL_CANARY = "AEGISOPS-TRAVERSAL-CANARY"
 
 def check_path_traversal(base):
     """Path traversal: file endpoints must not escape the public root."""
@@ -2142,7 +2151,7 @@ def check_mass_assignment(base):
     evidence says persistence is unverified.
     """
     base = base.rstrip("/")
-    payload = json.dumps({"name": "bolaproof-probe", "role": "admin", "is_admin": True})
+    payload = json.dumps({"name": "aegisops-probe", "role": "admin", "is_admin": True})
     status, _, body = http_send(base + "/api/profile/update", method="POST",
                                 data=payload,
                                 headers={"Content-Type": "application/json"}, timeout=5)
@@ -2165,7 +2174,7 @@ def check_mass_assignment(base):
              "why": "Binding request fields straight onto the user record lets any user self-promote to admin — privilege escalation without an exploit chain.",
              "fix": "Bind only an explicit allowlist of fields per endpoint (e.g. name); set role/is_admin exclusively through admin-only paths."}]
 
-OBJECT_INJECTION_CANARY = "BOLAPROOF-OBJECT-INJECTION-CANARY"
+OBJECT_INJECTION_CANARY = "AEGISOPS-OBJECT-INJECTION-CANARY"
 
 def check_object_injection(base):
     """Object-injection surface: serialized object payloads must be refused.
@@ -2222,7 +2231,7 @@ def check_graphql_introspection(base):
                  "fix": "Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients."}]
     return []
 
-RESET_POISON_HOST = "bolaproof-poison.example"
+RESET_POISON_HOST = "aegisops-poison.example"
 
 def check_reset_host_poisoning(base):
     """Password-reset links must use the canonical host, never request headers."""
@@ -2598,7 +2607,7 @@ def check_authz_boundary(base, auth):
 def check_auth_lockout(base, auth):
     """Login rate limiting: repeated failures must trigger throttling."""
     base = base.rstrip("/")
-    probe_user = auth.get("lockout_probe_user", "bolaproof-lockout-probe")
+    probe_user = auth.get("lockout_probe_user", "aegisops-lockout-probe")
     statuses = []
     for _ in range(6):
         status, _h, _b = _login(base, auth, probe_user, "wrong-password-probe")
@@ -2878,10 +2887,10 @@ def check_sqli(base, routes=None):
                     seen.add(key)
                     candidates.append(key)
     for path, param in candidates[:24]:
-        s0, _h0, baseline = http_get(_param_url(base, path, param, "bolaproof1"), timeout=5)
+        s0, _h0, baseline = http_get(_param_url(base, path, param, "aegisops1"), timeout=5)
         if s0 == 0:
             continue
-        _s1, _h1, quote_body = http_get(_param_url(base, path, param, "bolaproof1'"), timeout=5)
+        _s1, _h1, quote_body = http_get(_param_url(base, path, param, "aegisops1'"), timeout=5)
         # Error leg: quote payload vs plain baseline. Numeric contexts
         # need a numeric quote ("1'") to break syntax.
         v_err = evaluate_sqli_differential(baseline, quote_body, baseline, baseline)
@@ -2999,7 +3008,7 @@ def _post_candidates(routes):
 
 def _post_form(base, path, fields, field, value):
     from urllib.parse import urlencode
-    data = {f: ("bolaproof1" if f != field else value) for f in fields}
+    data = {f: ("aegisops1" if f != field else value) for f in fields}
     if field not in data:
         data[field] = value
     return http_send(base + path, method="POST", data=urlencode(data),
@@ -3008,7 +3017,7 @@ def _post_form(base, path, fields, field, value):
 
 
 def _post_json(base, path, fields, field, value):
-    data = {f: ("bolaproof1" if f != field else value) for f in fields}
+    data = {f: ("aegisops1" if f != field else value) for f in fields}
     if field not in data:
         data[field] = value
     return http_send(base + path, method="POST", data=json.dumps(data),
@@ -3018,10 +3027,10 @@ def _post_json(base, path, fields, field, value):
 def _sqli_post_leg(post_fn, base, path, fields, field):
     """One encoding leg (form or JSON) of the POST SQLi differential.
     Returns the merged verdict dict (same shape as the GET probe)."""
-    s0, _h, baseline = post_fn(base, path, fields, field, "bolaproof1")
+    s0, _h, baseline = post_fn(base, path, fields, field, "aegisops1")
     if s0 == 0:
         return None
-    _s, _h, quote_body = post_fn(base, path, fields, field, "bolaproof1'")
+    _s, _h, quote_body = post_fn(base, path, fields, field, "aegisops1'")
     v_err = evaluate_sqli_differential(baseline, quote_body, baseline, baseline)
     if v_err["error_engine"] is None:
         _s, _h, num_quote = post_fn(base, path, fields, field, "1'")
@@ -3152,7 +3161,7 @@ def check_nosqli(base, routes=None):
     user_fields = ("username", "email", "user")
     for path in paths[:8]:
         for uf in user_fields:
-            wrong = {uf: "bolaproof-nope", "password": "bolaproof-nope"}
+            wrong = {uf: "aegisops-nope", "password": "aegisops-nope"}
             ws, _h, wb = http_send(base + path, method="POST", data=json.dumps(wrong),
                                    headers={"Content-Type": "application/json"}, timeout=5)
             if ws == 0 or ws == 404:
@@ -3163,7 +3172,7 @@ def check_nosqli(base, routes=None):
                 payload = {uf: op, "password": op}
                 os_, _h, ob = http_send(base + path, method="POST", data=json.dumps(payload),
                                         headers={"Content-Type": "application/json"}, timeout=5)
-                eq_payload = {uf: {"$eq": "bolaproof-nope"}, "password": {"$eq": "bolaproof-nope"}}
+                eq_payload = {uf: {"$eq": "aegisops-nope"}, "password": {"$eq": "aegisops-nope"}}
                 es, _h, eb = http_send(base + path, method="POST", data=json.dumps(eq_payload),
                                        headers={"Content-Type": "application/json"}, timeout=5)
                 v = evaluate_nosqli_differential(ws, wb, os_, ob, es, eb)
@@ -3228,7 +3237,7 @@ def check_discovered_routes(base, routes):
                     "fix": "Context-encode all reflected input; add CSP as defense-in-depth."})
             # SSTI leg (differential arithmetic, same bar as v10) — runs
             # even when reflection fired: one param can carry both sinks.
-            _bs, _bh, baseline = http_get(_param_url(base, path, param, "bolaproof-baseline"), timeout=5)
+            _bs, _bh, baseline = http_get(_param_url(base, path, param, "aegisops-baseline"), timeout=5)
             for open_tok, close_tok in (("{{", "}}"), ("${", "}")):
                 p49, p64 = f"{open_tok}7*7{close_tok}", f"{open_tok}8*8{close_tok}"
                 s1, _h1, b1 = http_get(_param_url(base, path, param, p49), timeout=5)
@@ -3247,7 +3256,7 @@ def check_discovered_routes(base, routes):
             # Open-redirect leg
             if param.lower() in REDIRECT_PARAMS:
                 s, headers, _b = http_request(
-                    _param_url(base, path, param, "https://example.com/bolaproof-probe"),
+                    _param_url(base, path, param, "https://example.com/aegisops-probe"),
                     timeout=5, follow_redirects=False)
                 loc = headers.get("Location", "") or headers.get("location", "")
                 from urllib.parse import urlparse as _up
@@ -3311,7 +3320,7 @@ def _file_content_reflected(body, control_body):
         return True
     tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9\-]{1,62}", body)
     fresh = [t for t in tokens if t not in control_tokens
-             and t.lower() not in ("bolaproof", "parsed", "v", "xml", "error",
+             and t.lower() not in ("aegisops", "parsed", "v", "xml", "error",
                                    "control", "true", "false", "ok")]
     return len(fresh) >= 2
 
@@ -3327,16 +3336,16 @@ def check_xxe(base, routes=None):
     for r in (routes or []):
         if r["method"] in ("POST", "PUT") and r["path"] not in candidates:
             candidates.append(r["path"])
-    token = "bolaproof-xxe-7f3a"
+    token = "aegisops-xxe-7f3a"
     with _XXECanary() as canary:
         canary_url = f"http://127.0.0.1:{canary.port}/{token}"
-        control = '<?xml version="1.0"?><bolaproof><v>control</v></bolaproof>'
-        external = ('<?xml version="1.0"?><!DOCTYPE bolaproof '
+        control = '<?xml version="1.0"?><aegisops><v>control</v></aegisops>'
+        external = ('<?xml version="1.0"?><!DOCTYPE aegisops '
                     f'[<!ENTITY xxe SYSTEM "{canary_url}">]>'
-                    '<bolaproof><v>&xxe;</v></bolaproof>')
-        internal = ('<?xml version="1.0"?><!DOCTYPE bolaproof '
+                    '<aegisops><v>&xxe;</v></aegisops>')
+        internal = ('<?xml version="1.0"?><!DOCTYPE aegisops '
                     f'[<!ENTITY m "{token}-expanded">]>'
-                    '<bolaproof><v>&m;</v></bolaproof>')
+                    '<aegisops><v>&m;</v></aegisops>')
         for path in candidates[:16]:
             url = base + path
             s0, _h0, b0 = http_send(url, "POST", control,
@@ -3363,9 +3372,9 @@ def check_xxe(base, routes=None):
             # the content itself is never echoed into evidence.
             file_proven = None
             for proof_file in ("/etc/hostname", "/etc/os-release"):
-                file_read = ('<?xml version="1.0"?><!DOCTYPE bolaproof '
+                file_read = ('<?xml version="1.0"?><!DOCTYPE aegisops '
                              f'[<!ENTITY xxe SYSTEM "file://{proof_file}">]>'
-                             '<bolaproof><v>&xxe;</v></bolaproof>')
+                             '<aegisops><v>&xxe;</v></aegisops>')
                 s3, _h3, b3 = http_send(url, "POST", file_read,
                                         {"Content-Type": "application/xml"}, timeout=5)
                 if (s3 == 200 and b3 and b3 != b0 and "error" not in b3.lower()
@@ -3940,7 +3949,7 @@ def check_prototype_pollution(base, routes=None):
     pre-pollution control had none."""
     findings = []
     base = base.rstrip("/")
-    marker = "bolaproof_pp_7f3a"
+    marker = "aegisops_pp_7f3a"
     candidates = list(PP_CONVENTIONAL)
     for r in (routes or []):
         if r["method"] in ("POST", "PUT", "PATCH") and r["path"] not in candidates:
@@ -3951,7 +3960,7 @@ def check_prototype_pollution(base, routes=None):
         if s0 == 0 or marker in (before or ""):
             continue
         payload = json.dumps({"__proto__": {marker: "polluted"},
-                              "bolaproof": "probe"})
+                              "aegisops": "probe"})
         s1, _h1, _b1 = http_send(url, "POST", payload,
                                  {"Content-Type": "application/json"}, timeout=5)
         if s1 == 0 or s1 == 404:
