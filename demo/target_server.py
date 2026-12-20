@@ -18,7 +18,7 @@ from urllib.parse import urlparse, parse_qs
 
 # v9 virtual file store: secret.txt lives OUTSIDE the public root.
 PUBLIC_FILES = {"public.txt": "public demo file\n"}
-TRAVERSAL_SECRET = "BOLAPROOF-TRAVERSAL-CANARY demo-secret-outside-root\n"
+TRAVERSAL_SECRET = "AEGISOPS-TRAVERSAL-CANARY demo-secret-outside-root\n"
 USERS = {}
 
 ORDERS = {
@@ -109,7 +109,7 @@ class WeakHandler(BaseHTTPRequestHandler):
             "/actuator/env": (200, b'{"propertySources":[{"name":"demo","properties":{"db.password":{"value":"demo"}}}]}'),
             "/server-status": (200, b"<h1>Apache Server Status</h1><p>demo</p>"),
             "/files/": (200, b"<title>Index of /files</title><h1>Index of /files</h1><a href='backup.sql'>backup.sql</a>"),
-            "/internal-canary": (200, b"BOLAPROOF-INTERNAL-CANARY secret=demo-internal"),
+            "/internal-canary": (200, b"AEGISOPS-INTERNAL-CANARY secret=demo-internal"),
             "/admin": (403, b"forbidden"),
             "/admin/": (200, b"<h1>Admin Console</h1><p>demo admin</p>"),
             # v10 estate additions
@@ -319,7 +319,7 @@ class WeakHandler(BaseHTTPRequestHandler):
             resp = {"imported": True}
             # Modeled gadget side effect: an AdminExport object "wakes up".
             if isinstance(parsed, dict) and parsed.get("__class__") == "AdminExport":
-                resp["wakeup"] = "BOLAPROOF-OBJECT-INJECTION-CANARY"
+                resp["wakeup"] = "AEGISOPS-OBJECT-INJECTION-CANARY"
             self._json(200, resp)
             return
         if path == "/graphql":
