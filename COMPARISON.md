@@ -19,7 +19,7 @@ accuracy numbers. That difference is structural, not cosmetic:
 | Ongoing monitoring | One-shot scan | Scheduled re-probes, posture time machine, regression alerts (closed→reopened), deploy-webhook auto-retest |
 | Reproducibility | Runs vary | Deterministic replay: seed + recorded responses reproduce the identical findings hash offline |
 | Production safety | "Run at your own risk" | Safe Mode default; Deep Mode behind ownership verification; scope allowlist, rate limits, hash-chained audit log, kill switch |
-| Test suite | Varies (field leaders: 319–322) | **1048 tests**, CI-gated, incl. detector, replay, safety, SaaS-isolation, and demo-data integrity tests |
+| Test suite | Varies (field leaders: 319–322) | **1535 tests**, CI-gated, incl. detector, replay, safety, SaaS-isolation, and demo-data integrity tests |
 | Setup | API keys, GitHub app installs | Stdlib-only Python, zero keys: `python -m aegisops.agent <url> --safe` |
 | Judge experience | Screenshots of findings | Judge Mode: 60-second walkthrough + what-if simulator + run-on-your-URL live checks |
 
@@ -34,4 +34,4 @@ findings, source-labeled.
 
 Evidence for every AegisOps cell: `BENCHMARK.md`, `EVAL-V10.md`,
 `aegisops-report-v10.json`, `verify-v10.json`, `estate-receipt.json`,
-`pr-loop-receipt.json`, `safety-receipt.json`, `tests/` (1048 tests).
+`pr-loop-receipt.json`, `safety-receipt.json`, `tests/` (1535 tests).

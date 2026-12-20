@@ -9,9 +9,15 @@ pre-run (1c7fbfd). Seeded recall n=40 done — stop expanding it
 Next, biggest lever first:
 1. Juice Shop three-build matrix legs B/C: stock DONE Dec 13;
    fixture patches ready in benchmarks/juice-shop/fixtures/;
-   Dec 16 blocked by VM file quota (~6.4k headroom vs ~10k lean
-   tree) + Mac unreachable. Run on Mac / recovered quota, then
-   matrix.py --check. Generated fix on basket cell only if green.
+   Dec 16+20 blocked by VM file quota (EDQUOT hit again Dec 20
+   during round 10 doc edits) + Mac unreachable. Claude round 10
+   #1: run legs B/C in GitHub Actions (hosted runner disk,
+   loopback sandbox, public run log) with expectations committed
+   before the run, evidence JSON only kept. Then matrix.py
+   --check. Generated fix on basket cell only if green.
+   Also Claude round 10: refusal demo clip (media gate, ashly
+   preview), public example PR chain, stop adding engine
+   semantics after hop fixes.
 2. Engine hardening leftovers: bystander third account DONE
    Dec 18 (v16.10.0, read+write agreement rule); fresh nonce per
    repeat for seeded markers, redirect-hop

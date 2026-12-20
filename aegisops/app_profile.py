@@ -37,19 +37,70 @@ Safety, unchanged from idor.py:
   Evidence is status + marker presence + body hash/length only.
 - A cell whose seed/capture is missing is not-tested with the reason
   stated, never silently dropped and never guessed.
+- Redirect hops are adjudicated, never followed blindly (round 10):
+  urllib's default handler would chase a 302 to a login page and
+  report its 200 as the object response (false suspected/clean),
+  chase a hop to a marker-bearing page without recording the chain,
+  and re-send credentials cross-origin. The engine therefore uses a
+  no-redirect transport and follows hops itself: same-origin only,
+  at most 5, loop-detected, browser method-rewrite semantics
+  (301/302/303 drop the body; 307/308 preserve it). A cross-origin,
+  looping or over-long chain is blocked — credentials never leave
+  the origin — and the cell reads not-tested, never guessed. A
+  same-origin hop to a login path with no owner marker is a denial,
+  and the full chain lands in the evidence log.
 """
 import hashlib
 import json
 import re
 import secrets
 import string
-from urllib.parse import urlparse
+import urllib.error
+import urllib.request
+from urllib.parse import urljoin, urlparse
 
 from . import authz, evidence, idor
 
 _VAR_RE = re.compile(r"\{\{(\w+)\}\}")
 _STATES = ("confirmed", "clean", "suspected", "not-tested",
            "public-exposure")
+_REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+_MAX_REDIRECT_HOPS = 5
+_LOGIN_PATH_RE = re.compile(
+    r"/(login|log-in|signin|sign-in|auth)(/|$)", re.I)
+
+
+def _no_redirect_http(method, url, headers=None, body=None, timeout=30):
+    """idor._http twin that returns 3xx instead of following it, so
+    _Runner.request can adjudicate every hop itself."""
+    data = None
+    hdrs = dict(headers or {})
+    if body is not None:
+        data = json.dumps(body).encode()
+        hdrs.setdefault("Content-Type", "application/json")
+    req = urllib.request.Request(url, data=data, headers=hdrs,
+                                 method=method)
+
+    class _NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            return (resp.status, dict(resp.headers),
+                    resp.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        return (e.code, dict(e.headers or {}),
+                e.read().decode("utf-8", "replace"))
+    except Exception as e:  # inconclusive, not a finding
+        return 0, {}, f"{type(e).__name__}: {e}"
+
+
+def _origin(url):
+    parsed = urlparse(url)
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    return (parsed.scheme.lower(), (parsed.hostname or "").lower(), port)
 
 
 class ProfileError(ValueError):
@@ -157,7 +208,7 @@ class _Runner:
         self.profile = profile
         self.base = profile["base_url"].rstrip("/")
         self.transport = transport or (
-            lambda method, url, headers, body: idor._http(
+            lambda method, url, headers, body: _no_redirect_http(
                 method, url, headers=headers, body=body, timeout=30))
         self.variables = {}
         self.tokens = {}
@@ -165,24 +216,85 @@ class _Runner:
         self.log = []
 
     def request(self, role, method, path, body=None, marker=None):
-        headers = {}
-        if self.tokens.get(role):
-            headers["Authorization"] = "Bearer " + self.tokens[role]
-        if self.cookies.get(role):
-            headers["Cookie"] = self.cookies[role]
-        status, _h, text = self.transport(
-            method, self.base + path, headers, body)
-        self._last_headers = _h or {}
-        entry = {
-            "role": role, "method": method, "path": path,
-            "status": status,
-            "body_sha256": hashlib.sha256(
-                (text or "").encode()).hexdigest()[:16],
-            "body_len": len(text or ""),
-        }
-        if marker is not None:
-            entry["marker_present"] = bool(marker) and marker in (text or "")
-        self.log.append(entry)
+        """One logical request; redirect hops followed manually under
+        the round-10 rules in the module docstring. The returned
+        entry is the final hop, carrying redirect_chain (same-origin
+        hops taken) and redirect_blocked (why a hop was refused)."""
+        chain = []
+        visited = set()
+        marker_in_hop = False
+        cur_method, cur_path, cur_body = method, path, body
+        while True:
+            headers = {}
+            if self.tokens.get(role):
+                headers["Authorization"] = "Bearer " + self.tokens[role]
+            if self.cookies.get(role):
+                headers["Cookie"] = self.cookies[role]
+            status, resp_headers, text = self.transport(
+                cur_method, self.base + cur_path, headers, cur_body)
+            resp_headers = resp_headers or {}
+            self._last_headers = resp_headers
+            raw_cookie = (resp_headers.get("Set-Cookie")
+                          or resp_headers.get("set-cookie") or "")
+            if raw_cookie and role != "anonymous":
+                self.cookies[role] = raw_cookie.split(";")[0]
+            entry = {
+                "role": role, "method": cur_method, "path": cur_path,
+                "status": status,
+                "body_sha256": hashlib.sha256(
+                    (text or "").encode()).hexdigest()[:16],
+                "body_len": len(text or ""),
+            }
+            if marker is not None:
+                entry["marker_present"] = bool(marker) \
+                    and marker in (text or "")
+            self.log.append(entry)
+            location = (resp_headers.get("Location")
+                        or resp_headers.get("location") or "")
+            if status in _REDIRECT_STATUSES and marker and (
+                    marker in (text or "") or marker in location):
+                # A following client hides this: owner data in a 3xx
+                # body or Location query is a leak at the hop itself.
+                marker_in_hop = True
+                entry["marker_in_hop"] = True
+            if status not in _REDIRECT_STATUSES or not location:
+                entry["redirect_chain"] = chain
+                if marker_in_hop:
+                    entry["marker_in_hop"] = True
+                break
+            target = urljoin(self.base + cur_path, location)
+            if _origin(target) != _origin(self.base):
+                # Credentials never leave the origin; the verdict
+                # would require following, so it is not guessed.
+                entry["redirect_chain"] = chain
+                entry["redirect_blocked"] = (
+                    f"cross-origin hop to {_origin(target)[1]} refused")
+                break
+            parsed = urlparse(target)
+            next_path = parsed.path or "/"
+            if parsed.query:
+                next_path += "?" + parsed.query
+            next_method, next_body = cur_method, cur_body
+            if status == 303 and cur_method.upper() != "HEAD":
+                next_method, next_body = "GET", None
+            elif status in (301, 302) and cur_method.upper() == "POST":
+                next_method, next_body = "GET", None
+            if len(chain) >= _MAX_REDIRECT_HOPS:
+                entry["redirect_chain"] = chain
+                entry["redirect_blocked"] = (
+                    f"hop limit {_MAX_REDIRECT_HOPS} exceeded")
+                break
+            cookie_state = self.cookies.get(role, "")
+            if (next_method, next_path, cookie_state) in visited:
+                entry["redirect_chain"] = chain
+                entry["redirect_blocked"] = (
+                    f"redirect loop at {next_path}")
+                break
+            visited.add((cur_method, cur_path, cookie_state))
+            entry["redirect_to"] = next_path
+            chain.append({"status": status, "to": next_path})
+            cur_method, cur_path, cur_body = \
+                next_method, next_path, next_body
         try:
             payload = json.loads(text or "{}")
         except Exception:
@@ -232,7 +344,7 @@ class _Runner:
                           or self._last_headers.get("set-cookie") or "")
             if raw_cookie:
                 self.cookies[role] = raw_cookie.split(";")[0]
-            elif auth.get("cookie_name"):
+            elif auth.get("cookie_name") and role not in self.cookies:
                 # Some apps (Juice Shop) set the session cookie in the
                 # frontend from the login token; whoami reads the
                 # cookie, not the Authorization header.
@@ -313,6 +425,21 @@ class _Runner:
         return ok, (f"attacker positive control {path} -> {status}, "
                     f"marker={self._marker_present(probe, text, payload)}")
 
+    def _session_live(self, role):
+        """Liveness canary (Claude round 10): a 302 -> /login is a
+        denial only if the session was provably alive immediately
+        before; an expired session produces the same redirect and
+        must read not-tested, never clean. No whoami declared in
+        the profile = liveness unprovable = False."""
+        whoami = (self.profile.get("auth") or {}).get("whoami")
+        if not whoami:
+            return False
+        status, _t, _p, entry = self.request(
+            role, whoami.get("method", "GET"), whoami["path"])
+        chain = entry.get("redirect_chain") or []
+        return status in (200, 201) and not any(
+            _LOGIN_PATH_RE.search(h["to"].split("?")[0]) for h in chain)
+
     def run_read_cell(self, cell):
         path = _render(cell["path"], self.variables)
         substring, _j, _e = self._marker(cell)
@@ -330,48 +457,94 @@ class _Runner:
                                   "denial would prove nothing: "
                                   + control_why)
         def attempt(role):
-            status, text, payload, _ = self.request(
+            live = self._session_live(role) \
+                if role in ("attacker", "bystander") else None
+            status, text, payload, entry = self.request(
                 role, cell["method"], path, marker=substring or None)
-            return status, self._marker_present(cell, text, payload)
+            entry["session_live_before"] = live
+            leaked = self._marker_present(cell, text, payload) \
+                or bool(entry.get("marker_in_hop"))
+            return status, leaked, entry
 
-        a_status, leaked = attempt("attacker")
+        def chain_note(entry):
+            chain = entry.get("redirect_chain") or []
+            if not chain:
+                return ""
+            hops = " -> ".join(h["to"] for h in chain)
+            return f" (via redirect hop(s): {hops})"
+
+        a_status, leaked, a_entry = attempt("attacker")
         if a_status in (200, 201) and leaked:
             # Public-by-design guard: if an unauthenticated client also
             # sees the owner marker, this is public exposure, not BOLA.
-            n_status, n_leaked = attempt("anonymous")
+            n_status, n_leaked, _n_entry = attempt("anonymous")
             if n_status in (200, 201) and n_leaked:
                 return "public-exposure", (
                     f"owner control ok; attacker and ANONYMOUS both see "
                     f"owner marker at {path}; public-by-design exposure, "
                     "not BOLA")
-            b_status, b_leaked = attempt("bystander")
+            b_status, b_leaked, b_entry = attempt("bystander")
             if b_status in (200, 201) and b_leaked:
                 return "confirmed", (
                     f"owner control ok; attacker AND bystander (two "
                     f"unrelated non-owners) {cell['method']} {path} -> "
-                    f"{a_status}/{b_status} with owner marker; "
+                    f"{a_status}/{b_status} with owner marker"
+                    f"{chain_note(a_entry)}; "
                     f"anonymous blocked ({n_status})")
             return "suspected", (
                 f"attacker sees owner marker at {path} but bystander "
                 f"does not (-> {b_status}); possible explicit share/"
                 "grant to the attacker account; adjudicate, not BOLA "
                 "on this evidence")
-        b_status, b_leaked = attempt("bystander")
+        b_status, b_leaked, b_entry = attempt("bystander")
         if b_status in (200, 201) and b_leaked:
             return "suspected", (
                 f"bystander sees owner marker at {path} but attacker "
                 f"does not (-> {a_status}); non-owners disagree "
                 "(attacker-specific block or flake); adjudicate")
         clean_statuses = {401, 403, 404} | set(cell.get("clean_statuses") or [])
-        def denied(status, leaked_flag):
-            return status in clean_statuses or (
-                status in (200, 201) and not leaked_flag
-                and cell.get("kind") == "isolation")
-        if denied(a_status, leaked) and denied(b_status, b_leaked):
+        def denied(status, leaked_flag, entry):
+            if leaked_flag:
+                return False  # incl. marker leaked at a hop itself
+            if entry.get("redirect_blocked"):
+                return False  # unknown beyond the hop; never clean
+            if status in clean_statuses:
+                return True
+            # 302 -> /login (200, no marker) is a denial ONLY with a
+            # live-session canary immediately before it; otherwise
+            # it is indistinguishable from an expired session.
+            chain = entry.get("redirect_chain") or []
+            if chain and entry.get("session_live_before") and any(
+                    _LOGIN_PATH_RE.search(h["to"].split("?")[0])
+                    for h in chain):
+                return True
+            return (status in (200, 201) and not leaked_flag
+                    and cell.get("kind") == "isolation")
+        if denied(a_status, leaked, a_entry) \
+                and denied(b_status, b_leaked, b_entry):
             return "clean", (
-                f"owner control ok; attacker -> {a_status} and "
-                f"bystander -> {b_status}, owner marker absent for "
-                "both non-owners")
+                f"owner control ok; attacker -> {a_status}"
+                f"{chain_note(a_entry)} and "
+                f"bystander -> {b_status}{chain_note(b_entry)}, "
+                "owner marker absent for both non-owners")
+        def login_hop(entry):
+            return any(_LOGIN_PATH_RE.search(h["to"].split("?")[0])
+                       for h in entry.get("redirect_chain") or [])
+        if (login_hop(a_entry) and not a_entry.get("session_live_before")) \
+                or (login_hop(b_entry)
+                    and not b_entry.get("session_live_before")):
+            return "not-tested", (
+                "session-state-ambiguous: non-owner redirected to "
+                "login without a live-session canary immediately "
+                "before; expired session and authorization denial "
+                "are indistinguishable here")
+        blocked = [e["redirect_blocked"] for e in (a_entry, b_entry)
+                   if e.get("redirect_blocked")]
+        if blocked:
+            return "not-tested", (
+                f"redirect hop blocked ({'; '.join(blocked)}); "
+                "verdict would require following it with credentials, "
+                "so it is not guessed")
         if a_status in (200, 201) or b_status in (200, 201):
             return "suspected", (
                 f"non-owner success without owner marker (attacker "
@@ -412,7 +585,15 @@ class _Runner:
         def write_as(role, canary):
             variables = {**self.variables, "canary": canary}
             body = _render(write["body"], variables)
-            return self.request(role, cell["method"], path, body=body)[0]
+            status, _t, _p, entry = self.request(
+                role, cell["method"], path, body=body)
+            self._last_write_entry = entry
+            return status
+
+        def write_hopped():
+            entry = getattr(self, "_last_write_entry", {}) or {}
+            return bool(entry.get("redirect_chain")
+                        or entry.get("redirect_blocked"))
 
         s0, original = owner_state()
         if s0 not in (200, 201) or original is None:
@@ -424,6 +605,12 @@ class _Runner:
             return "not-tested", ("snapshot unstable across no-op re-read; "
                                   "background mutation suspected")
         c_status = write_as("owner", owner_canary)
+        if write_hopped():
+            write_as("owner", original)
+            return "not-tested", (
+                "owner control write crossed a redirect hop; the "
+                "hop target is outside the pre-registered resource, "
+                "so no state verdict is guessed")
         _s, after_control = owner_state()
         if c_status not in (200, 201, 204) or after_control != owner_canary:
             write_as("owner", original)
@@ -434,14 +621,25 @@ class _Runner:
 
         def non_owner_attempt(role, canary):
             status = write_as(role, canary)
+            hopped = write_hopped()
             _s, after = owner_state()
             changed = after == canary
             write_as("owner", original)  # restore before next attempt
-            return status, changed
+            return status, changed, hopped
 
-        a_status, a_changed = non_owner_attempt("attacker", attack_canary)
-        b_status, b_changed = non_owner_attempt(
+        a_status, a_changed, a_hopped = non_owner_attempt(
+            "attacker", attack_canary)
+        b_status, b_changed, b_hopped = non_owner_attempt(
             "bystander", bystander_canary)
+        if a_hopped or b_hopped:
+            write_as("owner", original)
+            _s, after_restore = owner_state()
+            return "not-tested", (
+                "non-owner write crossed a redirect hop; a 307/308 "
+                "can replay the write at a second URL outside the "
+                "pre-registered resource set, so no state verdict "
+                f"is guessed (restore verified="
+                f"{after_restore == original})")
         r_status = write_as("owner", original)
         _s, after_restore = owner_state()
         restored = after_restore == original
@@ -530,6 +728,16 @@ def _reason_code(state, why):
         return "two-nonowners-agree-denied"
     if state == "public-exposure":
         return "anonymous-visible"
+    if state == "not-tested" and "session-state-ambiguous" in why:
+        return "session-state-ambiguous"
+    if state == "not-tested" and "cross-origin hop" in why:
+        return "redirect-cross-origin"
+    if state == "not-tested" and "redirect loop" in why:
+        return "redirect-loop"
+    if state == "not-tested" and "hop limit" in why:
+        return "redirect-hop-limit"
+    if state == "not-tested" and "redirect hop blocked" in why:
+        return "redirect-blocked"
     if state == "not-tested":
         return "not-tested"
     if "explicit share" in why:

@@ -1,5 +1,43 @@
 # Changelog
 
+## v16.11.0 (Dec 20, 2026) — redirect-hop adjudication (round 10)
+
+- Profile engine no longer follows redirects blindly. The default
+  transport returns 3xx and the runner adjudicates every hop:
+  same-origin only, at most 5 hops, loop-detected, browser
+  method-rewrite semantics (301/302/303 drop the body, 307/308
+  preserve it), hop Set-Cookie captured into the role jar.
+  Cross-origin, looping or over-long chains are blocked —
+  credentials never leave the origin — and the cell reads
+  not-tested with reason code `redirect-blocked`, never guessed.
+  A same-origin 302 -> /login with no owner marker is a denial
+  (previously the login page's 200 read as success-without-marker,
+  and as clean on isolation cells); a leak reached via a hop
+  confirms with the chain in the evidence log.
+- Why: backlog item 2 (engine hardening). Blind following was a
+  false-verdict and credential-leak shape on real apps with
+  session redirects — exactly the apps the profile engine targets.
+- Claude round 10 review applied same session (verified in code
+  first): login-hop denial now requires a live-session whoami
+  canary immediately before the attempt, else not-tested with
+  reason `session-state-ambiguous` (expired session != denial);
+  marker scanned in intermediate 3xx bodies and Location headers
+  (a leak at the hop itself); write cells crossing any redirect
+  hop abort to not-tested (307/308 replay outside the registered
+  resource); distinct reason codes redirect-cross-origin / -loop /
+  -hop-limit; origin-trick tests (//evil, userinfo@evil,
+  localhost-vs-127.0.0.1); method x status rewrite matrix pinned;
+  real-loopback honeypot test proving cross-origin hops receive
+  zero requests. Deferred with reasons: Juice Shop legs B/C via
+  GitHub Actions (Claude's #1 — next session, needs workflow +
+  pre-registered expectations committed before the run), refusal
+  demo clip (media gate: ashly preview approval), rename decision
+  (ashly's call, backlog item 3).
+- 14 new tests. No benchmark number
+  changes: Juice Shop legs B/C of the three-build matrix remain
+  NOT RUN (VM file quota / Mac unreachable, unchanged Dec 20) and
+  the Dec 13 counts predate both the bystander rule and this one.
+
 ## v16.10.0 (Dec 18, 2026) — bystander third account (round 9)
 
 - Profile confirmation engine now registers THREE accounts (owner,
