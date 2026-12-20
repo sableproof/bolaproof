@@ -803,7 +803,7 @@ class McpPackagesTests(unittest.TestCase):
 class BundledArtifactsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.load(open(os.path.join(ROOT, "docs/history/bolaproof-report-v10.json")))
+        cls.report = json.load(open(os.path.join(ROOT, "docs/history/aegisops-report-v10.json")))
         cls.recording = json.load(open(os.path.join(ROOT, "docs/history/recording-v10.json")))
         cls.verify = json.load(open(os.path.join(ROOT, "docs/history/verify-v10.json")))
         cls.estate = json.load(open(os.path.join(ROOT, "docs/history/estate-receipt.json")))
