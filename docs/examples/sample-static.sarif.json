@@ -5,12 +5,12 @@
   {
    "tool": {
     "driver": {
-     "name": "AegisOps",
+     "name": "BolaProof",
      "version": "9.0.0",
-     "informationUri": "https://github.com/2t2ot/aegisops",
+     "informationUri": "https://github.com/2t2ot/bolaproof",
      "rules": [
       {
-       "id": "aegisops/idor-static-candidate",
+       "id": "bolaproof/idor-static-candidate",
        "name": "idor_static_candidate",
        "shortDescription": {
         "text": "Authed object endpoint with no ownership check found statically (not confirmed)"
@@ -27,7 +27,7 @@
        "properties": {
         "tags": [
          "security",
-         "aegisops",
+         "bolaproof",
          "idor"
         ],
         "security-severity": "5.5",
@@ -44,7 +44,7 @@
    ],
    "results": [
     {
-     "ruleId": "aegisops/idor-static-candidate",
+     "ruleId": "bolaproof/idor-static-candidate",
      "level": "warning",
      "kind": "fail",
      "message": {
@@ -63,7 +63,7 @@
       }
      ],
      "partialFingerprints": {
-      "aegisops/v1": "b2efd7b1d075a0d0b8d87612e0be0108"
+      "bolaproof/v1": "b2efd7b1d075a0d0b8d87612e0be0108"
      },
      "properties": {
       "state": "suspected",
@@ -72,7 +72,7 @@
      }
     },
     {
-     "ruleId": "aegisops/idor-static-candidate",
+     "ruleId": "bolaproof/idor-static-candidate",
      "level": "warning",
      "kind": "fail",
      "message": {
@@ -91,7 +91,7 @@
       }
      ],
      "partialFingerprints": {
-      "aegisops/v1": "a3254c5bd9de0bacb86ff74b8e62fef9"
+      "bolaproof/v1": "a3254c5bd9de0bacb86ff74b8e62fef9"
      },
      "properties": {
       "state": "suspected",
@@ -100,7 +100,7 @@
      }
     },
     {
-     "ruleId": "aegisops/idor-static-candidate",
+     "ruleId": "bolaproof/idor-static-candidate",
      "level": "note",
      "kind": "fail",
      "message": {
@@ -119,7 +119,7 @@
       }
      ],
      "partialFingerprints": {
-      "aegisops/v1": "51b75c2e987783fd8f2ac58da89b0ebd"
+      "bolaproof/v1": "51b75c2e987783fd8f2ac58da89b0ebd"
      },
      "properties": {
       "state": "suppressed",

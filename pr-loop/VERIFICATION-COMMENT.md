@@ -1,4 +1,4 @@
-## AegisOps retest: ⚠️ STILL OPEN
+## BolaProof retest: ⚠️ STILL OPEN
 
 Posture: **13/100 → 100/100**
 
@@ -15,5 +15,5 @@ Posture: **13/100 → 100/100**
 - lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm
 - lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc
 
-_Automatic retest by AegisOps after deploy. Before/after proof:
+_Automatic retest by BolaProof after deploy. Before/after proof:
 scan reports + evidence bundles + sibling-mutation results._

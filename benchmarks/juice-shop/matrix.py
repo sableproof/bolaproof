@@ -3,7 +3,7 @@
 
 Builds: (A) stock 20.5.0 — DONE 13 Dec, evidence.json in this dir;
 (B) basket-fixed fork — hand-applied ownership check on the basket
-route, labelled test fixture, NOT an AegisOps-generated fix;
+route, labelled test fixture, NOT an BolaProof-generated fix;
 (C) deliberately-broken fork — ownership check removed from a cell
 that is clean on stock (address-read), labelled test fixture.
 

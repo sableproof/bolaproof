@@ -1,7 +1,7 @@
-"""AegisOps v14 tests (PR-2): SSRF/network destination policy.
+"""BolaProof v14 tests (PR-2): SSRF/network destination policy.
 
-Unit tests drive aegisops.netpolicy directly with injected resolvers;
-integration tests drive the real transport (aegisops.tools) against
+Unit tests drive bolaproof.netpolicy directly with injected resolvers;
+integration tests drive the real transport (bolaproof.tools) against
 loopback lab servers, proving the policy is wired into every request
 and every redirect hop.
 """
@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import netpolicy, tools
+from bolaproof import netpolicy, tools
 
 NP = netpolicy.NetPolicy
 PUBLIC = "93.184.216.34"

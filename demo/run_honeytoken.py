@@ -13,8 +13,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler, CANARY_KEY
-from aegisops.agent import AegisAgent
-from aegisops import tools
+from bolaproof.agent import BolaProofAgent
+from bolaproof import tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HITS = []
@@ -63,7 +63,7 @@ def main():
                         data=json.dumps({"key": CANARY_KEY}),
                         headers={"Content-Type": "application/json"}, timeout=5)
         # Agent run with canary wiring -> critical alert finding + artifact.
-        result = AegisAgent(["http://127.0.0.1:8801"],
+        result = BolaProofAgent(["http://127.0.0.1:8801"],
                             canary_log_url="http://127.0.0.1:8802/log",
                             log=lambda *_: None, seed=42).run()
         alerts = [f for f in result["findings"] if f["check"] == "honeytoken"]

@@ -1,6 +1,6 @@
-# AegisOps threat model (v14)
+# BolaProof threat model (v14)
 
-AegisOps is an active security scanner. Its threat model is unusual:
+BolaProof is an active security scanner. Its threat model is unusual:
 the product *sends attack-shaped traffic on purpose*, so the primary
 risk is that traffic going somewhere it must not, or the tool's own
 data (credentials, findings, evidence) leaking or being forged.
@@ -19,7 +19,7 @@ data (credentials, findings, evidence) leaking or being forged.
 
 ## Actors
 
-1. **Operator** — runs AegisOps against estates they own. Trusted,
+1. **Operator** — runs BolaProof against estates they own. Trusted,
    but fallible: may paste a wrong URL, reuse a token, or run deep
    mode against staging that shares infra with production.
 2. **Tenant user** — authenticated API-key holder in the hosted core.
@@ -72,8 +72,8 @@ data (credentials, findings, evidence) leaking or being forged.
 
 - **Operator with valid ownership probing their own production** —
   authorized by design; Safe Mode is the default and deep mode is
-  opt-in, but AegisOps cannot judge business risk.
-- **Host compromise** — if the machine running AegisOps is fully
+  opt-in, but BolaProof cannot judge business risk.
+- **Host compromise** — if the machine running BolaProof is fully
   compromised, in-memory credentials and keys are exposed. No
   mitigation claimed.
 - **Real-money / destructive testing** — excluded by policy; probes

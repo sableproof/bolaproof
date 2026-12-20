@@ -9,7 +9,7 @@ real-world recall claim. Local temp dirs, deleted after run.
 """
 import itertools, json, os, shutil, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from aegisops import idor
+from bolaproof import idor
 
 AUTH_NAMES = ["requireAuth", "verifyJWT", "userChecker", "validateUser",
               "isLoggedIn", "checkJwt", "protect", "authGuard",

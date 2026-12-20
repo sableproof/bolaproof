@@ -1,4 +1,4 @@
-"""AegisOps v9 evaluation harness.
+"""BolaProof v9 evaluation harness.
 
 Runs the agent against:
   * the bundled weak loopback target (full probe suite — our own target),
@@ -18,7 +18,7 @@ from collections import Counter
 from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops.agent import AegisAgent, posture_score
+from bolaproof.agent import BolaProofAgent, posture_score
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -31,7 +31,7 @@ PASSIVE_TARGETS = [
     ("Wikipedia", "https://www.wikipedia.org"),
     ("Python.org", "https://www.python.org"),
     ("MDN Web Docs", "https://developer.mozilla.org"),
-    ("AegisOps demo site (ours)", "https://2t2ot.github.io/aegisops/"),
+    ("BolaProof demo site (ours)", "https://2t2ot.github.io/bolaproof/"),
     ("GitHub", "https://github.com"),
     ("Cloudflare", "https://www.cloudflare.com"),
     ("Mozilla", "https://www.mozilla.org"),
@@ -75,7 +75,7 @@ def main():
     try:
         # Full suite on our own weak target + verify against the fixed twin.
         t0 = time.time()
-        agent = AegisAgent([WEAK], log=lambda *_: None)
+        agent = BolaProofAgent([WEAK], log=lambda *_: None)
         weak_result = agent.run()
         verify = agent.verify_against([FIXED])
         weak_runtime = time.time() - t0
@@ -88,7 +88,7 @@ def main():
             note="Verify = re-probe of the remediated twin (same run)."))
 
         t0 = time.time()
-        fixed_result = AegisAgent([FIXED], log=lambda *_: None).run()
+        fixed_result = BolaProofAgent([FIXED], log=lambda *_: None).run()
         rows.append(summarize(
             "Bundled fixed twin (loopback, ours)", FIXED, "full", fixed_result,
             time.time() - t0, note="Post-remediation deployment."))
@@ -97,7 +97,7 @@ def main():
         for name, url in PASSIVE_TARGETS:
             t0 = time.time()
             try:
-                result = AegisAgent([url], log=lambda *_: None, passive=True).run()
+                result = BolaProofAgent([url], log=lambda *_: None, passive=True).run()
                 rows.append(summarize(
                     name, url, "passive", result, time.time() - t0,
                     note="Posture snapshot; no remediation applied, so no verify rate."))
@@ -114,7 +114,7 @@ def main():
     json.dump(out, open(os.path.join(ROOT, "eval-results.json"), "w"), indent=2)
 
     lines = [
-        "# AegisOps evaluation — Dec 7, 2026",
+        "# BolaProof evaluation — Dec 7, 2026",
         "",
         "Method: full 26-probe suite on our own loopback targets; **passive mode**",
         "(one GET for header/cookie/cache posture + `security.txt` + TLS handshake)",
@@ -143,17 +143,17 @@ def main():
         "",
         "| Claim | Evidence |",
         "|---|---|",
-        "| 43 findings (7C/18H/11M/7L) on the weak demo incl. 5 OSV dependency advisories | `aegisops-report-v9.json` (recorded run, Dec 7) + `tests/test_agent.py::test_weak_target_findings` |",
-        "| 26 probes (13 base + 7 v8 + 6 v9 detectors), OWASP/CWE-mapped | `aegisops/tools.py` + `aegisops/owasp.py`; per-detector tests in `tests/test_v8_detectors.py` + `tests/test_v9_detectors.py` |",
-        "| Verify loop 38 resolved / 5 open (dependency advisories) / 0 new | `aegisops-report-v9.json` verify block; `tests/test_agent.py::test_verify_against_fixed_target` |",
+        "| 43 findings (7C/18H/11M/7L) on the weak demo incl. 5 OSV dependency advisories | `bolaproof-report-v9.json` (recorded run, Dec 7) + `tests/test_agent.py::test_weak_target_findings` |",
+        "| 26 probes (13 base + 7 v8 + 6 v9 detectors), OWASP/CWE-mapped | `bolaproof/tools.py` + `bolaproof/owasp.py`; per-detector tests in `tests/test_v8_detectors.py` + `tests/test_v9_detectors.py` |",
+        "| Verify loop 38 resolved / 5 open (dependency advisories) / 0 new | `bolaproof-report-v9.json` verify block; `tests/test_agent.py::test_verify_against_fixed_target` |",
         "| Drift monitoring catches seeded change (XSS fixed, /.aws/credentials exposed) | `demo/run_drift.py` → `drift-report.md` |",
         "| 14 real public targets measured passively | eval table above (passive mode; no third-party probing) |",
         "| Fixed target scores 100/100 | `tests/test_agent.py::test_fixed_target_is_clean`; eval row above |",
-        "| SARIF 2.1.0 export is structurally valid | `aegisops/sarif.py::validate_sarif` + `tests/test_v9.py::test_sarif_structure_and_crossrefs` |",
-        "| Downloadable remediation files (.patch/configs) | `aegisops/agent.py::build_downloadable_artifacts` + `tests/test_v9.py::test_downloadable_artifacts_generated_and_written` |",
+        "| SARIF 2.1.0 export is structurally valid | `bolaproof/sarif.py::validate_sarif` + `tests/test_v9.py::test_sarif_structure_and_crossrefs` |",
+        "| Downloadable remediation files (.patch/configs) | `bolaproof/agent.py::build_downloadable_artifacts` + `tests/test_v9.py::test_downloadable_artifacts_generated_and_written` |",
         "| Passive mode never probes third parties | `tests/test_v9.py::test_passive_mode_excludes_intrusive_checks` |",
         "| Interactive demo never fakes live results | `static-demo/index.html` labels recorded vs live/CORS-limited checks; `tests/test_v9.py::test_demo_labels_recorded_vs_live` |",
-        "| Zero third-party dependencies | stdlib-only imports across `aegisops/` (`grep -r \"^import\\|^from\" aegisops/`) |",
+        "| Zero third-party dependencies | stdlib-only imports across `bolaproof/` (`grep -r \"^import\\|^from\" bolaproof/`) |",
         "",
         "## Limitations (honest)",
         "",

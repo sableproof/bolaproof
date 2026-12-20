@@ -4,7 +4,7 @@ Produce from genuine VM capture only; no zoom/crossfade/animation.
 Frames must not cover text. Scrub tokens/seed credentials that look
 real; no held-item details.
 
-1. (0–10s) Terminal: `python3 -m aegisops demo` typed, output starts.
+1. (0–10s) Terminal: `python3 -m bolaproof demo` typed, output starts.
    Caption: "Seeded demo app we wrote — proves the pipeline."
 2. (10–35s) Demo output held: confirmed IDOR line, suppressed decoy
    lines, sandbox proof 5/5, decoy false-confirmations 0, total ~4s.

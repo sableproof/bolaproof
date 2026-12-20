@@ -35,7 +35,7 @@ before any static analysis of that repo):
   description; if static reading finds neither, the repo stays in the
   table with that result (no substitution after analysis).
 
-Static tier only: shallow clone (depth 1), `aegisops static`, delete
+Static tier only: shallow clone (depth 1), `bolaproof static`, delete
 clone after capture. No booting, no requests to any deployed instance,
 no maintainer contact, no PRs/issues.
 

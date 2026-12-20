@@ -8,7 +8,7 @@ import os
 import tempfile
 import unittest
 
-from aegisops import safety
+from bolaproof import safety
 
 
 def _write_v1_blob(path, keyfile, auth):
@@ -19,7 +19,7 @@ def _write_v1_blob(path, keyfile, auth):
     stream = safety._keystream(key, nonce, len(plaintext))
     ciphertext = bytes(p ^ s for p, s in zip(plaintext, stream))
     tag = hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()
-    blob = {"format": "aegisops-creds-v1",
+    blob = {"format": "bolaproof-creds-v1",
             "nonce": base64.b64encode(nonce).decode(),
             "ciphertext": base64.b64encode(ciphertext).decode(),
             "tag": base64.b64encode(tag).decode()}
@@ -74,7 +74,7 @@ class CredentialStoreV2Tests(unittest.TestCase):
         auth = {"username": "alice", "password": "wonderland"}
         safety.save_credentials(self.store, self.keyfile, auth)
         blob = json.load(open(self.store))
-        self.assertEqual(blob["format"], "aegisops-creds-v2")
+        self.assertEqual(blob["format"], "bolaproof-creds-v2")
         self.assertIn(blob["alg"], ("aes-256-gcm", "chacha20-poly1305"))
         if safety._HAS_CRYPTOGRAPHY:
             self.assertEqual(blob["alg"], "aes-256-gcm")
@@ -113,13 +113,13 @@ class CredentialStoreV2Tests(unittest.TestCase):
         _write_v1_blob(self.store, self.keyfile, auth)
         self.assertEqual(safety.load_credentials(self.store, self.keyfile), auth)
         blob = json.load(open(self.store))
-        self.assertEqual(blob["format"], "aegisops-creds-v2")
+        self.assertEqual(blob["format"], "bolaproof-creds-v2")
         self.assertEqual(safety.load_credentials(self.store, self.keyfile), auth)
 
     def test_legacy_v1_no_migrate_when_disabled(self):
         _write_v1_blob(self.store, self.keyfile, {"password": "x"})
         safety.load_credentials(self.store, self.keyfile, migrate=False)
-        self.assertEqual(json.load(open(self.store))["format"], "aegisops-creds-v1")
+        self.assertEqual(json.load(open(self.store))["format"], "bolaproof-creds-v1")
 
     def test_rotation_preserves_decryptability(self):
         auth = {"username": "alice", "password": "wonderland"}

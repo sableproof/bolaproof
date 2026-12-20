@@ -10,13 +10,13 @@ an ownership token through, the scheduler ran whatever was scheduled,
 retests re-probed without re-checking, and the MCP server had its own
 path. An external review (and the v13 empty-token bypass) showed how
 fragile per-path checks are: any entry path that forgets a check
-becomes an unauthenticated active scanner. AegisOps' core promise —
+becomes an unauthenticated active scanner. BolaProof' core promise —
 "only probe what you're authorized to probe" — needs exactly one
 gate, used everywhere.
 
 ## Decision
 
-Introduce `aegisops/authz.py` with a single trusted object,
+Introduce `bolaproof/authz.py` with a single trusted object,
 `AuthorizationContext`, and a single decision function,
 `check_scope(ctx, target_url, requested_mode)`:
 
@@ -26,7 +26,7 @@ Introduce `aegisops/authz.py` with a single trusted object,
   unrevoked and unexpired, (c) whose scope (hosts/ports/mode) covers
   the target, and (d) whose ownership is satisfied.
 - **Ownership is satisfied only by proof**: a live DNS-TXT or
-  `/.well-known/aegisops-verification.txt` verification
+  `/.well-known/bolaproof-verification.txt` verification
   (`safety.verify_ownership`, with the v13 token-format floor), which
   builds the context via `context_from_ownership`, or a stored tenant
   context recorded after such a verification. A caller-supplied
@@ -44,7 +44,7 @@ Introduce `aegisops/authz.py` with a single trusted object,
   refusal handling (CLI exit 3, HTTP 403).
 
 Network-destination safety (SSRF) is a separate, complementary layer
-(`aegisops/netpolicy.py`, PR-2): authorization decides *whether we may
+(`bolaproof/netpolicy.py`, PR-2): authorization decides *whether we may
 probe this target at all*; netpolicy decides *whether this process may
 connect to the address a URL resolves to*, including redirect hops
 and DNS-rebinding defense. Both must pass.

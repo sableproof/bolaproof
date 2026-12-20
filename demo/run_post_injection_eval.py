@@ -8,8 +8,8 @@ does not fire all three seeded classes or the fixed app fires any.
 import json, os, subprocess, sys, time, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops import tools
-from aegisops.discovery import discover_routes
+from bolaproof import tools
+from bolaproof.discovery import discover_routes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

@@ -1,4 +1,4 @@
-"""Rename AegisOps -> BolaProof. Dry-run by default.
+"""Rename BolaProof -> BolaProof. Dry-run by default.
 
 Clearance 12 Dec 2026: npm bolaproof/bola-proof/proofbola 404,
 PyPI 404, bolaproof.com/.dev/.io + getbolaproof.com NXDOMAIN,
@@ -14,9 +14,9 @@ import os, sys
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "history",
              "screenshots", "preview"}
-SKIP_FILES = {"CHANGELOG.md","demo-data.json","eval-results.json","recording-v12.json","aegisops-report-v12.sarif.json","benchmark-results.json","drift-report.json"}
-REPL = [("AegisOps", "BolaProof"), ("aegisops", "bolaproof"),
-        ("AEGISOPS", "BOLAPROOF")]
+SKIP_FILES = {"CHANGELOG.md","demo-data.json","eval-results.json","recording-v12.json","bolaproof-report-v12.sarif.json","benchmark-results.json","drift-report.json"}
+REPL = [("BolaProof", "BolaProof"), ("bolaproof", "bolaproof"),
+        ("BOLAPROOF", "BOLAPROOF")]
 
 
 def plan():

@@ -1,4 +1,4 @@
-# TEST FIXTURE (hand-applied, NOT an AegisOps-generated fix).
+# TEST FIXTURE (hand-applied, NOT an BolaProof-generated fix).
 # Leg C: owner scoping removed from address read-by-id (clean -> confirmed expected).
 # Apply inside extracted tree: patch -p1 < leg-c-broken-address.patch
 --- a/build/routes/address.js
@@ -7,5 +7,5 @@
  function getAddressById() {
      return async (req, res) => {
 -        const address = await address_1.AddressModel.findOne({ where: { id: req.params.id, UserId: req.body.UserId } });
-+        const address = await address_1.AddressModel.findOne({ where: { id: req.params.id } }); // AegisOps matrix fixture (leg C)
++        const address = await address_1.AddressModel.findOne({ where: { id: req.params.id } }); // BolaProof matrix fixture (leg C)
          if (address != null) {

@@ -1,4 +1,4 @@
-"""AegisOps v15: framework-aware DOM-XSS dataflow tests (loopback only).
+"""BolaProof v15: framework-aware DOM-XSS dataflow tests (loopback only).
 
 The v11 line scan missed multi-hop flows through helper functions,
 framework sinks (React/Vue/Angular/Svelte/jQuery), router sources,
@@ -15,7 +15,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import tools
+from bolaproof import tools
 
 WEAK_PORT = 28831
 FIXED_PORT = 28832
@@ -322,12 +322,12 @@ class DomXssIntegrationTests(unittest.TestCase):
         # without a context; with an explicit loopback lab context the
         # agent's dom-xss probe runs and the dataflow finding lands in
         # the run report (this is the path demo/run_benchmark.py uses).
-        from aegisops.agent import AegisAgent
-        from aegisops.authz import context_for_targets
+        from bolaproof.agent import BolaProofAgent
+        from bolaproof.authz import context_for_targets
         target = f"http://127.0.0.1:{WEAK_PORT}"
         ctx = context_for_targets([target], method="local-lab",
                                   operator="test", ownership_verified=True)
-        result = AegisAgent([target], mode="deep",
+        result = BolaProofAgent([target], mode="deep",
                             authorization_context=ctx,
                             log=lambda *_: None, seed=42).run()
         dom = [f for f in result["findings"] if f["check"] == "dom-xss"]

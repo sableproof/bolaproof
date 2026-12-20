@@ -4,4 +4,4 @@
 **Why it matters:** Introspection hands attackers the complete API map — every type, mutation and admin surface — turning blind probing into targeted exploitation.
 **Fix:** Disable introspection in production (or gate it behind admin auth); keep a persisted-query allowlist for public clients.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

@@ -4,4 +4,4 @@
 **Why it matters:** Authentication without per-object ownership checks lets any account read every customer's data (authenticated IDOR).
 **Fix:** Enforce ownership/tenant checks on every object access; return 403/404 for foreign objects.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

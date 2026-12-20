@@ -5,7 +5,7 @@ import json
 import os
 import unittest
 
-from aegisops import evidence, idor, importers, netpolicy
+from bolaproof import evidence, idor, importers, netpolicy
 
 FIX = os.path.join(os.path.dirname(__file__), "fixtures")
 

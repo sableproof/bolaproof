@@ -1,4 +1,4 @@
-name: AegisOps posture scan
+name: BolaProof posture scan
 on:
   push:
     branches: [main]
@@ -11,14 +11,14 @@ permissions:
   security-events: write  # required for SARIF upload
 
 jobs:
-  aegisops:
+  bolaproof:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: ./.github/actions/aegisops
+      - uses: ./.github/actions/bolaproof
         with:
           target: https://staging.example.com  # a target you own
           mode: deep
-          ownership-token: ${{ secrets.AEGISOPS_OWNERSHIP_TOKEN }}
+          ownership-token: ${{ secrets.BOLAPROOF_OWNERSHIP_TOKEN }}
           fail-on: high
           packages: package.json

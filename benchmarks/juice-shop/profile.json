@@ -16,7 +16,7 @@
         "email": "{{email}}",
         "password": "{{password}}",
         "passwordRepeat": "{{password}}",
-        "securityAnswer": "aegisops-benchmark",
+        "securityAnswer": "bolaproof-benchmark",
         "securityQuestion": {
           "id": 1
         }

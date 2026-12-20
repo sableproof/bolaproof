@@ -1,6 +1,6 @@
 --- a/nginx.conf
 +++ b/nginx.conf
-@@ server block: add AegisOps hardening headers @@
+@@ server block: add BolaProof hardening headers @@
 +    add_header Content-Security-Policy "default-src 'self'; frame-ancestors 'none'" always;
 +    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 +    add_header Referrer-Policy "no-referrer" always;

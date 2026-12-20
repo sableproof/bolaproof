@@ -1,4 +1,4 @@
-"""AegisOps v14 tests (PR-2): multi-tenant isolation, agency scoping,
+"""BolaProof v14 tests (PR-2): multi-tenant isolation, agency scoping,
 roles, and API-key scope enforcement — store level and HTTP API level.
 """
 import json
@@ -12,7 +12,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import server as server_mod
+from bolaproof import server as server_mod
 
 
 def fake_result(score=42, title="Weak TLS"):

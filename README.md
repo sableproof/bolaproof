@@ -1,10 +1,11 @@
-# AegisOps
+# BolaProof
 
-> Hackathon project by sableproof (Express IDOR/BOLA confirmation);
-> not affiliated with the unrelated 227-star project of the same
-> name. Rename decision pending; judge this repo on its evidence.
+> Hackathon project by sableproof (Express IDOR/BOLA confirmation).
+> Renamed from AegisOps on Dec 20, 2026 (name collision with an
+> unrelated project); historical docs/CHANGELOG keep the old name
+> where they record past runs. Judge this repo on its evidence.
 
-**AegisOps is an AI-powered security engineer that finds vulnerabilities, generates fixes, and proves they are fixed.**
+**BolaProof is an AI-powered security engineer that finds vulnerabilities, generates fixes, and proves they are fixed.**
 
 That sentence is the whole pitch; the demo below is the proof. Scope
 today, stated plainly: Express-first IDOR/BOLA end-to-end (code map →
@@ -22,25 +23,25 @@ targets; write-class confirmation runs sandbox-only and is
 state-verified (snapshot → owner control canary → attacker canary →
 owner re-read → restore), never status-code-only.
 
-![AegisOps verify loop](screenshots/06-verify-loop.png)
+![BolaProof verify loop](screenshots/06-verify-loop.png)
 
-[![CI](https://github.com/sableproof/aegisops/actions/workflows/ci.yml/badge.svg)](https://github.com/sableproof/aegisops/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/sableproof/aegisops/actions/workflows/codeql.yml/badge.svg)](https://github.com/sableproof/aegisops/actions/workflows/codeql.yml)
+[![CI](https://github.com/sableproof/bolaproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sableproof/bolaproof/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sableproof/bolaproof/actions/workflows/codeql.yml/badge.svg)](https://github.com/sableproof/bolaproof/actions/workflows/codeql.yml)
 ![Python](https://img.shields.io/badge/Python-stdlib%20only-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-- **Live demo (Judge Mode):** https://sableproof.github.io/aegisops/
-- **Repository:** https://github.com/sableproof/aegisops
+- **Live demo (Judge Mode):** https://sableproof.github.io/bolaproof/
+- **Repository:** https://github.com/sableproof/bolaproof
 
 ## 30-second demo
 
 ```bash
-python3 -m aegisops agent-demo   # agent loop: plan -> investigate -> fix -> prove
-python3 -m aegisops demo         # same loop, plain output
+python3 -m bolaproof agent-demo   # agent loop: plan -> investigate -> fix -> prove
+python3 -m bolaproof demo         # same loop, plain output
 ```
 ```text
-AegisOps demo — seeded app written by us, loopback only; proves the pipeline, not real-world recall
+BolaProof demo — seeded app written by us, loopback only; proves the pipeline, not real-world recall
 [confirmed] IDOR/BOLA: GET /api/orders/:id — owner alice -> 200; attacker bob -> 200 (owner marker leaked)
 [suppressed:ownership-check-in-controller] GET /api/notes/:id
 [decoy clean] GET /api/docs/:id
@@ -57,12 +58,12 @@ Safety/limits first: [docs/SAFETY.md](docs/SAFETY.md) ·
 ## Quickstart (< 1 minute)
 
 ```bash
-git clone https://github.com/sableproof/aegisops && cd aegisops
-python3 -m aegisops demo                # zero-setup: seeded demo app we wrote, full IDOR loop in seconds (loopback only)
-python3 -m aegisops static <repo>       # static-only tier: candidates with reasons, not confirmed
-python3 -m aegisops profile <profile.json> --sandbox  # declarative BOLA confirmation vs a loopback app you run
+git clone https://github.com/sableproof/bolaproof && cd bolaproof
+python3 -m bolaproof demo                # zero-setup: seeded demo app we wrote, full IDOR loop in seconds (loopback only)
+python3 -m bolaproof static <repo>       # static-only tier: candidates with reasons, not confirmed
+python3 -m bolaproof profile <profile.json> --sandbox  # declarative BOLA confirmation vs a loopback app you run
 python3 demo/run_demo.py                 # full loop on loopback weak/fixed twins
-python3 -m aegisops.agent https://your-own-site --safe        # passive checks only
+python3 -m bolaproof.agent https://your-own-site --safe        # passive checks only
 python3 -m unittest discover tests       # test suite
 ```
 
@@ -74,12 +75,12 @@ Formats: `json|md|html|sarif`.
 
 ## The wedge: finding → PR → retest → proof
 
-Scanners stop at a list. AegisOps is built around the loop after the list:
+Scanners stop at a list. BolaProof is built around the loop after the list:
 
 1. **Finding** — differential/canary evidence, never status codes alone;
    inconclusive checks are labeled inconclusive, never guessed.
 2. **PR** — apply-ready `.patch`, hardened configs, SARIF, and a PR package
-   with before/after evidence (`aegisops/prloop.py`).
+   with before/after evidence (`bolaproof/prloop.py`).
 3. **Retest** — re-probes the fixed deployment; resolved/open/new diff.
 4. **Proof** — mutation-tests its own fixes (encoding/case/order siblings)
    and publishes the survival count; evidence bundles are hash-chained.
@@ -98,7 +99,7 @@ attacker-only leak may be an explicit share, so it is suspected,
 and clean means both non-owners were denied (added Dec 18; the
 Dec 13 Juice Shop counts below predate it and are not retro-claimed).
 Anything else is suspected / clean / not-tested. Full claims ledger:
-`python3 -m aegisops verify` (local checks PASS/FAIL; frozen-artifact
+`python3 -m bolaproof verify` (local checks PASS/FAIL; frozen-artifact
 rows marked NOT-RERUN with hashes).
 
 Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
@@ -119,7 +120,7 @@ Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 
 Independent head-to-head (Dec 12, 2026; losses first, reproducible script
 in [benchmarks/independent/](benchmarks/independent/RESULTS.md)): on
-unauthenticated WebGoat 2023.4, AegisOps found 7 (6 header/hygiene + 1
+unauthenticated WebGoat 2023.4, BolaProof found 7 (6 header/hygiene + 1
 critical unauthenticated `/actuator/env`, manually verified) and **missed
 everything behind auth** — 0 injection/auth findings. Nuclei (6,516
 templates, low+) found **0**, missing the actuator exposure too. Juice

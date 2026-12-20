@@ -4,7 +4,7 @@ secret redaction before LLM."""
 import os
 import unittest
 
-from aegisops import idor, safety
+from bolaproof import idor, safety
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB = os.path.join(ROOT, "demo", "express_idor_lab")

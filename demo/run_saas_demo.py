@@ -11,8 +11,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
-from aegisops.server import TenantStore, run_scheduled_once, retest_run
-from aegisops.agent import AegisAgent
+from bolaproof.server import TenantStore, run_scheduled_once, retest_run
+from bolaproof.agent import BolaProofAgent
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RECEIVED = []
@@ -37,7 +37,7 @@ def serve(handler, port):
 
 
 def main():
-    tmp = tempfile.mkdtemp(prefix="aegisops-saas-")
+    tmp = tempfile.mkdtemp(prefix="bolaproof-saas-")
     store = TenantStore(tmp)
     weak = serve(WeakHandler, 8785)
     fixed = serve(FixedHandler, 8786)
@@ -54,11 +54,11 @@ def main():
         bakery = tenants["Bakery Co"][0]
 
         # Tenant A runs weak; tenant B runs fixed. Isolation: B cannot read A's run.
-        run_a = store.save_run(bakery, AegisAgent(["http://127.0.0.1:8785"],
+        run_a = store.save_run(bakery, BolaProofAgent(["http://127.0.0.1:8785"],
                                                   log=lambda *_: None, seed=42).run(),
                                ["http://127.0.0.1:8785"])
         law = tenants["Law Firm LLP"][0]
-        store.save_run(law, AegisAgent(["http://127.0.0.1:8786"],
+        store.save_run(law, BolaProofAgent(["http://127.0.0.1:8786"],
                                        log=lambda *_: None, seed=42).run(),
                        ["http://127.0.0.1:8786"])
         cross_read = store.get_run(law, run_a["run_id"])
@@ -75,7 +75,7 @@ def main():
                            webhook_url="http://127.0.0.1:8787/hook",
                            email="ops@bakery.example")
         # History: fixed run closes the findings...
-        store.save_run(bakery, AegisAgent(["http://127.0.0.1:8786"],
+        store.save_run(bakery, BolaProofAgent(["http://127.0.0.1:8786"],
                                           log=lambda *_: None, seed=42).run(),
                        ["http://127.0.0.1:8785"])
         # ...then the scheduled run hits the weak estate again: regression.

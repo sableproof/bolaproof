@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Devpost screenshots from the real aegisops-report.json data."""
+"""Generate Devpost screenshots from the real bolaproof-report.json data."""
 import json
 import os
 import textwrap
@@ -8,7 +8,7 @@ from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("AEGISOPS_SCREENSHOT_OUT", os.path.join(ROOT, "screenshots"))
+OUT = os.environ.get("BOLAPROOF_SCREENSHOT_OUT", os.path.join(ROOT, "screenshots"))
 os.makedirs(OUT, exist_ok=True)
 W, H = 1920, 1080
 BG = (5, 10, 20)
@@ -24,7 +24,7 @@ ORANGE = (255, 169, 77)
 YELLOW = (255, 212, 59)
 SEV_COLOR = {"critical": RED, "high": ORANGE, "medium": YELLOW, "low": GREEN, "info": MUTED}
 
-report = json.load(open(os.path.join(ROOT, "aegisops-report.json")))
+report = json.load(open(os.path.join(ROOT, "bolaproof-report.json")))
 findings = report["findings"]
 actions = report["actions"]
 trace = report["trace"]
@@ -47,7 +47,7 @@ def canvas(title, subtitle):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([64, 48, 1856, 150], radius=18, fill=PANEL, outline=BORDER, width=2)
-    d.text((96, 70), "AegisOps — Autonomous Security Agent", font=font(42, True), fill=TEXT)
+    d.text((96, 70), "BolaProof — Autonomous Security Agent", font=font(42, True), fill=TEXT)
     d.text((96, 118), "perceive → plan → act → verify", font=font(24), fill=MUTED)
     d.text((96, 190), title, font=font(64, True), fill=TEXT)
     d.text((96, 262), subtitle, font=font(28), fill=MUTED)
@@ -186,7 +186,7 @@ def artifacts_screen():
     d.text((130, y), "Issue drafts", font=font(30, True), fill=TEXT)
     y += 50
     for a in [x for x in actions if x["type"] == "github-issue"][:6]:
-        draw_wrapped(d, (130, y), a["title"].replace("[AegisOps] ", ""), font(23), MUTED, 720, 29, 1)
+        draw_wrapped(d, (130, y), a["title"].replace("[BolaProof] ", ""), font(23), MUTED, 720, 29, 1)
         y += 38
     panel(d, [930, 330, 1824, 1010])
     d.text((965, 355), "Generated nginx hardening", font=font(34, True), fill=TEXT)
@@ -196,7 +196,7 @@ def artifacts_screen():
         y = draw_wrapped(d, (965, y), line, mono(18), GREEN, 800, 24, 2) + 8
     y += 18
     d.text((965, y), "Fix plan closes with exact retest commands.", font=font(27, True), fill=TEXT)
-    d.text((965, y + 45), "python -m aegisops.agent http://127.0.0.1:8765", font=mono(22), fill=MUTED)
+    d.text((965, y + 45), "python -m bolaproof.agent http://127.0.0.1:8765", font=mono(22), fill=MUTED)
     save(img, "04-remediation-artifacts.png")
 
 
@@ -218,7 +218,7 @@ def osv_screen():
 
 
 def verify_screen():
-    img, d = canvas("Verify loop", "After fixes, AegisOps re-checks what actually closed")
+    img, d = canvas("Verify loop", "After fixes, BolaProof re-checks what actually closed")
     panel(d, [96, 330, 1824, 560])
     d.text((130, 360), f"{len(verify['resolved'])} findings resolved · {len(verify['still_open'])} still open · {len(verify['new'])} newly introduced", font=font(42, True), fill=GREEN)
     d.text((130, 425), "Fixed target: secrets blocked at the edge, full security-header set applied.", font=font(28), fill=MUTED)

@@ -2,7 +2,7 @@
 Private raw output (gitignored). Aggregate goes to RESULTS.md."""
 import json, os, shutil, subprocess, sys
 sys.path.insert(0, ".")
-from aegisops import idor
+from bolaproof import idor
 
 sel = json.load(open("benchmarks/held-out/raw/selection.json"))["selected"]
 out = []

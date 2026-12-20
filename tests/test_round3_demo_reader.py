@@ -5,8 +5,8 @@ import os
 import tempfile
 import unittest
 
-from aegisops import demo, idor
-from aegisops.agent import main as agent_main
+from bolaproof import demo, idor
+from bolaproof.agent import main as agent_main
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -118,7 +118,7 @@ class StaticTier(unittest.TestCase):
         action = open(os.path.join(ROOT, "action.yml")).read()
         self.assertIn("static candidates with reasons, not confirmed",
                       action)
-        self.assertIn("aegisops.agent static", action)
+        self.assertIn("bolaproof.agent static", action)
 
 
 class Demo(unittest.TestCase):

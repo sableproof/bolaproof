@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import netpolicy, tools
+from bolaproof import netpolicy, tools
 
 # Loopback lab targets: install the explicit authorized-lab policy
 # (production default blocks loopback; this eval is loopback-only).

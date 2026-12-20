@@ -3,7 +3,7 @@
 # Real credentials must never be committed; test fixtures use
 # obviously-fake values (e.g. "planted-password-hunter2") to prove
 # evidence redaction works.
-title = "AegisOps gitleaks config"
+title = "BolaProof gitleaks config"
 
 [extend]
 useDefault = true
@@ -14,7 +14,7 @@ paths = [
   '''tests/test_v14_confidence_lifecycle\.py''',
   '''tests/test_v14_crypto\.py''',
   '''.*\.sarif\.json$''',
-  '''aegisops-report.*\.json$''',
+  '''bolaproof-report.*\.json$''',
   '''recording-.*\.json$''',
   '''demo-data\.json$''',
   # Archived demo artifacts (planted fake secrets, v7-v15 reports):
@@ -25,8 +25,8 @@ regexes = [
   '''sk-live-plantedtoken123456''',
   '''AKIAIOSFODNN7EXAMPLE''',
   # Format/version constants, not secrets (gitleaks generic-api-key FPs):
-  '''aegisops-verify=''',
-  '''aegisops-creds-v2''',
+  '''bolaproof-verify=''',
+  '''bolaproof-creds-v2''',
   # Pre-existing detector test fixtures (fake keys for redaction tests):
   '''sk_live_1234567890abcdef''',
   '''s2-private-key-material''',

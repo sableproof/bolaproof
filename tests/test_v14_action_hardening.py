@@ -38,10 +38,10 @@ class RunScanScriptTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def _run(self, **env):
-        full = {"PATH": os.environ["PATH"], "AEGISOPS_PYTHON": self.stub,
+        full = {"PATH": os.environ["PATH"], "BOLAPROOF_PYTHON": self.stub,
                 "STUB_ARGV_FILE": self.argv_file,
-                "AEGISOPS_TARGET": "https://staging.example.com",
-                "AEGISOPS_MODE": "safe", "AEGISOPS_FAIL_ON": "high"}
+                "BOLAPROOF_TARGET": "https://staging.example.com",
+                "BOLAPROOF_MODE": "safe", "BOLAPROOF_FAIL_ON": "high"}
         full.update(env)
         return subprocess.run(["bash", SCRIPT], env=full,
                               capture_output=True, text=True, timeout=30)
@@ -60,18 +60,18 @@ class RunScanScriptTests(unittest.TestCase):
         self.assertIn("high", argv)
 
     def test_command_substitution_target_rejected_not_executed(self):
-        r = self._run(AEGISOPS_TARGET=f"$(touch {self.pwned})")
+        r = self._run(BOLAPROOF_TARGET=f"$(touch {self.pwned})")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
         self.assertIsNone(self._argv())
 
     def test_semicolon_injection_rejected(self):
-        r = self._run(AEGISOPS_TARGET=f"https://x.example; touch {self.pwned}")
+        r = self._run(BOLAPROOF_TARGET=f"https://x.example; touch {self.pwned}")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
 
     def test_backtick_injection_rejected(self):
-        self._run(AEGISOPS_TARGET=f"https://x.example/`touch {self.pwned}`")
+        self._run(BOLAPROOF_TARGET=f"https://x.example/`touch {self.pwned}`")
         self.assertFalse(os.path.exists(self.pwned))
         # Either rejected, or passed as a single inert argv element.
         argv = self._argv()
@@ -79,44 +79,44 @@ class RunScanScriptTests(unittest.TestCase):
             self.assertTrue(any("`touch" in a for a in argv))
 
     def test_newline_injection_rejected(self):
-        r = self._run(AEGISOPS_TARGET=f"https://x.example\ntouch {self.pwned}")
+        r = self._run(BOLAPROOF_TARGET=f"https://x.example\ntouch {self.pwned}")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
 
     def test_mode_allowlist(self):
-        r = self._run(AEGISOPS_MODE=f"deep; touch {self.pwned}")
+        r = self._run(BOLAPROOF_MODE=f"deep; touch {self.pwned}")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
-        r = self._run(AEGISOPS_MODE="deep")
+        r = self._run(BOLAPROOF_MODE="deep")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("--deep", self._argv())
 
     def test_fail_on_allowlist(self):
-        r = self._run(AEGISOPS_FAIL_ON="high --evil")
+        r = self._run(BOLAPROOF_FAIL_ON="high --evil")
         self.assertNotEqual(r.returncode, 0)
         self.assertIsNone(self._argv())
 
     def test_target_scheme_allowlist(self):
         for bad in ("ftp://x.example", "file:///etc/passwd",
                     "javascript:alert(1)", "//x.example"):
-            r = self._run(AEGISOPS_TARGET=bad)
+            r = self._run(BOLAPROOF_TARGET=bad)
             self.assertNotEqual(r.returncode, 0, bad)
 
     def test_token_format_validated(self):
-        r = self._run(AEGISOPS_OWNERSHIP_TOKEN=f"aegisops-verify=abc; touch {self.pwned}")
+        r = self._run(BOLAPROOF_OWNERSHIP_TOKEN=f"bolaproof-verify=abc; touch {self.pwned}")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
-        r = self._run(AEGISOPS_OWNERSHIP_TOKEN="aegisops-verify=0123456789abcdef")
+        r = self._run(BOLAPROOF_OWNERSHIP_TOKEN="bolaproof-verify=0123456789abcdef")
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("aegisops-verify=0123456789abcdef", self._argv())
+        self.assertIn("bolaproof-verify=0123456789abcdef", self._argv())
 
     def test_packages_path_validated(self):
-        r = self._run(AEGISOPS_PACKAGES=f"package.json; touch {self.pwned}")
+        r = self._run(BOLAPROOF_PACKAGES=f"package.json; touch {self.pwned}")
         self.assertNotEqual(r.returncode, 0)
         self.assertFalse(os.path.exists(self.pwned))
-        r = self._run(AEGISOPS_PACKAGES="../secret.json")
+        r = self._run(BOLAPROOF_PACKAGES="../secret.json")
         self.assertNotEqual(r.returncode, 0)
-        r = self._run(AEGISOPS_PACKAGES="package.json")
+        r = self._run(BOLAPROOF_PACKAGES="package.json")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("package.json", self._argv())
 
@@ -128,7 +128,7 @@ class RunScanScriptTests(unittest.TestCase):
         out_file = os.path.join(self.tmp.name, "ghout")
         r = self._run(GITHUB_OUTPUT=out_file)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("sarif=aegisops.sarif.json", open(out_file).read())
+        self.assertIn("sarif=bolaproof.sarif.json", open(out_file).read())
 
 
 class ActionYamlTests(unittest.TestCase):
@@ -144,7 +144,7 @@ class ActionYamlTests(unittest.TestCase):
         for m in re.finditer(r"\$\{\{\s*inputs\.", self.text):
             line_start = self.text.rfind("\n", 0, m.start())
             line = self.text[line_start:m.start()]
-            self.assertRegex(line, r"AEGISOPS_\w+:\s*$")
+            self.assertRegex(line, r"BOLAPROOF_\w+:\s*$")
 
     def test_third_party_actions_pinned_to_shas(self):
         for m in re.finditer(r"uses:\s*(\S+)", self.text):

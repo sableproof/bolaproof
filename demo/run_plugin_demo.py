@@ -11,8 +11,8 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
-from aegisops.agent import AegisAgent
-from aegisops.plugins import load_plugins, ProbeRegistry, run_plugin_probe
+from bolaproof.agent import BolaProofAgent
+from bolaproof.plugins import load_plugins, ProbeRegistry, run_plugin_probe
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -28,12 +28,12 @@ def main():
     fixed = serve(FixedHandler, 8806)
     try:
         registry, errors = load_plugins(os.path.join(ROOT, "plugins"))
-        result = AegisAgent(["http://127.0.0.1:8805"],
+        result = BolaProofAgent(["http://127.0.0.1:8805"],
                             plugins_dir=os.path.join(ROOT, "plugins"),
                             log=lambda *_: None, seed=42).run()
         plugin_findings = [f for f in result["findings"] if f["check"] == "server-banner"]
         # Crash isolation: a broken plugin yields an info finding, not a crash.
-        tmp = tempfile.mkdtemp(prefix="aegisops-plugin-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-plugin-")
         with open(os.path.join(tmp, "broken.py"), "w") as fh:
             fh.write("def check_boom(base):\n    raise RuntimeError('boom')\n"
                      "def register(registry):\n"

@@ -143,7 +143,7 @@
   "fix_source": "deterministic-template",
   "pr": {
     "ok": true,
-    "patch": "/home/hatch/workspace/hackathons/agent-project/demo/express_idor_lab/evidence/pr-package/aegisops-idor-fix.patch",
+    "patch": "/home/hatch/workspace/hackathons/agent-project/demo/express_idor_lab/evidence/pr-package/bolaproof-idor-fix.patch",
     "patch_sha256": "021f254d89d600308dfbd66bf6c784612812a6da6783559deb4ea6fe2a674ad3",
     "pr_body": "/home/hatch/workspace/hackathons/agent-project/demo/express_idor_lab/evidence/pr-package/PR-BODY.md"
   },

@@ -1,4 +1,4 @@
-"""AegisOps regression tests (stdlib unittest; loopback only, no external calls)."""
+"""BolaProof regression tests (stdlib unittest; loopback only, no external calls)."""
 import os
 import sys
 import threading
@@ -7,10 +7,10 @@ from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops.agent import AegisAgent, main, posture_score
-from aegisops.authz import context_for_targets
-from aegisops.report import render_html, render_markdown
-from aegisops.tools import parse_requirements
+from bolaproof.agent import BolaProofAgent, main, posture_score
+from bolaproof.authz import context_for_targets
+from bolaproof.report import render_html, render_markdown
+from bolaproof.tools import parse_requirements
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -27,7 +27,7 @@ def serve(handler, port):
     return server
 
 
-class AegisOpsTests(unittest.TestCase):
+class BolaProofTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.weak_server = serve(WeakHandler, WEAK_PORT)
@@ -42,7 +42,7 @@ class AegisOpsTests(unittest.TestCase):
         # v14: active probing requires an authorization context; the
         # test owns these loopback fixture servers.
         ctx = context_for_targets([WEAK, FIXED], "test-fixture")
-        return AegisAgent([url], log=lambda *_: None, mode="deep",
+        return BolaProofAgent([url], log=lambda *_: None, mode="deep",
                           authorization_context=ctx).run()
 
     def test_weak_target_findings(self):
@@ -77,7 +77,7 @@ class AegisOpsTests(unittest.TestCase):
 
     def test_verify_against_fixed_target(self):
         ctx = context_for_targets([WEAK, FIXED], "test-fixture")
-        agent = AegisAgent([WEAK], log=lambda *_: None, mode="deep",
+        agent = BolaProofAgent([WEAK], log=lambda *_: None, mode="deep",
                            authorization_context=ctx)
         agent.run()
         verify = agent.verify_against([FIXED])
@@ -92,15 +92,15 @@ class AegisOpsTests(unittest.TestCase):
         self.assertIn(top_title, render_html(result))
 
     def test_cli_fail_on_high_exits_1(self):
-        old = os.environ.get("AEGISOPS_OUT")
-        os.environ["AEGISOPS_OUT"] = "/tmp/aegisops-test-report.json"
+        old = os.environ.get("BOLAPROOF_OUT")
+        os.environ["BOLAPROOF_OUT"] = "/tmp/bolaproof-test-report.json"
         try:
             self.assertEqual(main([WEAK, "--fail-on", "high"]), 1)
         finally:
             if old is None:
-                os.environ.pop("AEGISOPS_OUT", None)
+                os.environ.pop("BOLAPROOF_OUT", None)
             else:
-                os.environ["AEGISOPS_OUT"] = old
+                os.environ["BOLAPROOF_OUT"] = old
 
     def test_parse_requirements(self):
         pkgs = parse_requirements("# comment\nrequests==2.32.3\nflask>=3.0\nuvicorn==0.30.6\n")

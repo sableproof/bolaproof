@@ -17,8 +17,8 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
-from aegisops.agent import AegisAgent
-from aegisops.authz import context_for_targets
+from bolaproof.agent import BolaProofAgent
+from bolaproof.authz import context_for_targets
 
 
 def lab_agent(targets, packages=None, **kw):
@@ -28,7 +28,7 @@ def lab_agent(targets, packages=None, **kw):
     the context is the authorization act, loopback-scoped)."""
     ctx = context_for_targets(targets, method="local-lab",
                               operator="benchmark", ownership_verified=True)
-    return AegisAgent(targets, packages, mode="deep",
+    return BolaProofAgent(targets, packages, mode="deep",
                       authorization_context=ctx, **kw)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

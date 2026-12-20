@@ -1,8 +1,8 @@
 # Case Study: Real Responsible Disclosures
 
-AegisOps is built by a working security researcher (sableproof). The
+BolaProof is built by a working security researcher (sableproof). The
 disclosures below are real, published, and credited. Honesty rule: these
-were found by the researcher; AegisOps detectors encode the same classes
+were found by the researcher; BolaProof detectors encode the same classes
 and the same evidence discipline (differential proof, controls, reproducible
 receipts), but we do **not** claim the tool autonomously found them.
 
@@ -15,7 +15,7 @@ receipts), but we do **not** claim the tool autonomously found them.
 
 What transferred from disclosure work into the tool:
 
-- **Evidence bar**: every AegisOps finding carries raw request/response +
+- **Evidence bar**: every BolaProof finding carries raw request/response +
   curl, because triagers reject what they cannot reproduce.
 - **Controls**: normal path blocked, exploit succeeds — the same
   positive/negative control pair used in manual reports.
@@ -24,6 +24,6 @@ What transferred from disclosure work into the tool:
 - **Retest after fix**: the verify loop exists because "fixed" claims
   without a re-probe are how regressions ship.
 
-Next milestone (not yet done): a disclosure where AegisOps itself produces
+Next milestone (not yet done): a disclosure where BolaProof itself produces
 the first evidence bundle end-to-end, published with the maintainer's
 permission. Until then, this page claims exactly what the table shows.

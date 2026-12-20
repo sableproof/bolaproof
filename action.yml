@@ -1,4 +1,4 @@
-name: "AegisOps verifier"
+name: "BolaProof verifier"
 description: >-
   Verify access-control findings (SARIF/Nuclei/ZAP) against a staging
   target you control and produce a redacted proof bundle. Report-only
@@ -18,13 +18,13 @@ inputs:
     required: false
     default: ""
   sarif-out:
-    description: "Where to write AegisOps SARIF output"
+    description: "Where to write BolaProof SARIF output"
     required: false
-    default: "aegisops.sarif.json"
+    default: "bolaproof.sarif.json"
   proof-out:
     description: "Where to write the redacted proof-bundle markdown"
     required: false
-    default: "aegisops-proof.md"
+    default: "bolaproof-proof.md"
   repo-path:
     description: "Optional repo checkout for the static-only tier"
     required: false
@@ -44,22 +44,22 @@ runs:
       uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-    - name: Run AegisOps scan (passive by default)
+    - name: Run BolaProof scan (passive by default)
       shell: bash
       run: |
-        python3 -m aegisops.agent "${{ inputs.target }}" --safe \
+        python3 -m bolaproof.agent "${{ inputs.target }}" --safe \
           --format sarif > "${{ inputs.sarif-out }}" || true
     - name: Static-only tier (separate from confirmed findings)
       if: inputs.repo-path != ''
       shell: bash
       run: |
         {
-          echo "## AegisOps static-only tier"
+          echo "## BolaProof static-only tier"
           echo ""
           echo "static candidates with reasons, not confirmed — nothing"
           echo "in this section is a confirmed finding."
           echo '```'
-          python3 -m aegisops.agent static "${{ inputs.repo-path }}" || true
+          python3 -m bolaproof.agent static "${{ inputs.repo-path }}" || true
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
     - name: Report-only summary (dry-run)
@@ -67,7 +67,7 @@ runs:
       shell: bash
       run: |
         {
-          echo "## AegisOps (dry-run / report-only)"
+          echo "## BolaProof (dry-run / report-only)"
           echo ""
           echo "SARIF written to \`${{ inputs.sarif-out }}\`; proof bundle"
           echo "at \`${{ inputs.proof-out }}\` if produced. Nothing was"

@@ -1,4 +1,4 @@
-"""AegisOps v11 recorded run: weak shop (auth profile + OSV + config scan)
+"""BolaProof v11 recorded run: weak shop (auth profile + OSV + config scan)
 → reports, artifacts, evidence bundles, replay recording, verify loop
 against the fixed shop + hardened configs with fix-survival mutations.
 All numbers in the v11 docs come from this run's receipts."""
@@ -13,10 +13,10 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
-from aegisops.agent import AegisAgent, write_artifacts
-from aegisops import evidence as evidence_mod, owasp
-from aegisops.report import render_markdown, render_html
-from aegisops.sarif import render_sarif, validate_sarif
+from bolaproof.agent import BolaProofAgent, write_artifacts
+from bolaproof import evidence as evidence_mod, owasp
+from bolaproof.report import render_markdown, render_html
+from bolaproof.sarif import render_sarif, validate_sarif
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH = {"username": "alice", "password": "wonderland",
@@ -34,7 +34,7 @@ def main():
     weak = serve(WeakHandler, 8765)
     fixed = serve(FixedHandler, 8766)
     try:
-        agent = AegisAgent(["http://127.0.0.1:8765"],
+        agent = BolaProofAgent(["http://127.0.0.1:8765"],
                            [("lodash", "4.17.20", "npm"), ("express", "4.17.1", "npm")],
                            auth=AUTH, config_dir=os.path.join(ROOT, "demo", "configs"),
                            parallel=6, seed=42)
@@ -44,23 +44,23 @@ def main():
         agent.config_dir = os.path.join(ROOT, "demo", "configs-fixed")
         verification = agent.verify_against(["http://127.0.0.1:8766"])
         agent.config_dir = os.path.join(ROOT, "demo", "configs")
-        fixed_result = AegisAgent(["http://127.0.0.1:8766"], auth=AUTH,
+        fixed_result = BolaProofAgent(["http://127.0.0.1:8766"], auth=AUTH,
                                   config_dir=os.path.join(ROOT, "demo", "configs-fixed"),
                                   log=lambda *_: None, seed=42).run()
         result["verify"] = verification
         result["fixedScore"] = fixed_result["score"]
         result["fixedFindings"] = len(fixed_result["findings"])
 
-        with open(os.path.join(ROOT, "aegisops-report-v11.json"), "w") as f:
+        with open(os.path.join(ROOT, "bolaproof-report-v11.json"), "w") as f:
             json.dump(result, f, indent=2)
-        with open(os.path.join(ROOT, "aegisops-report-v11.md"), "w") as f:
+        with open(os.path.join(ROOT, "bolaproof-report-v11.md"), "w") as f:
             f.write(render_markdown(result))
-        with open(os.path.join(ROOT, "aegisops-report-v11.html"), "w") as f:
+        with open(os.path.join(ROOT, "bolaproof-report-v11.html"), "w") as f:
             f.write(render_html(result))
         sarif = render_sarif(result)
         errors = validate_sarif(sarif)
         assert errors == [], errors
-        with open(os.path.join(ROOT, "aegisops-report-v11.sarif.json"), "w") as f:
+        with open(os.path.join(ROOT, "bolaproof-report-v11.sarif.json"), "w") as f:
             json.dump(sarif, f, indent=2)
 
         written = write_artifacts(result["actions"], os.path.join(ROOT, "artifacts-v11"))
@@ -73,7 +73,7 @@ def main():
         with open(os.path.join(ROOT, "verify-v11.json"), "w") as f:
             json.dump(verification, f, indent=2)
         with open(os.path.join(ROOT, "OWASP-COVERAGE-v11.md"), "w") as f:
-            f.write("# AegisOps OWASP coverage — v11 recorded run\n\n")
+            f.write("# BolaProof OWASP coverage — v11 recorded run\n\n")
             f.write(owasp.render_coverage_markdown(result["findings"], run_label="v11 run"))
             f.write("\n")
 
@@ -90,7 +90,7 @@ def main():
         print("STILL_OPEN", verification["still_open"])
         print("SURVIVAL", verification["fixSurvival"]["summary"],
               "breached", verification["fixSurvival"]["breached"])
-        for name in ("aegisops-report-v11.json", "aegisops-report-v11.sarif.json",
+        for name in ("bolaproof-report-v11.json", "bolaproof-report-v11.sarif.json",
                      "recording-v11.json", "verify-v11.json"):
             data = open(os.path.join(ROOT, name), "rb").read()
             print(name, hashlib.sha256(data).hexdigest())

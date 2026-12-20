@@ -4,4 +4,4 @@
 **Why it matters:** Secrets/source exposure leads directly to compromise.
 **Fix:** Block the path at the edge and rotate any exposed secrets.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

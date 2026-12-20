@@ -7,7 +7,7 @@ import json
 import shutil
 import unittest
 
-from aegisops import orchestrator as orch
+from bolaproof import orchestrator as orch
 
 needs_node = unittest.skipUnless(shutil.which("node"),
                                  "node required for demo app")
@@ -111,7 +111,7 @@ class AgentDemoEndToEnd(unittest.TestCase):
                             ["steps"].values()))
         json.dumps(state)  # state log is JSON-serializable
         self.assertTrue(lines[0].startswith(
-            "AegisOps is an AI-powered security engineer"))
+            "BolaProof is an AI-powered security engineer"))
 
     def test_cli_rejects_target_argument(self):
         self.assertEqual(orch.main(["https://example.com"]), 2)

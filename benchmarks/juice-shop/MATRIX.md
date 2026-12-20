@@ -5,7 +5,7 @@ engine tracks ground truth in both directions — a fix flips a
 confirmed cell to clean, and a deliberately introduced flaw flips a
 clean cell to confirmed — with no other cell moving. Fork patches are
 hand-applied test fixtures, labelled as such; they are not
-AegisOps-generated fixes and must never be pitched as such.
+BolaProof-generated fixes and must never be pitched as such.
 
 ## Legs
 

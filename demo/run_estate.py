@@ -14,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
 from demo.variant_targets import PartiallyFixedHandler, LegacyHandler
-from aegisops.agent import AegisAgent
+from bolaproof.agent import BolaProofAgent
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH = {"username": "alice", "password": "wonderland",
@@ -36,7 +36,7 @@ def main():
     names = {targets[0]: "weak shop", targets[1]: "fixed shop",
              targets[2]: "partially-fixed shop", targets[3]: "legacy shop"}
     try:
-        result = AegisAgent(targets, auth=AUTH, parallel=6, seed=42,
+        result = BolaProofAgent(targets, auth=AUTH, parallel=6, seed=42,
                             log=lambda *_: None).run()
         estate = result["estate"]
         print("ESTATE_SCORE", estate["estateScore"])
@@ -51,7 +51,7 @@ def main():
             runs = []
             for _ in range(3):
                 t0 = time.time()
-                AegisAgent(targets, auth=AUTH, parallel=workers, seed=42,
+                BolaProofAgent(targets, auth=AUTH, parallel=workers, seed=42,
                            log=lambda *_: None).run()
                 runs.append(time.time() - t0)
             timings[workers] = round(statistics.median(runs), 2)

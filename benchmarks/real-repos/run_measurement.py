@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real-repo measurement for AegisOps v16.2.0 (local labs only).
+"""Real-repo measurement for BolaProof v16.2.0 (local labs only).
 
 Serial per repo: shallow clone -> static (read_express_code + local Semgrep
 rules) -> npm install (--ignore-scripts, serialized) -> boot on loopback with
@@ -13,7 +13,7 @@ import urllib.error, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, REPO_ROOT)
-from aegisops import idor  # noqa: E402
+from bolaproof import idor  # noqa: E402
 
 WORK = os.path.join(HERE, "work")
 RAW = os.path.join(HERE, "raw")

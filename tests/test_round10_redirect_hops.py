@@ -13,7 +13,7 @@ import copy
 import json
 import unittest
 
-from aegisops import app_profile
+from bolaproof import app_profile
 from tests.test_round8_app_profile import BASE, PROFILE, FakeApp, _ctx
 
 

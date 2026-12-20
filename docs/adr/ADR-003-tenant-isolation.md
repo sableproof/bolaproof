@@ -4,7 +4,7 @@ Status: Accepted (v10 core, hardened in v14)
 
 ## Context
 
-The SaaS core (`aegisops/server.py`) hosts multiple workspaces in one
+The SaaS core (`bolaproof/server.py`) hosts multiple workspaces in one
 process. Tenant A's findings, schedules, alerts, branding, and stored
 authorization must never be readable or writable by tenant B, and a
 tenant must never be able to aim the scanner outside its own
@@ -38,7 +38,7 @@ property of the *access patterns*, not of the storage engine.
   allowlisted domain resolving to a private address is still blocked
   unless a lab flag lifts that category.
 - **Fairness**: per-tenant concurrent-run cap (default 2,
-  `AEGISOPS_MAX_CONCURRENT_PER_TENANT`); excess runs get HTTP 429
+  `BOLAPROOF_MAX_CONCURRENT_PER_TENANT`); excess runs get HTTP 429
   with a clear message rather than queueing silently. Cancellation
   is tenant-checked (a tenant cannot cancel another's run).
 - **Idempotency keys are tenant-scoped**: `(tenant_id, key)` — the

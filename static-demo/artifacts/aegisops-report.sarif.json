@@ -5,15 +5,15 @@
     {
       "tool": {
         "driver": {
-          "name": "AegisOps",
+          "name": "BolaProof",
           "version": "9.0.0",
-          "informationUri": "https://github.com/2t2ot/aegisops",
+          "informationUri": "https://github.com/2t2ot/bolaproof",
           "rules": [
             {
-              "id": "aegisops/cache",
+              "id": "bolaproof/cache",
               "name": "cache",
               "shortDescription": {
-                "text": "AegisOps check: cache"
+                "text": "BolaProof check: cache"
               },
               "fullDescription": {
                 "text": "Shared caches may store and replay private responses."
@@ -27,7 +27,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "cache",
                   "a04:2021",
                   "cwe-525"
@@ -39,10 +39,10 @@
               }
             },
             {
-              "id": "aegisops/cache-key",
+              "id": "bolaproof/cache-key",
               "name": "cache_key",
               "shortDescription": {
-                "text": "AegisOps check: cache-key"
+                "text": "BolaProof check: cache-key"
               },
               "fullDescription": {
                 "text": "Attacker-controlled host is baked into a shared-cacheable page; one poisoned response is served to all visitors (stored XSS / redirect / defacement at scale)."
@@ -56,7 +56,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "cache-key",
                   "a04:2021",
                   "cwe-444"
@@ -68,10 +68,10 @@
               }
             },
             {
-              "id": "aegisops/cookies",
+              "id": "bolaproof/cookies",
               "name": "cookies",
               "shortDescription": {
-                "text": "AegisOps check: cookies"
+                "text": "BolaProof check: cookies"
               },
               "fullDescription": {
                 "text": "Script-readable cookies turn any XSS into session theft."
@@ -85,7 +85,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "cookies",
                   "a07:2021",
                   "cwe-614"
@@ -97,10 +97,10 @@
               }
             },
             {
-              "id": "aegisops/cors",
+              "id": "bolaproof/cors",
               "name": "cors",
               "shortDescription": {
-                "text": "AegisOps check: cors"
+                "text": "BolaProof check: cors"
               },
               "fullDescription": {
                 "text": "Any site can read authenticated responses cross-origin."
@@ -114,7 +114,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "cors",
                   "a05:2021",
                   "cwe-942"
@@ -126,16 +126,16 @@
               }
             },
             {
-              "id": "aegisops/dependencies",
+              "id": "bolaproof/dependencies",
               "name": "dependencies",
               "shortDescription": {
-                "text": "AegisOps check: dependencies"
+                "text": "BolaProof check: dependencies"
               },
               "fullDescription": {
                 "text": "Known-vulnerable dependency in production."
               },
               "help": {
-                "text": "Upgrade to a fixed version; re-run AegisOps to verify."
+                "text": "Upgrade to a fixed version; re-run BolaProof to verify."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -143,7 +143,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "dependencies",
                   "a06:2021",
                   "cwe-1104"
@@ -155,10 +155,10 @@
               }
             },
             {
-              "id": "aegisops/directory-listing",
+              "id": "bolaproof/directory-listing",
               "name": "directory_listing",
               "shortDescription": {
-                "text": "AegisOps check: directory-listing"
+                "text": "BolaProof check: directory-listing"
               },
               "fullDescription": {
                 "text": "Listings enumerate files attackers should never see."
@@ -172,7 +172,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "directory-listing",
                   "a05:2021",
                   "cwe-548"
@@ -184,10 +184,10 @@
               }
             },
             {
-              "id": "aegisops/exposed-files",
+              "id": "bolaproof/exposed-files",
               "name": "exposed_files",
               "shortDescription": {
-                "text": "AegisOps check: exposed-files"
+                "text": "BolaProof check: exposed-files"
               },
               "fullDescription": {
                 "text": "Secrets/source exposure leads directly to compromise."
@@ -201,7 +201,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "exposed-files",
                   "a05:2021",
                   "cwe-538"
@@ -213,10 +213,10 @@
               }
             },
             {
-              "id": "aegisops/graphql-introspection",
+              "id": "bolaproof/graphql-introspection",
               "name": "graphql_introspection",
               "shortDescription": {
-                "text": "AegisOps check: graphql-introspection"
+                "text": "BolaProof check: graphql-introspection"
               },
               "fullDescription": {
                 "text": "Introspection hands attackers the complete API map \u2014 every type, mutation and admin surface \u2014 turning blind probing into targeted exploitation."
@@ -230,7 +230,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "graphql-introspection",
                   "a05:2021",
                   "cwe-200"
@@ -242,10 +242,10 @@
               }
             },
             {
-              "id": "aegisops/http-methods",
+              "id": "bolaproof/http-methods",
               "name": "http_methods",
               "shortDescription": {
-                "text": "AegisOps check: http-methods"
+                "text": "BolaProof check: http-methods"
               },
               "fullDescription": {
                 "text": "TRACE enables cross-site tracing (XST) header reflection."
@@ -259,7 +259,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "http-methods",
                   "a05:2021",
                   "cwe-693"
@@ -271,10 +271,10 @@
               }
             },
             {
-              "id": "aegisops/idor-bac",
+              "id": "bolaproof/idor-bac",
               "name": "idor_bac",
               "shortDescription": {
-                "text": "AegisOps check: idor-bac"
+                "text": "BolaProof check: idor-bac"
               },
               "fullDescription": {
                 "text": "Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering."
@@ -288,7 +288,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "idor-bac",
                   "a01:2021",
                   "cwe-862"
@@ -300,10 +300,10 @@
               }
             },
             {
-              "id": "aegisops/info-leak",
+              "id": "bolaproof/info-leak",
               "name": "info_leak",
               "shortDescription": {
-                "text": "AegisOps check: info-leak"
+                "text": "BolaProof check: info-leak"
               },
               "fullDescription": {
                 "text": "Version disclosure speeds up attacker fingerprinting."
@@ -317,7 +317,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "info-leak",
                   "a05:2021",
                   "cwe-200"
@@ -329,10 +329,10 @@
               }
             },
             {
-              "id": "aegisops/jwt-none",
+              "id": "bolaproof/jwt-none",
               "name": "jwt_none",
               "shortDescription": {
-                "text": "AegisOps check: jwt-none"
+                "text": "BolaProof check: jwt-none"
               },
               "fullDescription": {
                 "text": "If the verifier trusts the token's own alg header, anyone mints an admin token with no key at all \u2014 full authentication bypass."
@@ -346,7 +346,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "jwt-none",
                   "a07:2021",
                   "cwe-347"
@@ -358,10 +358,10 @@
               }
             },
             {
-              "id": "aegisops/mass-assignment",
+              "id": "bolaproof/mass-assignment",
               "name": "mass_assignment",
               "shortDescription": {
-                "text": "AegisOps check: mass-assignment"
+                "text": "BolaProof check: mass-assignment"
               },
               "fullDescription": {
                 "text": "Binding request fields straight onto the user record lets any user self-promote to admin \u2014 privilege escalation without an exploit chain."
@@ -375,7 +375,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "mass-assignment",
                   "a01:2021",
                   "cwe-915"
@@ -387,10 +387,10 @@
               }
             },
             {
-              "id": "aegisops/object-injection",
+              "id": "bolaproof/object-injection",
               "name": "object_injection",
               "shortDescription": {
-                "text": "AegisOps check: object-injection"
+                "text": "BolaProof check: object-injection"
               },
               "fullDescription": {
                 "text": "Deserializing attacker-controlled objects triggers magic methods (__wakeup/__unserialize) in gadget classes \u2014 property-oriented programming to file write or code execution."
@@ -404,7 +404,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "object-injection",
                   "a08:2021",
                   "cwe-502"
@@ -416,10 +416,10 @@
               }
             },
             {
-              "id": "aegisops/open-redirect",
+              "id": "bolaproof/open-redirect",
               "name": "open_redirect",
               "shortDescription": {
-                "text": "AegisOps check: open-redirect"
+                "text": "BolaProof check: open-redirect"
               },
               "fullDescription": {
                 "text": "Open redirects power phishing and OAuth token theft chains."
@@ -433,7 +433,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "open-redirect",
                   "a01:2021",
                   "cwe-601"
@@ -445,10 +445,10 @@
               }
             },
             {
-              "id": "aegisops/path-traversal",
+              "id": "bolaproof/path-traversal",
               "name": "path_traversal",
               "shortDescription": {
-                "text": "AegisOps check: path-traversal"
+                "text": "BolaProof check: path-traversal"
               },
               "fullDescription": {
                 "text": "Uncanonicalized file paths read arbitrary files (config, credentials, source) outside the web root."
@@ -462,7 +462,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "path-traversal",
                   "a01:2021",
                   "cwe-22"
@@ -474,10 +474,10 @@
               }
             },
             {
-              "id": "aegisops/race",
+              "id": "bolaproof/race",
               "name": "race",
               "shortDescription": {
-                "text": "AegisOps check: race"
+                "text": "BolaProof check: race"
               },
               "fullDescription": {
                 "text": "Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times."
@@ -491,7 +491,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "race",
                   "a04:2021",
                   "cwe-362"
@@ -503,10 +503,10 @@
               }
             },
             {
-              "id": "aegisops/reflection",
+              "id": "bolaproof/reflection",
               "name": "reflection",
               "shortDescription": {
-                "text": "AegisOps check: reflection"
+                "text": "BolaProof check: reflection"
               },
               "fullDescription": {
                 "text": "Unescaped reflection is the classic reflected-XSS sink."
@@ -520,7 +520,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "reflection",
                   "a03:2021",
                   "cwe-79"
@@ -532,10 +532,10 @@
               }
             },
             {
-              "id": "aegisops/reset-poisoning",
+              "id": "bolaproof/reset-poisoning",
               "name": "reset_poisoning",
               "shortDescription": {
-                "text": "AegisOps check: reset-poisoning"
+                "text": "BolaProof check: reset-poisoning"
               },
               "fullDescription": {
                 "text": "Victims receive genuine reset emails whose links point at the attacker's host; one click leaks the reset token and the account."
@@ -549,7 +549,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "reset-poisoning",
                   "a07:2021",
                   "cwe-640"
@@ -561,10 +561,10 @@
               }
             },
             {
-              "id": "aegisops/security-headers",
+              "id": "bolaproof/security-headers",
               "name": "security_headers",
               "shortDescription": {
-                "text": "AegisOps check: security-headers"
+                "text": "BolaProof check: security-headers"
               },
               "fullDescription": {
                 "text": "Missing CSP allows XSS impact amplification."
@@ -578,7 +578,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "security-headers",
                   "a05:2021",
                   "cwe-693"
@@ -590,10 +590,10 @@
               }
             },
             {
-              "id": "aegisops/security-txt",
+              "id": "bolaproof/security-txt",
               "name": "security_txt",
               "shortDescription": {
-                "text": "AegisOps check: security-txt"
+                "text": "BolaProof check: security-txt"
               },
               "fullDescription": {
                 "text": "Researchers cannot reach you; findings go unreported or public."
@@ -607,7 +607,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "security-txt",
                   "a05:2021",
                   "cwe-1059"
@@ -619,10 +619,10 @@
               }
             },
             {
-              "id": "aegisops/sibling-sweep",
+              "id": "bolaproof/sibling-sweep",
               "name": "sibling_sweep",
               "shortDescription": {
-                "text": "AegisOps check: sibling-sweep"
+                "text": "BolaProof check: sibling-sweep"
               },
               "fullDescription": {
                 "text": "The fix covered one spelling of the route; sibling spellings reach the same privileged surface."
@@ -636,7 +636,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "sibling-sweep",
                   "a01:2021",
                   "cwe-862"
@@ -648,10 +648,10 @@
               }
             },
             {
-              "id": "aegisops/ssrf",
+              "id": "bolaproof/ssrf",
               "name": "ssrf",
               "shortDescription": {
-                "text": "AegisOps check: ssrf"
+                "text": "BolaProof check: ssrf"
               },
               "fullDescription": {
                 "text": "Server-side fetch of attacker URLs reaches loopback/internal services and cloud metadata; read-back turns SSRF into credential theft."
@@ -665,7 +665,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "ssrf",
                   "a10:2021",
                   "cwe-918"
@@ -677,10 +677,10 @@
               }
             },
             {
-              "id": "aegisops/state-machine",
+              "id": "bolaproof/state-machine",
               "name": "state_machine",
               "shortDescription": {
-                "text": "AegisOps check: state-machine"
+                "text": "BolaProof check: state-machine"
               },
               "fullDescription": {
                 "text": "Illegal lifecycle transitions enable refund-after-delivery and inventory/accounting corruption."
@@ -694,7 +694,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "state-machine",
                   "a04:2021",
                   "cwe-841"
@@ -706,10 +706,10 @@
               }
             },
             {
-              "id": "aegisops/template-injection",
+              "id": "bolaproof/template-injection",
               "name": "template_injection",
               "shortDescription": {
-                "text": "AegisOps check: template-injection"
+                "text": "BolaProof check: template-injection"
               },
               "fullDescription": {
                 "text": "Template evaluation of user input escalates to sandbox escape and remote code execution in most engines."
@@ -723,7 +723,7 @@
               "properties": {
                 "tags": [
                   "security",
-                  "aegisops",
+                  "bolaproof",
                   "template-injection",
                   "a03:2021",
                   "cwe-1336"
@@ -744,7 +744,7 @@
       ],
       "results": [
         {
-          "ruleId": "aegisops/exposed-files",
+          "ruleId": "bolaproof/exposed-files",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -766,7 +766,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "063c1c17f86806c4b4430e7c1a01454c"
+            "bolaproof/v1": "063c1c17f86806c4b4430e7c1a01454c"
           },
           "properties": {
             "severity": "critical",
@@ -778,7 +778,7 @@
           }
         },
         {
-          "ruleId": "aegisops/exposed-files",
+          "ruleId": "bolaproof/exposed-files",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -800,7 +800,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "851536fb51d53d7b48a73a5c7d70c31a"
+            "bolaproof/v1": "851536fb51d53d7b48a73a5c7d70c31a"
           },
           "properties": {
             "severity": "critical",
@@ -812,7 +812,7 @@
           }
         },
         {
-          "ruleId": "aegisops/exposed-files",
+          "ruleId": "bolaproof/exposed-files",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -834,7 +834,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "2e50c40d4a618b6963717d47d26381d6"
+            "bolaproof/v1": "2e50c40d4a618b6963717d47d26381d6"
           },
           "properties": {
             "severity": "critical",
@@ -846,7 +846,7 @@
           }
         },
         {
-          "ruleId": "aegisops/exposed-files",
+          "ruleId": "bolaproof/exposed-files",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -868,7 +868,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "d612884fe8284dcd832ee974e41efb25"
+            "bolaproof/v1": "d612884fe8284dcd832ee974e41efb25"
           },
           "properties": {
             "severity": "critical",
@@ -880,7 +880,7 @@
           }
         },
         {
-          "ruleId": "aegisops/ssrf",
+          "ruleId": "bolaproof/ssrf",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -902,7 +902,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "2d95d5077839e6db4d77203172fcbbd9"
+            "bolaproof/v1": "2d95d5077839e6db4d77203172fcbbd9"
           },
           "properties": {
             "severity": "critical",
@@ -914,11 +914,11 @@
           }
         },
         {
-          "ruleId": "aegisops/jwt-none",
+          "ruleId": "bolaproof/jwt-none",
           "level": "error",
           "kind": "fail",
           "message": {
-            "text": "JWT alg=none accepted: unsigned token authenticates as admin \u2014 alg=none token (role=admin) -> HTTP 200 {\"user\": \"aegisops-probe\", \"role\": \"admin\", \"secret\": \"demo-admin-data\"}"
+            "text": "JWT alg=none accepted: unsigned token authenticates as admin \u2014 alg=none token (role=admin) -> HTTP 200 {\"user\": \"bolaproof-probe\", \"role\": \"admin\", \"secret\": \"demo-admin-data\"}"
           },
           "locations": [
             {
@@ -936,7 +936,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "3e437cce2101716d2277c8a1591ae68b"
+            "bolaproof/v1": "3e437cce2101716d2277c8a1591ae68b"
           },
           "properties": {
             "severity": "critical",
@@ -948,7 +948,7 @@
           }
         },
         {
-          "ruleId": "aegisops/idor-bac",
+          "ruleId": "bolaproof/idor-bac",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -970,7 +970,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "841fd1843810eb47f4f7d0acbb759799"
+            "bolaproof/v1": "841fd1843810eb47f4f7d0acbb759799"
           },
           "properties": {
             "severity": "critical",
@@ -982,7 +982,7 @@
           }
         },
         {
-          "ruleId": "aegisops/dependencies",
+          "ruleId": "bolaproof/dependencies",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1004,19 +1004,19 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "f59970f3dde29ef4fabff25c0a1f501d"
+            "bolaproof/v1": "f59970f3dde29ef4fabff25c0a1f501d"
           },
           "properties": {
             "severity": "high",
             "priority": 88,
             "why": "Known-vulnerable dependency in production.",
-            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "fix": "Upgrade to a fixed version; re-run BolaProof to verify.",
             "owasp": "A06:2021 Vulnerable and Outdated Components",
             "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
           }
         },
         {
-          "ruleId": "aegisops/dependencies",
+          "ruleId": "bolaproof/dependencies",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1038,19 +1038,19 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "867ab7216bbc5a11ada06899d1927785"
+            "bolaproof/v1": "867ab7216bbc5a11ada06899d1927785"
           },
           "properties": {
             "severity": "high",
             "priority": 88,
             "why": "Known-vulnerable dependency in production.",
-            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "fix": "Upgrade to a fixed version; re-run BolaProof to verify.",
             "owasp": "A06:2021 Vulnerable and Outdated Components",
             "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
           }
         },
         {
-          "ruleId": "aegisops/dependencies",
+          "ruleId": "bolaproof/dependencies",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1072,19 +1072,19 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "4ad1bad819e7471cf3b1219e51645e2f"
+            "bolaproof/v1": "4ad1bad819e7471cf3b1219e51645e2f"
           },
           "properties": {
             "severity": "high",
             "priority": 88,
             "why": "Known-vulnerable dependency in production.",
-            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "fix": "Upgrade to a fixed version; re-run BolaProof to verify.",
             "owasp": "A06:2021 Vulnerable and Outdated Components",
             "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
           }
         },
         {
-          "ruleId": "aegisops/dependencies",
+          "ruleId": "bolaproof/dependencies",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1106,19 +1106,19 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "ea6e1aaa55367a5ff00b85a38bb65688"
+            "bolaproof/v1": "ea6e1aaa55367a5ff00b85a38bb65688"
           },
           "properties": {
             "severity": "high",
             "priority": 88,
             "why": "Known-vulnerable dependency in production.",
-            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "fix": "Upgrade to a fixed version; re-run BolaProof to verify.",
             "owasp": "A06:2021 Vulnerable and Outdated Components",
             "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
           }
         },
         {
-          "ruleId": "aegisops/dependencies",
+          "ruleId": "bolaproof/dependencies",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1140,19 +1140,19 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "132b63662546e4bc1dfb3f8f81c4c38a"
+            "bolaproof/v1": "132b63662546e4bc1dfb3f8f81c4c38a"
           },
           "properties": {
             "severity": "high",
             "priority": 88,
             "why": "Known-vulnerable dependency in production.",
-            "fix": "Upgrade to a fixed version; re-run AegisOps to verify.",
+            "fix": "Upgrade to a fixed version; re-run BolaProof to verify.",
             "owasp": "A06:2021 Vulnerable and Outdated Components",
             "cwe": "CWE-1104 Use of Unmaintained Third-Party Components"
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1174,7 +1174,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "97865fd282f99aed6107f7beb8f82a0e"
+            "bolaproof/v1": "97865fd282f99aed6107f7beb8f82a0e"
           },
           "properties": {
             "severity": "high",
@@ -1186,7 +1186,7 @@
           }
         },
         {
-          "ruleId": "aegisops/state-machine",
+          "ruleId": "bolaproof/state-machine",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1208,7 +1208,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "a88f8da8bcff646535e34cffad102055"
+            "bolaproof/v1": "a88f8da8bcff646535e34cffad102055"
           },
           "properties": {
             "severity": "high",
@@ -1220,7 +1220,7 @@
           }
         },
         {
-          "ruleId": "aegisops/state-machine",
+          "ruleId": "bolaproof/state-machine",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1242,7 +1242,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "c698087eb255e8b54e60639ed4183c14"
+            "bolaproof/v1": "c698087eb255e8b54e60639ed4183c14"
           },
           "properties": {
             "severity": "high",
@@ -1254,11 +1254,11 @@
           }
         },
         {
-          "ruleId": "aegisops/cache-key",
+          "ruleId": "bolaproof/cache-key",
           "level": "error",
           "kind": "fail",
           "message": {
-            "text": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) \u2014 X-Forwarded-Host: aegisops-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)"
+            "text": "Unkeyed X-Forwarded-Host reflected in cacheable response (cache poisoning) \u2014 X-Forwarded-Host: bolaproof-poison.example reflected in body; Cache-Control: public, max-age=3600; Vary: (absent)"
           },
           "locations": [
             {
@@ -1276,7 +1276,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "245b3a1ddca169f2a4c5ff7aba2eb1c6"
+            "bolaproof/v1": "245b3a1ddca169f2a4c5ff7aba2eb1c6"
           },
           "properties": {
             "severity": "high",
@@ -1288,7 +1288,7 @@
           }
         },
         {
-          "ruleId": "aegisops/sibling-sweep",
+          "ruleId": "bolaproof/sibling-sweep",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1310,7 +1310,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "61b622f271bf8407bcd48034bfadf183"
+            "bolaproof/v1": "61b622f271bf8407bcd48034bfadf183"
           },
           "properties": {
             "severity": "high",
@@ -1322,11 +1322,11 @@
           }
         },
         {
-          "ruleId": "aegisops/mass-assignment",
+          "ruleId": "bolaproof/mass-assignment",
           "level": "error",
           "kind": "fail",
           "message": {
-            "text": "Mass assignment: profile update accepts privileged role fields \u2014 POST {name, role:admin, is_admin:true} -> HTTP 200 {\"name\": \"aegisops-probe\", \"role\": \"admin\", \"is_admin\": true}"
+            "text": "Mass assignment: profile update accepts privileged role fields \u2014 POST {name, role:admin, is_admin:true} -> HTTP 200 {\"name\": \"bolaproof-probe\", \"role\": \"admin\", \"is_admin\": true}"
           },
           "locations": [
             {
@@ -1344,7 +1344,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "9d854e6f21903484fb3d17dc78426713"
+            "bolaproof/v1": "9d854e6f21903484fb3d17dc78426713"
           },
           "properties": {
             "severity": "high",
@@ -1356,7 +1356,7 @@
           }
         },
         {
-          "ruleId": "aegisops/cors",
+          "ruleId": "bolaproof/cors",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1378,7 +1378,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "e42c85de45e1315f690f195348f46e20"
+            "bolaproof/v1": "e42c85de45e1315f690f195348f46e20"
           },
           "properties": {
             "severity": "high",
@@ -1390,7 +1390,7 @@
           }
         },
         {
-          "ruleId": "aegisops/template-injection",
+          "ruleId": "bolaproof/template-injection",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1412,7 +1412,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "717e28d1fdf99bed9c1504bb38b52de7"
+            "bolaproof/v1": "717e28d1fdf99bed9c1504bb38b52de7"
           },
           "properties": {
             "severity": "high",
@@ -1424,7 +1424,7 @@
           }
         },
         {
-          "ruleId": "aegisops/path-traversal",
+          "ruleId": "bolaproof/path-traversal",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1446,7 +1446,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "c26cf17bc042babccaea6c63738b9c26"
+            "bolaproof/v1": "c26cf17bc042babccaea6c63738b9c26"
           },
           "properties": {
             "severity": "high",
@@ -1458,11 +1458,11 @@
           }
         },
         {
-          "ruleId": "aegisops/object-injection",
+          "ruleId": "bolaproof/object-injection",
           "level": "error",
           "kind": "fail",
           "message": {
-            "text": "Object injection: serialized gadget object reaches wakeup hook \u2014 benign array import -> HTTP 200 (no canary); O:11:\"AdminExport\" payload -> HTTP 200 with AEGISOPS-OBJECT-INJECTION-CANARY"
+            "text": "Object injection: serialized gadget object reaches wakeup hook \u2014 benign array import -> HTTP 200 (no canary); O:11:\"AdminExport\" payload -> HTTP 200 with BOLAPROOF-OBJECT-INJECTION-CANARY"
           },
           "locations": [
             {
@@ -1480,7 +1480,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "c5be48565912f687581d2f2308ed6480"
+            "bolaproof/v1": "c5be48565912f687581d2f2308ed6480"
           },
           "properties": {
             "severity": "high",
@@ -1492,11 +1492,11 @@
           }
         },
         {
-          "ruleId": "aegisops/reset-poisoning",
+          "ruleId": "bolaproof/reset-poisoning",
           "level": "error",
           "kind": "fail",
           "message": {
-            "text": "Password-reset host-header poisoning (reset link uses attacker host) \u2014 X-Forwarded-Host: aegisops-poison.example -> reset link {\"reset_link\": \"https://aegisops-poison.example/reset?token=demo-token\"}"
+            "text": "Password-reset host-header poisoning (reset link uses attacker host) \u2014 X-Forwarded-Host: bolaproof-poison.example -> reset link {\"reset_link\": \"https://bolaproof-poison.example/reset?token=demo-token\"}"
           },
           "locations": [
             {
@@ -1514,7 +1514,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "362c715734a7626b26eea7c3de9a790a"
+            "bolaproof/v1": "362c715734a7626b26eea7c3de9a790a"
           },
           "properties": {
             "severity": "high",
@@ -1526,7 +1526,7 @@
           }
         },
         {
-          "ruleId": "aegisops/race",
+          "ruleId": "bolaproof/race",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1548,7 +1548,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "d7c59ba57c596b9a56fa91400406caa6"
+            "bolaproof/v1": "d7c59ba57c596b9a56fa91400406caa6"
           },
           "properties": {
             "severity": "high",
@@ -1560,7 +1560,7 @@
           }
         },
         {
-          "ruleId": "aegisops/graphql-introspection",
+          "ruleId": "bolaproof/graphql-introspection",
           "level": "error",
           "kind": "fail",
           "message": {
@@ -1582,7 +1582,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "001ae0f616f71c663deccdb6a4cce6e1"
+            "bolaproof/v1": "001ae0f616f71c663deccdb6a4cce6e1"
           },
           "properties": {
             "severity": "high",
@@ -1594,7 +1594,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1616,7 +1616,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "a6033715757a3246a2ee43c38508625a"
+            "bolaproof/v1": "a6033715757a3246a2ee43c38508625a"
           },
           "properties": {
             "severity": "medium",
@@ -1628,7 +1628,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1650,7 +1650,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "41783c3cd1fbc21b814fae525764040e"
+            "bolaproof/v1": "41783c3cd1fbc21b814fae525764040e"
           },
           "properties": {
             "severity": "medium",
@@ -1662,7 +1662,7 @@
           }
         },
         {
-          "ruleId": "aegisops/state-machine",
+          "ruleId": "bolaproof/state-machine",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1684,7 +1684,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "3a6f7d18d7cbad2f7e01a0f7ca5bf96f"
+            "bolaproof/v1": "3a6f7d18d7cbad2f7e01a0f7ca5bf96f"
           },
           "properties": {
             "severity": "medium",
@@ -1696,7 +1696,7 @@
           }
         },
         {
-          "ruleId": "aegisops/cache-key",
+          "ruleId": "bolaproof/cache-key",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1718,7 +1718,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "b5799bc8c4b7cf555a3dffc17012d4e8"
+            "bolaproof/v1": "b5799bc8c4b7cf555a3dffc17012d4e8"
           },
           "properties": {
             "severity": "medium",
@@ -1730,11 +1730,11 @@
           }
         },
         {
-          "ruleId": "aegisops/sibling-sweep",
+          "ruleId": "bolaproof/sibling-sweep",
           "level": "warning",
           "kind": "fail",
           "message": {
-            "text": "Redirect guard sibling: protocol-relative // URL bypasses prefix check \u2014 GET /go?next=//example.com/... -> HTTP 302 Location: //example.com/aegisops-probe"
+            "text": "Redirect guard sibling: protocol-relative // URL bypasses prefix check \u2014 GET /go?next=//example.com/... -> HTTP 302 Location: //example.com/bolaproof-probe"
           },
           "locations": [
             {
@@ -1752,7 +1752,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "091428eae7fd250c756c488e69ed1dcd"
+            "bolaproof/v1": "091428eae7fd250c756c488e69ed1dcd"
           },
           "properties": {
             "severity": "medium",
@@ -1764,7 +1764,7 @@
           }
         },
         {
-          "ruleId": "aegisops/cookies",
+          "ruleId": "bolaproof/cookies",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1786,7 +1786,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "0e75a649387095a2a5988fa6692c60dd"
+            "bolaproof/v1": "0e75a649387095a2a5988fa6692c60dd"
           },
           "properties": {
             "severity": "medium",
@@ -1798,11 +1798,11 @@
           }
         },
         {
-          "ruleId": "aegisops/reflection",
+          "ruleId": "bolaproof/reflection",
           "level": "warning",
           "kind": "fail",
           "message": {
-            "text": "User input reflected unescaped (XSS candidate) \u2014 Canary aegisops7f3a<probe> reflected verbatim"
+            "text": "User input reflected unescaped (XSS candidate) \u2014 Canary bolaproof7f3a<probe> reflected verbatim"
           },
           "locations": [
             {
@@ -1820,7 +1820,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "c8b39ca820d9c052d35478bafeeba6b6"
+            "bolaproof/v1": "c8b39ca820d9c052d35478bafeeba6b6"
           },
           "properties": {
             "severity": "medium",
@@ -1832,11 +1832,11 @@
           }
         },
         {
-          "ruleId": "aegisops/open-redirect",
+          "ruleId": "bolaproof/open-redirect",
           "level": "warning",
           "kind": "fail",
           "message": {
-            "text": "Open redirect to arbitrary external URL \u2014 HTTP 302 Location: https://example.com/aegisops-probe"
+            "text": "Open redirect to arbitrary external URL \u2014 HTTP 302 Location: https://example.com/bolaproof-probe"
           },
           "locations": [
             {
@@ -1854,7 +1854,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "6466c5cec91da99e02e519804407fd6f"
+            "bolaproof/v1": "6466c5cec91da99e02e519804407fd6f"
           },
           "properties": {
             "severity": "medium",
@@ -1866,7 +1866,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -1888,7 +1888,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "f8da70672222ca9407ce7d22ab788f07"
+            "bolaproof/v1": "f8da70672222ca9407ce7d22ab788f07"
           },
           "properties": {
             "severity": "low",
@@ -1900,7 +1900,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -1922,7 +1922,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "387dc820c9aca1e01b5668fc259ad21b"
+            "bolaproof/v1": "387dc820c9aca1e01b5668fc259ad21b"
           },
           "properties": {
             "severity": "low",
@@ -1934,7 +1934,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-headers",
+          "ruleId": "bolaproof/security-headers",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -1956,7 +1956,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "7300cc19444c6ecf6df2e4dffb126226"
+            "bolaproof/v1": "7300cc19444c6ecf6df2e4dffb126226"
           },
           "properties": {
             "severity": "low",
@@ -1968,7 +1968,7 @@
           }
         },
         {
-          "ruleId": "aegisops/http-methods",
+          "ruleId": "bolaproof/http-methods",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -1990,7 +1990,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "2ec283b8b660a791a2d427086f9dbeb0"
+            "bolaproof/v1": "2ec283b8b660a791a2d427086f9dbeb0"
           },
           "properties": {
             "severity": "medium",
@@ -2002,7 +2002,7 @@
           }
         },
         {
-          "ruleId": "aegisops/cache",
+          "ruleId": "bolaproof/cache",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -2024,7 +2024,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "8db8244c6cdf3accc44d4e87ffb17ea2"
+            "bolaproof/v1": "8db8244c6cdf3accc44d4e87ffb17ea2"
           },
           "properties": {
             "severity": "medium",
@@ -2036,7 +2036,7 @@
           }
         },
         {
-          "ruleId": "aegisops/directory-listing",
+          "ruleId": "bolaproof/directory-listing",
           "level": "warning",
           "kind": "fail",
           "message": {
@@ -2058,7 +2058,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "4686e96f238dd35297a1369bd6999dc2"
+            "bolaproof/v1": "4686e96f238dd35297a1369bd6999dc2"
           },
           "properties": {
             "severity": "medium",
@@ -2070,7 +2070,7 @@
           }
         },
         {
-          "ruleId": "aegisops/cookies",
+          "ruleId": "bolaproof/cookies",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -2092,7 +2092,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "58dc43ca1ceba6ce92e47ed2607da4bb"
+            "bolaproof/v1": "58dc43ca1ceba6ce92e47ed2607da4bb"
           },
           "properties": {
             "severity": "low",
@@ -2104,7 +2104,7 @@
           }
         },
         {
-          "ruleId": "aegisops/http-methods",
+          "ruleId": "bolaproof/http-methods",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -2126,7 +2126,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "7092935fda85f9d35baa23ab61baa628"
+            "bolaproof/v1": "7092935fda85f9d35baa23ab61baa628"
           },
           "properties": {
             "severity": "low",
@@ -2138,7 +2138,7 @@
           }
         },
         {
-          "ruleId": "aegisops/info-leak",
+          "ruleId": "bolaproof/info-leak",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -2160,7 +2160,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "b63c39066788e641b08dfd51bbd9fcce"
+            "bolaproof/v1": "b63c39066788e641b08dfd51bbd9fcce"
           },
           "properties": {
             "severity": "low",
@@ -2172,7 +2172,7 @@
           }
         },
         {
-          "ruleId": "aegisops/security-txt",
+          "ruleId": "bolaproof/security-txt",
           "level": "note",
           "kind": "fail",
           "message": {
@@ -2194,7 +2194,7 @@
             }
           ],
           "partialFingerprints": {
-            "aegisops/v1": "75fadd68aedf2b82615bc22b2d59f4f4"
+            "bolaproof/v1": "75fadd68aedf2b82615bc22b2d59f4f4"
           },
           "properties": {
             "severity": "low",

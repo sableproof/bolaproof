@@ -4,4 +4,4 @@
 **Why it matters:** Template evaluation of user input escalates to sandbox escape and remote code execution in most engines.
 **Fix:** Never render user input as a template; pass it as data with autoescaping on.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

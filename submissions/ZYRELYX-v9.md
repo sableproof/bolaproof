@@ -1,11 +1,11 @@
-# AegisOps — Live Web Posture Agent (Zyrelyx Global AI submission, v9)
+# BolaProof — Live Web Posture Agent (Zyrelyx Global AI submission, v9)
 
 > **⏱ 60-second judge walkthrough (zero setup):** open the live demo →
 > click **“Run full judge walkthrough”**. In ~19 seconds: perceive (26
 > probes) → plan (severity × exposure, OWASP/CWE) → act (37 artifacts) →
 > verify (re-probe flips 25 probes to PASS, score **13 → 100**, **38
 > resolved · 5 open · 0 new**). Then run live checks on a URL *you* choose.
-> Live demo: https://2t2ot.github.io/aegisops/ · Repo: https://github.com/2t2ot/aegisops
+> Live demo: https://2t2ot.github.io/bolaproof/ · Repo: https://github.com/2t2ot/bolaproof
 
 ## Technical Architecture (35%)
 ```
@@ -13,7 +13,7 @@ TARGETS → PERCEIVE (26 probes) → PLAN (rank + OWASP/CWE) → ACT (SARIF/patc
                                                               ↓
 JUDGE MODE ← DRIFT MONITOR (scheduled diffs) ← VERIFY (re-probe live deployment)
 ```
-- **Perceive**: 26 probes in `aegisops/tools.py` — posture checks
+- **Perceive**: 26 probes in `bolaproof/tools.py` — posture checks
   (headers/TLS/cookies/CORS/cache/security.txt) plus runtime detectors
   (SSRF fail-open, IDOR/BAC matrix, cache-key poisoning, state-machine
   transitions, barrier-synchronized race harness, template injection,
@@ -22,7 +22,7 @@ JUDGE MODE ← DRIFT MONITOR (scheduled diffs) ← VERIFY (re-probe live deploym
   host poisoning) and OSV dependency audit. Every detector fires on canary
   evidence, never on status codes alone.
 - **Plan**: dedupe → severity × exposure priority → OWASP Top 10 (2021) +
-  CWE annotation (`aegisops/owasp.py`). Full agent decision trace recorded
+  CWE annotation (`bolaproof/owasp.py`). Full agent decision trace recorded
   (`agent-trace-v9.log`) for judge audit.
 - **Act**: SARIF 2.1.0 with structural validator, downloadable `.patch` +
   nginx/Apache hardening configs + RFC 9116 security.txt, 25 GitHub issue
@@ -39,7 +39,7 @@ JUDGE MODE ← DRIFT MONITOR (scheduled diffs) ← VERIFY (re-probe live deploym
   on every push (`.github/workflows/ci.yml`).
 
 ## Innovation (25%)
-Static repo scanners report what *might* be wrong. AegisOps is, to our
+Static repo scanners report what *might* be wrong. BolaProof is, to our
 knowledge, the only agent in this field that **probes the live deployment
 and proves its fixes by re-probing it** — including runtime-only classes
 (races, cache poisoning, state machines, host-header poisoning) that static
@@ -72,6 +72,6 @@ Python · SARIF 2.1.0 · OWASP Top 10 · CWE · OSV.dev · GitHub Actions ·
 GitHub Pages · Piper TTS · ffmpeg · Pillow · ThreadingHTTPServer · HTML/JS
 
 ## Links
-- Live demo: https://2t2ot.github.io/aegisops/
-- Repo: https://github.com/2t2ot/aegisops
+- Live demo: https://2t2ot.github.io/bolaproof/
+- Repo: https://github.com/2t2ot/bolaproof
 - Local run: `python3 demo/run_demo_v9.py`

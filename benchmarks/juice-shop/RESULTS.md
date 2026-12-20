@@ -14,7 +14,7 @@ address/wallet cells ×2 with controls.
 ## Round 8 update (13 Dec 2026)
 
 Losses first: authenticated run STILL not executed. What changed:
-declarative profile engine shipped (aegisops/app_profile.py, 18
+declarative profile engine shipped (bolaproof/app_profile.py, 18
 tests incl. sabotage suite), profile.json (7 cells, attacker
 positive controls, anonymous public-exposure guard) and EXPECTED.md
 expected verdicts committed before first run (1c7fbfd). Packaged

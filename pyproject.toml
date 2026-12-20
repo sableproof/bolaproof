@@ -1,4 +1,4 @@
-# Tool configuration only (AegisOps is run from source; no build backend
+# Tool configuration only (BolaProof is run from source; no build backend
 # is declared because the project does not publish a wheel today).
 
 [tool.ruff]
@@ -23,8 +23,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aegisops"
-version = "16.11.0"
+name = "bolaproof"
+version = "16.12.0"
 description = "Closes the loop: finding -> PR -> retest -> proof on the live deployment"
 readme = "README.md"
 license = { text = "MIT" }
@@ -32,10 +32,10 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-aegisops = "aegisops.agent:main"
+bolaproof = "bolaproof.agent:main"
 
 [project.urls]
-Repository = "https://github.com/sableproof/aegisops"
+Repository = "https://github.com/sableproof/bolaproof"
 
 [tool.setuptools]
-packages = ["aegisops"]
+packages = ["bolaproof"]

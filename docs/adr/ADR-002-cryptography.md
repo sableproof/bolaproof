@@ -19,7 +19,7 @@ rewrite history and recompute the chain, and verification passed.
 ### Credential storage
 
 - **AEAD only.** New saves use a versioned envelope
-  (`aegisops-creds-v2`) recording the algorithm:
+  (`bolaproof-creds-v2`) recording the algorithm:
   - **AES-256-GCM** via the `cryptography` package when importable
     (declared in `requirements.txt`; install verified in the build
     environment).

@@ -8,8 +8,8 @@ import threading
 import unittest
 import urllib.request
 
-from aegisops import server
-from aegisops.agent import AegisAgent
+from bolaproof import server
+from bolaproof.agent import BolaProofAgent
 
 
 class SchedulerLoggingTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class SchedulerLoggingTests(unittest.TestCase):
                 {"errors": 0, "last_error": None, "last_error_time": None})
 
     def test_scheduler_error_recorded_and_logged_structured(self):
-        with self.assertLogs("aegisops.server", level="ERROR") as cm:
+        with self.assertLogs("bolaproof.server", level="ERROR") as cm:
             server._record_scheduler_error(
                 RuntimeError("boom"), schedule_id="sch_1", tenant_id="t_1")
         health = server.scheduler_health()
@@ -93,14 +93,14 @@ class ConcurrencyLimiterTests(unittest.TestCase):
 
 class CancellationTests(unittest.TestCase):
     def test_agent_honors_should_cancel_between_probes(self):
-        agent = AegisAgent(["http://127.0.0.1:9"], log=lambda *_: None,
+        agent = BolaProofAgent(["http://127.0.0.1:9"], log=lambda *_: None,
                            passive=True, should_cancel=lambda: True)
         result = agent.run()
         self.assertTrue(result["cancelled"])
         self.assertTrue(result["halted"])
 
     def test_agent_without_cancel_runs_normally(self):
-        agent = AegisAgent(["http://127.0.0.1:9"], log=lambda *_: None,
+        agent = BolaProofAgent(["http://127.0.0.1:9"], log=lambda *_: None,
                            passive=True)
         result = agent.run()
         self.assertFalse(result["cancelled"])

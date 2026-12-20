@@ -1,0 +1,56 @@
+name: Juice Shop matrix (legs A-current/B/C)
+# Runs the pre-registered three-build differential matrix on a hosted
+# runner (disk headroom the VM lacks): stock Juice Shop 20.5.0 rerun on
+# current BolaProof, leg B basket-fixed fixture, leg C broken-address
+# fixture. Expectations were committed in matrix.py before B/C ever ran.
+# Evidence JSON uploaded as artifact; nothing is claimed until a human
+# reads the run and commits the evidence files.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Download + verify Juice Shop 20.5.0 packaged release
+        run: |
+          curl -fsSL -o /tmp/juice.tgz https://github.com/juice-shop/juice-shop/releases/download/v20.5.0/juice-shop-20.5.0_node24_linux_x64.tgz
+          echo "a2601b603b820be00f226cc40fcaab28  /tmp/juice.tgz" | md5sum -c -
+          mkdir -p /tmp/juice && tar -xzf /tmp/juice.tgz -C /tmp/juice --strip-components=1
+      - name: Run legs (stock-current, B fixed, C broken)
+        run: |
+          set -u
+          run_leg () {
+            name="$1"; evidence="$2"
+            (cd /tmp/juice && PORT=3000 node build/app > /tmp/juice-$name.log 2>&1 & echo $! > /tmp/juice.pid)
+            for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/ > /dev/null && break; sleep 2; done
+            python3 benchmarks/juice-shop/run_juice.py 3000 "$evidence" || true
+            kill "$(cat /tmp/juice.pid)" || true
+            sleep 3
+          }
+          run_leg stock evidence-stock-current.json
+          (cd /tmp/juice && patch -p1 < "$GITHUB_WORKSPACE/benchmarks/juice-shop/fixtures/leg-b-basket-fixed.patch")
+          run_leg fixed evidence-fixed.json
+          (cd /tmp/juice && patch -R -p1 < "$GITHUB_WORKSPACE/benchmarks/juice-shop/fixtures/leg-b-basket-fixed.patch")
+          (cd /tmp/juice && patch -p1 < "$GITHUB_WORKSPACE/benchmarks/juice-shop/fixtures/leg-c-broken-address.patch")
+          run_leg broken evidence-broken.json
+          ls -l benchmarks/juice-shop/evidence*.json
+      - name: Matrix check (pre-registered flips)
+        run: python3 benchmarks/juice-shop/matrix.py --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: juice-matrix-evidence
+          path: |
+            benchmarks/juice-shop/evidence-stock-current.json
+            benchmarks/juice-shop/evidence-fixed.json
+            benchmarks/juice-shop/evidence-broken.json

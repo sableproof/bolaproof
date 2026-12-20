@@ -1,4 +1,4 @@
-"""AegisOps v11 probe-class tests (loopback only).
+"""BolaProof v11 probe-class tests (loopback only).
 
 New classes target the v10 weak-apps misses (SQLi, XXE, DOM XSS) plus
 discovery-driven differentials on shifted routes, prototype pollution
@@ -19,8 +19,8 @@ from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import tools
-from aegisops.discovery import discover_routes
+from bolaproof import tools
+from bolaproof.discovery import discover_routes
 
 SHIFTED_PORT = 28821
 SHIFTED_FIXED_PORT = 28822
@@ -207,7 +207,7 @@ class DomXssUnitTests(unittest.TestCase):
 def _make_db():
     conn = sqlite3.connect(":memory:", check_same_thread=False)
     conn.execute("CREATE TABLE items (id INTEGER, name TEXT)")
-    conn.execute("INSERT INTO items VALUES (1, 'aegisops1 widget')")
+    conn.execute("INSERT INTO items VALUES (1, 'bolaproof1 widget')")
     conn.commit()
     return conn
 
@@ -348,14 +348,14 @@ class SqliTests(unittest.TestCase):
 
     def test_evaluate_confirmed(self):
         v = tools.evaluate_sqli_differential(
-            "found: aegisops1 widget", "sqlite3.OperationalError: near x",
-            "found: aegisops1 widget", "no results found")
+            "found: bolaproof1 widget", "sqlite3.OperationalError: near x",
+            "found: bolaproof1 widget", "no results found")
         self.assertEqual(v["verdict"], "confirmed")
 
     def test_evaluate_error_only_is_candidate(self):
         v = tools.evaluate_sqli_differential(
-            "found: aegisops1 widget", "You have an error in your SQL syntax",
-            "found: aegisops1 widget", "found: aegisops1 widget")
+            "found: bolaproof1 widget", "You have an error in your SQL syntax",
+            "found: bolaproof1 widget", "found: bolaproof1 widget")
         self.assertEqual(v["verdict"], "candidate")
         self.assertEqual(v["error_engine"], "mysql")
 
@@ -568,10 +568,10 @@ class PrototypePollutionTests(unittest.TestCase):
 
     def test_marker_inherited_units(self):
         self.assertTrue(tools._pp_marker_inherited(
-            '{"name": "alice", "aegisops_pp_7f3a": "polluted"}', "aegisops_pp_7f3a"))
+            '{"name": "alice", "bolaproof_pp_7f3a": "polluted"}', "bolaproof_pp_7f3a"))
         self.assertFalse(tools._pp_marker_inherited(
-            '{"__proto__": {"aegisops_pp_7f3a": "polluted"}}', "aegisops_pp_7f3a"))
-        self.assertFalse(tools._pp_marker_inherited('{"name": "alice"}', "aegisops_pp_7f3a"))
+            '{"__proto__": {"bolaproof_pp_7f3a": "polluted"}}', "bolaproof_pp_7f3a"))
+        self.assertFalse(tools._pp_marker_inherited('{"name": "alice"}', "bolaproof_pp_7f3a"))
 
 
 # ---------------------------------------------------------------------------

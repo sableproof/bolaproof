@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: planner math, artifacts, report renderers, SARIF.
+"""BolaProof v10 tests: planner math, artifacts, report renderers, SARIF.
 
 Synthetic finding sets pin the deterministic core: posture-score caps,
 priority = severity weight + exposure bonus + recurrence, config/runtime
@@ -14,13 +14,13 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops.agent import (
-    AegisAgent, _header_value, build_downloadable_artifacts, posture_score,
+from bolaproof.agent import (
+    BolaProofAgent, _header_value, build_downloadable_artifacts, posture_score,
     write_artifacts,
 )
-from aegisops.plugins import ProbeRegistry
-from aegisops.report import render_html, render_markdown
-from aegisops.sarif import LEVEL, SECURITY_SEVERITY, render_sarif, validate_sarif
+from bolaproof.plugins import ProbeRegistry
+from bolaproof.report import render_html, render_markdown
+from bolaproof.sarif import LEVEL, SECURITY_SEVERITY, render_sarif, validate_sarif
 
 
 def _param(cls, cases, make):
@@ -210,8 +210,8 @@ class BuildArtifactsTests(unittest.TestCase):
     def test_artifact_titles_are_filenames(self):
         arts = build_downloadable_artifacts([_missing("Content-Security-Policy")], [])
         self.assertEqual({a["title"] for a in arts},
-                         {"aegisops-nginx-hardening.conf", "aegisops-apache-hardening.conf",
-                          "aegisops-hardening.patch"})
+                         {"bolaproof-nginx-hardening.conf", "bolaproof-apache-hardening.conf",
+                          "bolaproof-hardening.patch"})
 
     def test_bug_value_finding_pollutes_header_names(self):
         # BUG: header_names is derived from EVERY security-headers finding
@@ -235,20 +235,20 @@ class WriteArtifactsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             written = write_artifacts(actions, tmp)
             self.assertEqual({os.path.basename(p) for p in written},
-                             {"aegisops-nginx-hardening.conf", "aegisops-apache-hardening.conf",
-                              "aegisops-hardening.patch", "security.txt",
-                              "aegisops-fix-plan.md", "aegisops-nginx-headers.txt",
-                              "aegisops-apache-headers.txt"})
+                             {"bolaproof-nginx-hardening.conf", "bolaproof-apache-hardening.conf",
+                              "bolaproof-hardening.patch", "security.txt",
+                              "bolaproof-fix-plan.md", "bolaproof-nginx-headers.txt",
+                              "bolaproof-apache-headers.txt"})
 
     def test_github_issue_slug(self):
-        actions = [{"type": "github-issue", "title": "[AegisOps] JWT alg=none accepted: x",
+        actions = [{"type": "github-issue", "title": "[BolaProof] JWT alg=none accepted: x",
                     "body": "b"}]
         with tempfile.TemporaryDirectory() as tmp:
             written = write_artifacts(actions, tmp)
             # Slug maps each non-alphanumeric char to '-' individually,
             # so "] " and ": " each become a double dash.
             self.assertEqual(os.path.basename(written[0]),
-                             "issue-aegisops--jwt-alg-none-accepted--x.md")
+                             "issue-bolaproof--jwt-alg-none-accepted--x.md")
 
     def test_slug_truncated_to_60(self):
         actions = [{"type": "github-issue", "title": "a" * 100, "body": "b"}]
@@ -267,9 +267,9 @@ class WriteArtifactsTests(unittest.TestCase):
                    {"type": "patch", "title": "z", "body": "3"}]
         with tempfile.TemporaryDirectory() as tmp:
             names = [os.path.basename(p) for p in write_artifacts(actions, tmp)]
-            self.assertEqual(names, ["aegisops-hardening.patch",
-                                     "aegisops-hardening-2.patch",
-                                     "aegisops-hardening-3.patch"])
+            self.assertEqual(names, ["bolaproof-hardening.patch",
+                                     "bolaproof-hardening-2.patch",
+                                     "bolaproof-hardening-3.patch"])
 
     def test_body_newline_normalized(self):
         actions = [{"type": "patch", "title": "x", "body": "no-newline"},
@@ -292,7 +292,7 @@ class WriteArtifactsTests(unittest.TestCase):
 
 class PlanTests(unittest.TestCase):
     def agent_with(self, findings):
-        agent = AegisAgent(["http://x.example"], log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], log=lambda *_: None)
         agent.findings = findings
         agent.plan()
         return agent
@@ -395,7 +395,7 @@ class PlanTests(unittest.TestCase):
 
 class ActTests(unittest.TestCase):
     def act_with(self, findings, targets=("http://x.example",)):
-        agent = AegisAgent(list(targets), log=lambda *_: None)
+        agent = BolaProofAgent(list(targets), log=lambda *_: None)
         agent.findings = findings
         return agent.act()
 
@@ -403,10 +403,10 @@ class ActTests(unittest.TestCase):
         actions = self.act_with([F(severity="critical", title="SSRF hole")])
         issues = [a for a in actions if a["type"] == "github-issue"]
         self.assertEqual(len(issues), 1)
-        self.assertEqual(issues[0]["title"], "[AegisOps] SSRF hole")
+        self.assertEqual(issues[0]["title"], "[BolaProof] SSRF hole")
         for needle in ("**Target:** http://x.example/", "**Severity:** critical",
                        "**Evidence:** ev", "**Why it matters:** why", "**Fix:** fix",
-                       "Filed autonomously by AegisOps"):
+                       "Filed autonomously by BolaProof"):
             self.assertIn(needle, issues[0]["body"])
 
     def test_high_becomes_github_issue(self):
@@ -440,8 +440,8 @@ class ActTests(unittest.TestCase):
         plan = next(a for a in actions if a["type"] == "fix-plan")
         self.assertIn("1. [CRITICAL] First — fix", plan["body"])
         self.assertIn("2. [LOW] Second — fix", plan["body"])
-        self.assertIn("python -m aegisops.agent http://a.example", plan["body"])
-        self.assertIn("python -m aegisops.agent http://b.example", plan["body"])
+        self.assertIn("python -m bolaproof.agent http://a.example", plan["body"])
+        self.assertIn("python -m bolaproof.agent http://b.example", plan["body"])
 
     def test_no_findings_no_fix_plan(self):
         actions = self.act_with([])
@@ -465,19 +465,19 @@ class ProbeTasksTests(unittest.TestCase):
         return [n for n, _fn in agent._probe_tasks(url, {})]
 
     def test_passive_http_exact_set(self):
-        agent = AegisAgent(["http://x.example"], passive=True, log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], passive=True, log=lambda *_: None)
         self.assertEqual(self.names(agent),
                          ["security-headers", "cookies", "cache", "security-txt"])
 
     def test_passive_https_adds_tls(self):
-        agent = AegisAgent(["https://x.example"], passive=True, log=lambda *_: None)
+        agent = BolaProofAgent(["https://x.example"], passive=True, log=lambda *_: None)
         names = self.names(agent, "https://x.example")
         self.assertIn("tls", names)
         self.assertIn("https-redirect", names)
 
     def test_full_http_has_runtime_probes_no_tls_no_auth(self):
         # v14: default is safe; full-mode probe list needs passive=False.
-        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], passive=False, log=lambda *_: None)
         names = self.names(agent)
         for expected in ("exposed-files", "cors", "ssrf", "jwt-none", "race",
                          "monitoring", "openapi-exposure", "error-disclosure"):
@@ -487,30 +487,30 @@ class ProbeTasksTests(unittest.TestCase):
         self.assertNotIn("honeytoken", names)
 
     def test_full_https_adds_tls(self):
-        agent = AegisAgent(["https://x.example"], log=lambda *_: None)
+        agent = BolaProofAgent(["https://x.example"], log=lambda *_: None)
         self.assertIn("tls", self.names(agent, "https://x.example"))
 
     def test_auth_pack_gated_on_profile(self):
-        agent = AegisAgent(["http://x.example"], auth={"username": "a", "password": "b"},
+        agent = BolaProofAgent(["http://x.example"], auth={"username": "a", "password": "b"},
                            passive=False, log=lambda *_: None)
         names = self.names(agent)
         for expected in ("auth-session", "authz-boundary", "auth-lockout"):
             self.assertIn(expected, names)
 
     def test_honeytoken_gated_on_canary_url(self):
-        agent = AegisAgent(["http://x.example"], canary_log_url="http://x.example/log",
+        agent = BolaProofAgent(["http://x.example"], canary_log_url="http://x.example/log",
                            passive=False, log=lambda *_: None)
         self.assertIn("honeytoken", self.names(agent))
 
     def test_plugin_included_in_full_mode(self):
-        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("my-probe", lambda base: [], owasp="A05", cwe="CWE-200")
         agent._plugin_registry = registry
         self.assertIn("my-probe", self.names(agent))
 
     def test_auth_plugin_skipped_without_profile(self):
-        agent = AegisAgent(["http://x.example"], passive=False, log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("auth-probe", lambda base: [], owasp="A07", cwe="CWE-307",
                           auth=True)
@@ -518,7 +518,7 @@ class ProbeTasksTests(unittest.TestCase):
         self.assertNotIn("auth-probe", self.names(agent))
 
     def test_auth_plugin_included_with_profile(self):
-        agent = AegisAgent(["http://x.example"], auth={"username": "a", "password": "b"},
+        agent = BolaProofAgent(["http://x.example"], auth={"username": "a", "password": "b"},
                            passive=False, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("auth-probe", lambda base: [], owasp="A07", cwe="CWE-307",
@@ -533,7 +533,7 @@ class ProbeTasksTests(unittest.TestCase):
         # runs in a passive scan — the `probe["passive"] or not self.passive`
         # condition in the plugin loop is unreachable for passive=True.
         # Correct: passive-flagged plugins join the passive task set.
-        agent = AegisAgent(["http://x.example"], passive=True, log=lambda *_: None)
+        agent = BolaProofAgent(["http://x.example"], passive=True, log=lambda *_: None)
         registry = ProbeRegistry()
         registry.register("banner", lambda base: [], owasp="A05", cwe="CWE-200",
                           passive=True)
@@ -541,14 +541,14 @@ class ProbeTasksTests(unittest.TestCase):
         self.assertIn("banner", self.names(agent))
 
     def test_parallel_clamped_to_at_least_one(self):
-        self.assertEqual(AegisAgent([], parallel=0, log=lambda *_: None).parallel, 1)
-        self.assertEqual(AegisAgent([], parallel=-5, log=lambda *_: None).parallel, 1)
-        self.assertEqual(AegisAgent([], parallel=4, log=lambda *_: None).parallel, 4)
+        self.assertEqual(BolaProofAgent([], parallel=0, log=lambda *_: None).parallel, 1)
+        self.assertEqual(BolaProofAgent([], parallel=-5, log=lambda *_: None).parallel, 1)
+        self.assertEqual(BolaProofAgent([], parallel=4, log=lambda *_: None).parallel, 4)
 
 
 class RunProbeTests(unittest.TestCase):
     def setUp(self):
-        self.agent = AegisAgent(["http://x.example"], log=lambda *_: None)
+        self.agent = BolaProofAgent(["http://x.example"], log=lambda *_: None)
 
     def test_findings_get_source_and_bundle(self):
         _n, findings, _r, elapsed = self.agent._run_probe(
@@ -585,7 +585,7 @@ class RunProbeTests(unittest.TestCase):
 
 class EstateRollupTests(unittest.TestCase):
     def rollup(self, targets, findings):
-        agent = AegisAgent(targets, log=lambda *_: None)
+        agent = BolaProofAgent(targets, log=lambda *_: None)
         agent.findings = findings
         return agent.estate_rollup()
 
@@ -649,7 +649,7 @@ def _result(findings=None, **kw):
 class MarkdownReportTests(unittest.TestCase):
     def test_header_and_score(self):
         md = render_markdown(_result())
-        self.assertTrue(md.startswith("# AegisOps Security Posture Report"))
+        self.assertTrue(md.startswith("# BolaProof Security Posture Report"))
         self.assertIn("**Posture score:** 13/100", md)
 
     def test_severity_count_table(self):
@@ -697,10 +697,10 @@ class MarkdownReportTests(unittest.TestCase):
         self.assertNotIn("## Estate rollup", render_markdown(_result()))
 
     def test_artifacts_section_fenced(self):
-        actions = [{"type": "patch", "title": "aegisops-hardening.patch", "body": "--- a"}]
+        actions = [{"type": "patch", "title": "bolaproof-hardening.patch", "body": "--- a"}]
         md = render_markdown(_result(actions=actions))
         self.assertIn("## Remediation artifacts (1)", md)
-        self.assertIn("### patch: aegisops-hardening.patch", md)
+        self.assertIn("### patch: bolaproof-hardening.patch", md)
         self.assertIn("```\n--- a\n```", md)
 
     def test_verify_section_counts(self):
@@ -758,7 +758,7 @@ class HtmlReportTests(unittest.TestCase):
     def test_doctype_title_and_score(self):
         html = render_html(_result())
         self.assertTrue(html.startswith("<!doctype html>"))
-        self.assertIn("<title>AegisOps Report — 13/100</title>", html)
+        self.assertIn("<title>BolaProof Report — 13/100</title>", html)
         self.assertIn("<span class='score'>13/100</span>", html)
 
     def test_severity_badges(self):
@@ -877,7 +877,7 @@ class SarifRenderTests(unittest.TestCase):
         self.assertEqual(doc["version"], "2.1.0")
         self.assertEqual(doc["$schema"], "https://json.schemastore.org/sarif-2.1.0.json")
         driver = doc["runs"][0]["tool"]["driver"]
-        self.assertEqual(driver["name"], "AegisOps")
+        self.assertEqual(driver["name"], "BolaProof")
         self.assertTrue(driver["version"])
         self.assertEqual(doc["runs"][0]["invocations"], [{"executionSuccessful": True}])
 
@@ -886,7 +886,7 @@ class SarifRenderTests(unittest.TestCase):
                     F(check="cors", severity="high", title="C")]
         doc = render_sarif(_result(findings))
         ids = [r["id"] for r in doc["runs"][0]["tool"]["driver"]["rules"]]
-        self.assertEqual(ids, ["aegisops/cors", "aegisops/ssrf"])
+        self.assertEqual(ids, ["bolaproof/cors", "bolaproof/ssrf"])
         self.assertEqual(len(doc["runs"][0]["results"]), 3)
 
     def test_rule_fields_from_first_finding(self):
@@ -894,7 +894,7 @@ class SarifRenderTests(unittest.TestCase):
               owasp="A04:2021 Insecure Design", cwe="CWE-444 Cache Poisoning")
         rule = render_sarif(_result([f]))["runs"][0]["tool"]["driver"]["rules"][0]
         self.assertEqual(rule["name"], "cache_key")
-        self.assertEqual(rule["shortDescription"], {"text": "AegisOps check: cache-key"})
+        self.assertEqual(rule["shortDescription"], {"text": "BolaProof check: cache-key"})
         self.assertEqual(rule["fullDescription"], {"text": "poisoning why"})
         self.assertEqual(rule["help"], {"text": "vary fix"})
         self.assertEqual(rule["defaultConfiguration"], {"level": "error"})
@@ -906,7 +906,7 @@ class SarifRenderTests(unittest.TestCase):
         f = F(title="SSRF hole", evidence="canary read", priority=115,
               owasp="A10:2021", cwe="CWE-918")
         res = render_sarif(_result([f]))["runs"][0]["results"][0]
-        self.assertEqual(res["ruleId"], "aegisops/ssrf")
+        self.assertEqual(res["ruleId"], "bolaproof/ssrf")
         self.assertEqual(res["kind"], "fail")
         self.assertEqual(res["message"], {"text": "SSRF hole — canary read"})
         loc = res["locations"][0]
@@ -919,7 +919,7 @@ class SarifRenderTests(unittest.TestCase):
         f = F()
         res = render_sarif(_result([f]))["runs"][0]["results"][0]
         expected = hashlib.sha256(b"ssrf|T|http://x.example/").hexdigest()[:32]
-        self.assertEqual(res["partialFingerprints"], {"aegisops/v1": expected})
+        self.assertEqual(res["partialFingerprints"], {"bolaproof/v1": expected})
 
     def test_fingerprint_stable_and_target_sensitive(self):
         a = render_sarif(_result([F()]))["runs"][0]["results"][0]
@@ -937,7 +937,7 @@ class SarifRenderTests(unittest.TestCase):
     def test_unknown_check_defaults(self):
         f = F(check="mystery", severity="weird")
         res = render_sarif(_result([f]))["runs"][0]["results"][0]
-        self.assertEqual(res["ruleId"], "aegisops/mystery")
+        self.assertEqual(res["ruleId"], "bolaproof/mystery")
         self.assertEqual(res["level"], "warning")
 
 
@@ -986,7 +986,7 @@ VALIDATE_CASES = [
      lambda d: d["runs"][0]["tool"]["driver"]["rules"][0].pop("shortDescription"),
      "missing shortDescription"),
     ("result_unknown_rule",
-     lambda d: d["runs"][0]["results"][0].update(ruleId="aegisops/nope"), "not in rules"),
+     lambda d: d["runs"][0]["results"][0].update(ruleId="bolaproof/nope"), "not in rules"),
     ("result_bad_level",
      lambda d: d["runs"][0]["results"][0].update(level="fatal"), "invalid level fatal"),
     ("result_missing_message",

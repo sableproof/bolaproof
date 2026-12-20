@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: attack-path graph, risk-in-money math, OWASP and
+"""BolaProof v10 tests: attack-path graph, risk-in-money math, OWASP and
 compliance/KEV mapping.
 
 The graph tests pin causal chaining (a step must require what an earlier
@@ -12,12 +12,12 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import compliance, owasp
-from aegisops.attackpath import (
+from bolaproof import compliance, owasp
+from bolaproof.attackpath import (
     CHAIN_RULES, broken_paths, build_paths, render_paths_markdown,
     render_paths_svg,
 )
-from aegisops.risk import (
+from bolaproof.risk import (
     IBM_GLOBAL_AVERAGE_USD, estate_risk, expected_loss_range,
     likelihood_band, render_risk_markdown,
 )

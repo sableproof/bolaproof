@@ -1,4 +1,4 @@
-"""AegisOps v10 integration tests: demo estate end-to-end, verify loop,
+"""BolaProof v10 integration tests: demo estate end-to-end, verify loop,
 fix-survival, parallel determinism, record/replay, drift, OSV stubbing,
 honeytoken, live TLS, and bundled-artifact consistency.
 
@@ -19,11 +19,11 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import mcp_server, tools
-from aegisops.agent import AegisAgent, posture_score
-from aegisops.authz import AuthorizationContext, context_for_replay, context_for_targets
-from aegisops.mutations import run_fix_survival
-from aegisops.replay import findings_hash, replay_recording
+from bolaproof import mcp_server, tools
+from bolaproof.agent import BolaProofAgent, posture_score
+from bolaproof.authz import AuthorizationContext, context_for_replay, context_for_targets
+from bolaproof.mutations import run_fix_survival
+from bolaproof.replay import findings_hash, replay_recording
 from demo import fixed_target_server as fixed_mod
 from demo import target_server as weak_mod
 from demo.run_drift import DriftedHandler, diff_runs
@@ -95,7 +95,7 @@ class DemoIntegrationTests(unittest.TestCase):
         if not kw.get("passive"):
             kw.setdefault("mode", "deep")
             kw.setdefault("authorization_context", self.deep_ctx())
-        return AegisAgent([self.urls[name]], **kw).run()
+        return BolaProofAgent([self.urls[name]], **kw).run()
 
     # -- weak shop with auth: the recorded v10 estate numbers ---------------
 
@@ -234,7 +234,7 @@ class DemoIntegrationTests(unittest.TestCase):
     # -- estate rollup --------------------------------------------------------
 
     def test_estate_rollup(self):
-        agent = AegisAgent([self.urls[k] for k in ("weak", "fixed", "partial", "legacy")],
+        agent = BolaProofAgent([self.urls[k] for k in ("weak", "fixed", "partial", "legacy")],
                            auth=AUTH, log=lambda *_: None, mode="deep",
                            authorization_context=self.deep_ctx())
         result = agent.run()
@@ -258,7 +258,7 @@ class DemoIntegrationTests(unittest.TestCase):
     # -- verify loop ----------------------------------------------------------
 
     def test_verify_weak_to_fixed_closes_everything(self):
-        agent = AegisAgent([self.urls["weak"]], auth=AUTH, log=lambda *_: None,
+        agent = BolaProofAgent([self.urls["weak"]], auth=AUTH, log=lambda *_: None,
                            mode="deep", authorization_context=self.deep_ctx())
         agent.run()
         reset_demo_state()
@@ -278,7 +278,7 @@ class DemoIntegrationTests(unittest.TestCase):
                 "severity": [{"type": "CVSS_V3", "score": "9.8"}]}
         with mock.patch.object(tools, "_osv_querybatch",
                                return_value={"results": [{"vulns": [vuln]}]}):
-            agent = AegisAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
+            agent = BolaProofAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
                                log=lambda *_: None, mode="deep",
                                authorization_context=self.deep_ctx())
             agent.run()
@@ -304,7 +304,7 @@ class DemoIntegrationTests(unittest.TestCase):
                 "severity": [{"type": "CVSS_V3", "score": "9.8"}]}
         with mock.patch.object(tools, "_osv_querybatch",
                                return_value={"results": [{"vulns": [vuln]}]}):
-            agent = AegisAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
+            agent = BolaProofAgent([self.urls["weak"]], [("lodash", "4.17.20", "npm")],
                                log=lambda *_: None, mode="deep",
                                authorization_context=self.deep_ctx())
             agent.run()
@@ -362,18 +362,18 @@ class DemoIntegrationTests(unittest.TestCase):
     def test_record_then_replay_live(self):
         with tempfile.TemporaryDirectory() as tmp:
             record_path = os.path.join(tmp, "recording.json")
-            agent = AegisAgent([self.urls["weak"]], passive=True, seed=42,
+            agent = BolaProofAgent([self.urls["weak"]], passive=True, seed=42,
                                log=lambda *_: None)
             agent.run(record_path=record_path)
             recording = json.load(open(record_path))
-        self.assertEqual(recording["format"], "aegisops-recording-v1")
+        self.assertEqual(recording["format"], "bolaproof-recording-v1")
         self.assertTrue(recording["exchanges"])
 
         def factory(config):
             ctx = AuthorizationContext.from_dict(config.get("authorization"))
             if ctx is None and not config.get("passive", True):
                 ctx = context_for_replay(config["targets"])
-            return AegisAgent(config["targets"],
+            return BolaProofAgent(config["targets"],
                               [tuple(p) for p in config["packages"]],
                               passive=config.get("passive", True),
                               authorization_context=ctx,
@@ -488,13 +488,13 @@ class OsvStubTests(unittest.TestCase):
         self.assertEqual(f["title"], "log4j-core 2.14.1 affected by CVE-2021-44228")
         self.assertEqual(f["target"], "Maven:log4j-core@2.14.1")
         self.assertEqual(f["evidence"], "RCE")
-        self.assertEqual(f["fix"], "Upgrade log4j-core to 2.17.0; re-run AegisOps to verify.")
+        self.assertEqual(f["fix"], "Upgrade log4j-core to 2.17.0; re-run BolaProof to verify.")
 
     def test_no_fixed_version_generic_fix(self):
         vuln = {"id": "CVE-2000-0010", "summary": "x"}
         findings = self.run_osv([("p", "1.0", "npm")], lambda q: _osv_result([vuln]))
         self.assertEqual(findings[0]["fix"],
-                         "Upgrade to a fixed version; re-run AegisOps to verify.")
+                         "Upgrade to a fixed version; re-run BolaProof to verify.")
 
     def test_last_fixed_event_wins(self):
         vuln = {"id": "CVE-2000-0011", "summary": "x",
@@ -595,7 +595,7 @@ class AgentPackagesTests(unittest.TestCase):
             return json.loads(body)
 
         with mock.patch.object(tools, "_osv_querybatch", recording_batch):
-            result = AegisAgent([self.weak], [("lodash", "4.17.20", "npm")],
+            result = BolaProofAgent([self.weak], [("lodash", "4.17.20", "npm")],
                                 passive=True, log=lambda *_: None).run()
         deps = [f for f in result["findings"] if f["check"] == "dependencies"]
         self.assertEqual(len(deps), 1)
@@ -665,7 +665,7 @@ class HoneytokenTests(unittest.TestCase):
         CanaryHandler.payload = {"hits": [{"source": "198.51.100.7",
                                            "time": "2026-12-07T00:00:00Z",
                                            "key": "canary-xyz"}]}
-        agent = AegisAgent([self.weak], canary_log_url=self.canary, log=lambda *_: None,
+        agent = BolaProofAgent([self.weak], canary_log_url=self.canary, log=lambda *_: None,
                            mode="deep",
                            authorization_context=context_for_targets([self.weak], "test-fixture"))
         names = [n for n, _ in agent._probe_tasks(self.weak, {})]
@@ -803,7 +803,7 @@ class McpPackagesTests(unittest.TestCase):
 class BundledArtifactsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report = json.load(open(os.path.join(ROOT, "docs/history/aegisops-report-v10.json")))
+        cls.report = json.load(open(os.path.join(ROOT, "docs/history/bolaproof-report-v10.json")))
         cls.recording = json.load(open(os.path.join(ROOT, "docs/history/recording-v10.json")))
         cls.verify = json.load(open(os.path.join(ROOT, "docs/history/verify-v10.json")))
         cls.estate = json.load(open(os.path.join(ROOT, "docs/history/estate-receipt.json")))
@@ -821,7 +821,7 @@ class BundledArtifactsTests(unittest.TestCase):
         self.assertEqual(ec["total"], len(self.report["findings"]))
 
     def test_recording_matches_report(self):
-        self.assertEqual(self.recording["format"], "aegisops-recording-v1")
+        self.assertEqual(self.recording["format"], "bolaproof-recording-v1")
         self.assertEqual(self.recording["findingCount"], len(self.report["findings"]))
         self.assertEqual(self.recording["score"], self.report["score"])
         self.assertEqual(findings_hash(self.report["findings"]),
@@ -833,7 +833,7 @@ class BundledArtifactsTests(unittest.TestCase):
             ctx = AuthorizationContext.from_dict(config.get("authorization"))
             if ctx is None and not config.get("passive", True):
                 ctx = context_for_replay(config["targets"])
-            return AegisAgent(config["targets"],
+            return BolaProofAgent(config["targets"],
                               [tuple(p) for p in config["packages"]],
                               passive=config.get("passive", True),
                               authorization_context=ctx,

@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: config-as-code scanning, evidence bundles +
+"""BolaProof v10 tests: config-as-code scanning, evidence bundles +
 hash-chained manifest, the plugin API, deterministic replay units, and
 the fix-survival mutation registry.
 """
@@ -11,15 +11,15 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import evidence as ev
-from aegisops import mutations, tools
-from aegisops.configscan import (
+from bolaproof import evidence as ev
+from bolaproof import mutations, tools
+from bolaproof.configscan import (
     parse_apache_blocked_paths, parse_apache_headers, parse_dockerfile,
     parse_nginx_blocked_paths, parse_nginx_headers, scan_config_dir,
     scan_dockerfile, scan_server_config,
 )
-from aegisops.plugins import ProbeRegistry, load_plugins, run_plugin_probe
-from aegisops.replay import build_recording, findings_hash, replay_recording
+from bolaproof.plugins import ProbeRegistry, load_plugins, run_plugin_probe
+from bolaproof.replay import build_recording, findings_hash, replay_recording
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -296,7 +296,7 @@ class ScanConfigDirTests(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 REC = {"method": "GET", "url": "http://x.example/.env",
-       "request_headers": {"User-Agent": "AegisOps-Agent/1.0", "X-Test": "1"},
+       "request_headers": {"User-Agent": "BolaProof-Agent/1.0", "X-Test": "1"},
        "request_body": "", "status": 200,
        "response_headers": {"Content-Type": "text/plain"},
        "response_body": "SECRET=1", "response_body_truncated": False}
@@ -463,7 +463,7 @@ class WriteEvidenceDirTests(unittest.TestCase):
             http_files = [n for n in names if n.endswith(".http")]
             self.assertEqual(len(http_files), 1)
             body = open(os.path.join(tmp, http_files[0])).read()
-            self.assertIn("# AegisOps evidence bundle", body)
+            self.assertIn("# BolaProof evidence bundle", body)
             self.assertIn("GET http://x.example/.env HTTP/1.1", body)
             self.assertIn("--- reproducible curl ---", body)
             doc = json.load(open(os.path.join(tmp, "manifest.json")))
@@ -704,7 +704,7 @@ class RecordingTests(unittest.TestCase):
         result = {"score": 42, "findings": [_rf(), _rf(title="B")]}
         tls_obs = [{"host": "a.example", "versions": {}}, {"host": "b.example", "versions": {}}]
         rec = build_recording(result, [REC], tls_obs, {"seed": 7})
-        self.assertEqual(rec["format"], "aegisops-recording-v1")
+        self.assertEqual(rec["format"], "bolaproof-recording-v1")
         self.assertEqual(rec["score"], 42)
         self.assertEqual(rec["findingCount"], 2)
         self.assertEqual(set(rec["tlsObservations"]), {"a.example", "b.example"})

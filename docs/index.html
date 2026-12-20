@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AegisOps — Live Web Posture Agent</title>
+<title>BolaProof — Live Web Posture Agent</title>
 <style>
   :root{--bg:#050a14;--panel:#131c30;--panel2:#0d1628;--border:#26324d;--text:#e6edf3;--muted:#9db2d5;--blue:#6ea8fe;--red:#ff6b6b;--amber:#ffb454;--green:#3fb68b}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -39,7 +39,7 @@
 </head>
 <body>
 <header>
-  <h1>AegisOps — Live Web Posture Agent</h1>
+  <h1>BolaProof — Live Web Posture Agent</h1>
   <div class="sub">Finds. Prioritizes. Fixes. <b>Verifies on the live deployment.</b> 39 probes · attack-path graph · evidence bundles · fix-survival proof · published benchmark · PR loop · tenant-scoped SaaS core. <span id="dataSource" class="chip pending">loading results…</span></div>
 </header>
 <main>
@@ -64,13 +64,13 @@
   <button class="ghost" id="liveBtn">Live browser check</button>
   <button class="ghost" id="weakPreset">Preset: bundled weak shop (recorded)</button>
   <button class="ghost" id="fixedPreset">Preset: fixed twin (recorded)</button>
-  <p class="small" id="liveOut">Live browser check performs a real fetch from your browser and runs every check CORS permits. Cross-origin responses expose only CORS-safelisted headers, so header verdicts are labeled <b>requires local agent run</b> (<code>python -m aegisops.agent &lt;url&gt; --safe</code>) and the recorded weak-target run below shows exactly what the full agent reports. Presets replay recorded agent runs — labeled as recorded, never presented as live. New targets start in <b>Safe Mode</b> (passive only); Deep Mode unlocks behind ownership verification.</p>
+  <p class="small" id="liveOut">Live browser check performs a real fetch from your browser and runs every check CORS permits. Cross-origin responses expose only CORS-safelisted headers, so header verdicts are labeled <b>requires local agent run</b> (<code>python -m bolaproof.agent &lt;url&gt; --safe</code>) and the recorded weak-target run below shows exactly what the full agent reports. Presets replay recorded agent runs — labeled as recorded, never presented as live. New targets start in <b>Safe Mode</b> (passive only); Deep Mode unlocks behind ownership verification.</p>
   <div id="liveChecks"></div>
 </div>
 
 <div class="card">
   <h2>Attack paths — how findings combine into breaches</h2>
-  <p class="small">Competitors list findings. AegisOps chains them into causal exploit paths with a blast-radius score and a plain-language breach scenario. Risk ranges use IBM Cost of a Data Breach 2024 ($169/record) — labeled estimates, never point claims.</p>
+  <p class="small">Competitors list findings. BolaProof chains them into causal exploit paths with a blast-radius score and a plain-language breach scenario. Risk ranges use IBM Cost of a Data Breach 2024 ($169/record) — labeled estimates, never point claims.</p>
   <div id="pathsBox"></div>
 </div>
 
@@ -84,7 +84,7 @@
 
 <div class="card">
   <h2>Before / after — per-probe verdicts</h2>
-  <p class="small">Left: weak deployment. Right: the same shop after AegisOps remediation, re-probed. During Judge Mode the right column flips live. Dependency advisories stay failed until packages are upgraded — shown honestly.</p>
+  <p class="small">Left: weak deployment. Right: the same shop after BolaProof remediation, re-probed. During Judge Mode the right column flips live. Dependency advisories stay failed until packages are upgraded — shown honestly.</p>
   <div class="cols">
     <div><h3>Weak target — score 13/100</h3><table id="weakProbes"><tr><th>Probe</th><th>Verdict</th></tr></table></div>
     <div><h3>Fixed deployment — score 100/100</h3><table id="fixedProbes"><tr><th>Probe</th><th>Verdict</th></tr></table></div>
@@ -139,10 +139,10 @@
 
 <div class="card">
   <h2>Competitor coverage — every named advantage, covered</h2>
-  <table id="coverageTable"><tr><th>Capability</th><th>AegisOps</th><th>Field reference</th><th>Evidence</th></tr></table>
+  <table id="coverageTable"><tr><th>Capability</th><th>BolaProof</th><th>Field reference</th><th>Evidence</th></tr></table>
 </div>
 
-<p class="small">AegisOps is stdlib-only Python: <code>python -m aegisops.agent https://your-site --format sarif --artifacts-dir out/</code> · Two-minute start in the README · Repo: <a href="https://github.com/2t2ot/aegisops">github.com/2t2ot/aegisops</a></p>
+<p class="small">BolaProof is stdlib-only Python: <code>python -m bolaproof.agent https://your-site --format sarif --artifacts-dir out/</code> · Two-minute start in the README · Repo: <a href="https://github.com/2t2ot/bolaproof">github.com/2t2ot/bolaproof</a></p>
 </main>
 
 <script>
@@ -172,7 +172,7 @@ function renderFindings(limit){
    fs.map(f=>`<tr class="fade"><td class="sev-${f.severity}">${f.severity.toUpperCase()}</td><td>${f.title}</td><td class="small">${f.owasp||""}<br>${f.cwe||""}</td><td class="small">${f.evidence}</td><td class="small">${f.fix}</td></tr>`).join("")+"</table>";
 }
 function renderArtifacts(){
-  const names=["aegisops-report.sarif.json","aegisops-nginx-hardening.conf","aegisops-apache-hardening.conf","aegisops-hardening.patch","security.txt","aegisops-fix-plan.md","aegisops-report-v12.json"];
+  const names=["bolaproof-report.sarif.json","bolaproof-nginx-hardening.conf","bolaproof-apache-hardening.conf","bolaproof-hardening.patch","security.txt","bolaproof-fix-plan.md","bolaproof-report-v12.json"];
   $("artifactsBox").innerHTML=names.map(n=>`<a class="dl" href="artifacts/${n}" download>⬇ ${n}</a>`).join("")+
    `<p class="small">Plus ${DATA.recordedRun.artifacts.filter(a=>a.type==="github-issue").length} GitHub issue drafts in <code>artifacts/</code> — ${DATA.recordedRun.artifacts.length} remediation artifacts total.</p>`;
 }
@@ -245,11 +245,11 @@ function renderBench(){
 function renderBadge(){
   const score=DATA.recordedRun.scoreAfter;
   const color=score>=90?"#3fb68b":score>=70?"#6ea8fe":score>=40?"#ffb454":"#ff6b6b";
-  $("badgeBox").innerHTML=`<svg width="230" height="34" xmlns="http://www.w3.org/2000/svg"><rect width="230" height="34" rx="6" fill="#0d1628"/><text x="10" y="22" font-family="monospace" font-size="13" fill="#e6edf3">AegisOps posture</text><rect x="140" y="5" width="82" height="24" rx="5" fill="${color}"/><text x="181" y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#04122b">${score}/100</text></svg>
-  <p class="small">Scanned 2026-12-07 · methodology: BENCHMARK.md · embed: <code>&lt;img src="badge.svg" alt="AegisOps posture ${score}/100, scanned 2026-12-07"&gt;</code></p>`;
+  $("badgeBox").innerHTML=`<svg width="230" height="34" xmlns="http://www.w3.org/2000/svg"><rect width="230" height="34" rx="6" fill="#0d1628"/><text x="10" y="22" font-family="monospace" font-size="13" fill="#e6edf3">BolaProof posture</text><rect x="140" y="5" width="82" height="24" rx="5" fill="${color}"/><text x="181" y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="bold" fill="#04122b">${score}/100</text></svg>
+  <p class="small">Scanned 2026-12-07 · methodology: BENCHMARK.md · embed: <code>&lt;img src="badge.svg" alt="BolaProof posture ${score}/100, scanned 2026-12-07"&gt;</code></p>`;
 }
 function renderCoverage(){
-  $("coverageTable").innerHTML="<tr><th>Capability</th><th>AegisOps</th><th>Field reference</th><th>Evidence</th></tr>"+
+  $("coverageTable").innerHTML="<tr><th>Capability</th><th>BolaProof</th><th>Field reference</th><th>Evidence</th></tr>"+
    DATA.coverage.map(c=>`<tr><td>${c.feature}</td><td class="check">✓</td><td class="small">${c.field}</td><td class="small">${c.evidence}</td></tr>`).join("");
 }
 function renderOwasp(){
@@ -302,11 +302,11 @@ $("liveBtn").onclick=async()=>{
     rows.push(["Cookie flags (live)","hidden by CORS — requires local agent run","pending"]);
     const body=await r.text().catch(()=>"");
     rows.push(["Page fingerprint (live)",body?body.length+" bytes, title: "+((body.match(/<title>([^<]*)<\/title>/i)||[])[1]||"(none)"):"(no body)","pass"]);
-    out.innerHTML=`Live checks ran on <b>${url}</b> — a site you chose. Checks CORS blocks are labeled and fall back to the recorded weak-target run below; run <code>python -m aegisops.agent ${url} --safe</code> for the full passive posture, or the full 39-probe suite on targets you own.`;
+    out.innerHTML=`Live checks ran on <b>${url}</b> — a site you chose. Checks CORS blocks are labeled and fall back to the recorded weak-target run below; run <code>python -m bolaproof.agent ${url} --safe</code> for the full passive posture, or the full 39-probe suite on targets you own.`;
   }catch(e){
     rows.push(["Reachability (live)","fetch blocked: "+e.message,"pending"]);
     rows.push(["All header checks","CORS-blocked — requires local agent run","pending"]);
-    out.innerHTML=`Live fetch blocked (${e.message}) — expected for most cross-origin sites without CORS. Labeled checks fall back to the recorded weak-target run below. Full posture <b>requires local agent run</b>: <code>python -m aegisops.agent ${url} --safe</code>.`;
+    out.innerHTML=`Live fetch blocked (${e.message}) — expected for most cross-origin sites without CORS. Labeled checks fall back to the recorded weak-target run below. Full posture <b>requires local agent run</b>: <code>python -m bolaproof.agent ${url} --safe</code>.`;
   }
   box.innerHTML="<table><tr><th>Check</th><th>Result</th><th></th></tr>"+rows.map(r=>`<tr><td>${r[0]}</td><td class="small">${r[1]}</td><td>${chip(r[2])}</td></tr>`).join("")+"</table>";
 };
@@ -315,7 +315,7 @@ $("liveBtn").onclick=async()=>{
 // snapshot. Live numbers are labeled LIVE with the fetch timestamp;
 // snapshot numbers are labeled Snapshot with their recorded date.
 // Static data is never presented as live.
-const LIVE_RESULTS_URL="https://raw.githubusercontent.com/2t2ot/aegisops/main/demo-data.json";
+const LIVE_RESULTS_URL="https://raw.githubusercontent.com/2t2ot/bolaproof/main/demo-data.json";
 function setDataSourceBadge(live, when){
   const el=$("dataSource"); if(!el) return;
   el.textContent = live ? `LIVE · results fetched ${when}` : `Snapshot · bundled recorded run (${when})`;

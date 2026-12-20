@@ -1,4 +1,4 @@
-// AegisOps Phase 1 lab: intentionally-vulnerable Express app (loopback only).
+// BolaProof Phase 1 lab: intentionally-vulnerable Express app (loopback only).
 // IDOR/BOLA by design: /api/orders/:id and /api/invoices/:id check
 // authentication but NOT per-object ownership. /api/notes/:id is the
 // clean control (ownership enforced). Canary data only.

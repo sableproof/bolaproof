@@ -4,4 +4,4 @@
 **Why it matters:** Any site can read authenticated responses cross-origin.
 **Fix:** Reflect only allow-listed origins; never combine * with credentials.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

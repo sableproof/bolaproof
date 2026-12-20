@@ -6,8 +6,8 @@ import os
 import tempfile
 import unittest
 
-from aegisops import idor
-from aegisops.sarif import render_static_sarif, validate_sarif
+from bolaproof import idor
+from bolaproof.sarif import render_static_sarif, validate_sarif
 
 
 def endpoints_for(code):

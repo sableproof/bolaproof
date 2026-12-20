@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: pure detector evaluators + transport units.
+"""BolaProof v10 tests: pure detector evaluators + transport units.
 
 Every evaluator is exercised on fire / silent / boundary inputs so each
 policy branch is pinned without a live server. Parametric cases are
@@ -12,8 +12,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import tools
-from aegisops.tools import (
+from bolaproof import tools
+from bolaproof.tools import (
     _b64url, _cert_name, _cookie_value, _headers_dict, _hostname_matches,
     _parse_csp, _session_cookie, check_cache_headers, check_cookies,
     check_header_values, check_security_headers, evaluate_error_body,

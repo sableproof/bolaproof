@@ -2,7 +2,7 @@
 hashes and are never presented as re-run."""
 import unittest
 
-from aegisops import verify
+from bolaproof import verify
 
 
 class ClaimsLedgerTest(unittest.TestCase):

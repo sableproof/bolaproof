@@ -11,8 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
 from demo.run_drift import DriftedHandler, diff_runs
-from aegisops.agent import AegisAgent
-from aegisops.alerts import detect_regressions
+from bolaproof.agent import BolaProofAgent
+from bolaproof.alerts import detect_regressions
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH = {"username": "alice", "password": "wonderland",
@@ -35,7 +35,7 @@ def main():
                                      (FixedHandler, 8813, "fixed")):
             srv = serve(handler, port)
             servers.append(srv)
-            result = AegisAgent([f"http://127.0.0.1:{port}"], auth=AUTH,
+            result = BolaProofAgent([f"http://127.0.0.1:{port}"], auth=AUTH,
                                 log=lambda *_: None, seed=42).run()
             runs.append({"label": label, "score": result["score"],
                          "findings": result["findings"]})
@@ -60,7 +60,7 @@ def main():
         with open(os.path.join(ROOT, "history-v10.json"), "w") as fh:
             json.dump({"history": history, "diffs": diffs}, fh, indent=2)
         d01 = diffs["0->1"]
-        lines = ["# AegisOps drift report v10 — posture time machine", "",
+        lines = ["# BolaProof drift report v10 — posture time machine", "",
                  f"Runs: " + " → ".join(f"{r['label']} ({r['score']}/100)" for r in runs), "",
                  "## Baseline → drifted (seeded deploy: XSS fixed, /.aws/credentials exposed)", "",
                  f"- Resolved: {len(d01['resolved'])}", f"- New: {len(d01['new'])}",

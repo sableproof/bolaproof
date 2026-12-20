@@ -20,7 +20,7 @@ def _jwt(role):
 
 ANON_KEY = _jwt("anon")
 SERVICE_ROLE_KEY = _jwt("service_role")
-FAKE_OPENAI_KEY = "sk-proj-demoAegisOpsVibeCodedKey000000000000"
+FAKE_OPENAI_KEY = "sk-proj-demoBolaProofVibeCodedKey000000000000"
 
 WEAK_JS = f"""// vibe-coded shop frontend (demo)
 const OPENAI_KEY = "{FAKE_OPENAI_KEY}";

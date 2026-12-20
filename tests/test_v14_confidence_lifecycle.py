@@ -5,8 +5,8 @@ import os
 import tempfile
 import unittest
 
-from aegisops import evidence as ev
-from aegisops import lifecycle as lc
+from bolaproof import evidence as ev
+from bolaproof import lifecycle as lc
 
 
 def _finding(**kw):

@@ -1,4 +1,4 @@
-"""AegisOps v9 tests: SARIF export, downloadable artifacts, passive mode,
+"""BolaProof v9 tests: SARIF export, downloadable artifacts, passive mode,
 interactive-demo data integrity. Loopback only for agent runs; demo-data
 checks read bundled files (no network)."""
 import json
@@ -11,9 +11,9 @@ from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops.agent import AegisAgent, build_downloadable_artifacts, main, write_artifacts
-from aegisops.authz import context_for_targets
-from aegisops.sarif import LEVEL, SECURITY_SEVERITY, render_sarif, validate_sarif
+from bolaproof.agent import BolaProofAgent, build_downloadable_artifacts, main, write_artifacts
+from bolaproof.authz import context_for_targets
+from bolaproof.sarif import LEVEL, SECURITY_SEVERITY, render_sarif, validate_sarif
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -38,7 +38,7 @@ class SarifTests(unittest.TestCase):
         cls.weak_server = serve(WeakHandler, WEAK_PORT)
         cls.fixed_server = serve(FixedHandler, FIXED_PORT)
         # v14: deep run needs an authorization context (test-owned fixture).
-        cls.result = AegisAgent(
+        cls.result = BolaProofAgent(
             [WEAK], log=lambda *_: None, mode="deep",
             authorization_context=context_for_targets([WEAK, FIXED], "test-fixture")).run()
         cls.sarif = render_sarif(cls.result)
@@ -51,7 +51,7 @@ class SarifTests(unittest.TestCase):
     def test_sarif_structure_and_crossrefs(self):
         self.assertEqual(validate_sarif(self.sarif), [])
         run = self.sarif["runs"][0]
-        self.assertEqual(run["tool"]["driver"]["name"], "AegisOps")
+        self.assertEqual(run["tool"]["driver"]["name"], "BolaProof")
         self.assertEqual(len(run["results"]), len(self.result["findings"]))
         rule_ids = {r["id"] for r in run["tool"]["driver"]["rules"]}
         for res in run["results"]:
@@ -67,13 +67,13 @@ class SarifTests(unittest.TestCase):
         for r in crit:
             self.assertEqual(r["level"], LEVEL["critical"])
         rules = {r["id"]: r for r in run["tool"]["driver"]["rules"]}
-        ssrf_rule = rules["aegisops/ssrf"]
+        ssrf_rule = rules["bolaproof/ssrf"]
         self.assertGreaterEqual(float(ssrf_rule["properties"]["security-severity"]), 9.0)
         self.assertEqual(SECURITY_SEVERITY["critical"], "9.5")
 
     def test_sarif_validator_catches_broken_crossref(self):
         broken = json.loads(json.dumps(self.sarif))
-        broken["runs"][0]["results"][0]["ruleId"] = "aegisops/nonexistent"
+        broken["runs"][0]["results"][0]["ruleId"] = "bolaproof/nonexistent"
         errors = validate_sarif(broken)
         self.assertTrue(any("not in rules" in e for e in errors))
 
@@ -89,10 +89,10 @@ class SarifTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             written = write_artifacts(self.result["actions"], tmp)
             names = {os.path.basename(p) for p in written}
-            for expected in ("aegisops-nginx-hardening.conf",
-                             "aegisops-apache-hardening.conf",
-                             "aegisops-hardening.patch", "security.txt",
-                             "aegisops-fix-plan.md"):
+            for expected in ("bolaproof-nginx-hardening.conf",
+                             "bolaproof-apache-hardening.conf",
+                             "bolaproof-hardening.patch", "security.txt",
+                             "bolaproof-fix-plan.md"):
                 self.assertIn(expected, names)
             self.assertTrue(any(n.startswith("issue-") for n in names))
 
@@ -102,7 +102,7 @@ class SarifTests(unittest.TestCase):
                          {"nginx-config", "apache-config", "patch", "security-txt"})
 
     def test_passive_mode_excludes_intrusive_checks(self):
-        result = AegisAgent([WEAK], log=lambda *_: None, passive=True).run()
+        result = BolaProofAgent([WEAK], log=lambda *_: None, passive=True).run()
         checks = {f["check"] for f in result["findings"]}
         self.assertTrue(checks <= PASSIVE_CHECKS, f"non-passive checks ran: {checks - PASSIVE_CHECKS}")
         for intrusive in ("ssrf", "idor-bac", "race", "state-machine",
@@ -114,16 +114,16 @@ class SarifTests(unittest.TestCase):
         self.assertIn("Missing Content-Security-Policy header", titles)
 
     def test_cli_sarif_format(self):
-        old = os.environ.get("AEGISOPS_OUT")
-        out = "/tmp/aegisops-test-report.sarif.json"
-        os.environ["AEGISOPS_OUT"] = out
+        old = os.environ.get("BOLAPROOF_OUT")
+        out = "/tmp/bolaproof-test-report.sarif.json"
+        os.environ["BOLAPROOF_OUT"] = out
         try:
             self.assertEqual(main([WEAK, "--format", "sarif"]), 0)
         finally:
             if old is None:
-                os.environ.pop("AEGISOPS_OUT", None)
+                os.environ.pop("BOLAPROOF_OUT", None)
             else:
-                os.environ["AEGISOPS_OUT"] = old
+                os.environ["BOLAPROOF_OUT"] = old
         doc = json.load(open(out))
         self.assertEqual(validate_sarif(doc), [])
 
@@ -134,7 +134,7 @@ class DemoDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = json.load(open(os.path.join(ROOT, "static-demo", "demo-data.json")))
-        cls.v9 = json.load(open(os.path.join(ROOT, "docs/history/aegisops-report-v9.json")))
+        cls.v9 = json.load(open(os.path.join(ROOT, "docs/history/bolaproof-report-v9.json")))
 
     def test_demo_data_matches_v9_recorded_run(self):
         rec = self.data["recordedRun"]
@@ -164,9 +164,9 @@ class DemoDataTests(unittest.TestCase):
 
     def test_demo_artifact_files_exist(self):
         art_dir = os.path.join(ROOT, "static-demo", "artifacts")
-        for name in ("aegisops-report.sarif.json", "aegisops-nginx-hardening.conf",
-                     "aegisops-apache-hardening.conf", "aegisops-hardening.patch",
-                     "security.txt", "aegisops-fix-plan.md"):
+        for name in ("bolaproof-report.sarif.json", "bolaproof-nginx-hardening.conf",
+                     "bolaproof-apache-hardening.conf", "bolaproof-hardening.patch",
+                     "security.txt", "bolaproof-fix-plan.md"):
             path = os.path.join(art_dir, name)
             self.assertTrue(os.path.isfile(path), f"missing demo artifact {name}")
             self.assertGreater(os.path.getsize(path), 0)

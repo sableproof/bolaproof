@@ -1,6 +1,6 @@
-# AegisOps runtime dependencies.
+# BolaProof runtime dependencies.
 # cryptography provides AES-256-GCM for credential storage (v14).
-# Without it, aegisops.safety falls back to a vendored, RFC 8439
+# Without it, bolaproof.safety falls back to a vendored, RFC 8439
 # test-vector-verified ChaCha20-Poly1305 implementation, so local
 # zero-dependency runs keep working; installing this file is the
 # recommended configuration.

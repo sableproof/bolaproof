@@ -4,4 +4,4 @@
 **Why it matters:** Anyone can enumerate other customers' orders by incrementing the id; write access turns disclosure into tampering.
 **Fix:** Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

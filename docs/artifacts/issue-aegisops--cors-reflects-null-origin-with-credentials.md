@@ -4,4 +4,4 @@
 **Why it matters:** Any sandboxed iframe (which sends Origin: null) can read authenticated responses cross-origin.
 **Fix:** Never reflect the null origin; validate Origin against an explicit allow-list.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

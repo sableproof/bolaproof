@@ -1,4 +1,4 @@
-"""Example AegisOps plugin probe: Server banner version disclosure.
+"""Example BolaProof plugin probe: Server banner version disclosure.
 
 Ships in the repo as the reference implementation of the plugin API
 (see PLUGINS.md). Fires when the Server response header carries a
@@ -6,7 +6,7 @@ product/version token attackers can fingerprint.
 """
 import re
 
-from aegisops import tools
+from bolaproof import tools
 
 
 def check_server_banner(base):

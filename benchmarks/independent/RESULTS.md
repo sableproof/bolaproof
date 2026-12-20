@@ -1,9 +1,9 @@
-# Independent benchmark — AegisOps vs Nuclei (local loopback labs)
+# Independent benchmark — BolaProof vs Nuclei (local loopback labs)
 
 Run: 2026-12-12 ~02:37–03:00 UTC, VM loopback only (127.0.0.1), no external
 targets, no real data. Reproduce: `bash scripts/run_benchmark.sh webgoat`
 (jar in `targets/`, see hashes). Raw outputs + SHA256SUMS in `raw/`.
-Tools: AegisOps (this repo, `--deep --seed 42`, authz-file loopback lab),
+Tools: BolaProof (this repo, `--deep --seed 42`, authz-file loopback lab),
 Nuclei v3.11.1, templates v10.5.3 (14,158 installed; subset below).
 
 **No recall claim is made**: no ground-truth enumeration of these apps'
@@ -11,7 +11,7 @@ vulnerabilities was performed, so counts below are findings, not coverage.
 
 ## Losses first
 
-### Where AegisOps missed (WebGoat, unauthenticated)
+### Where BolaProof missed (WebGoat, unauthenticated)
 - **All lesson vulnerabilities behind authentication** (SQLi, XSS, XXE, JWT,
   access-control lessons, etc.): the run was unauthenticated, discovered
   only **3 routes**, and reported **0** injection/auth findings. This is the
@@ -29,7 +29,7 @@ vulnerabilities was performed, so counts below are findings, not coverage.
   `-ni` no interactsh, rate-limit 50). Only 174 HTTP connections made —
   most templates did not fire requests against this target/path.
 - Specifically missed the unauthenticated **`/WebGoat/actuator/env`**
-  exposure that AegisOps flagged critical and we manually verified
+  exposure that BolaProof flagged critical and we manually verified
   (HTTP 200, JSON property sources incl. system properties). Likely cause:
   actuator templates probe root paths (`/actuator/env`), not the
   `/WebGoat/` context prefix. Path-prefixed apps are a Nuclei blind spot
@@ -56,22 +56,22 @@ re-download per script header.
 ## Results (the one completed side-by-side)
 
 ### WebGoat 2023.4 — http://127.0.0.1:8080/WebGoat/ (unauthenticated)
-| | AegisOps deep | Nuclei (subset above) |
+| | BolaProof deep | Nuclei (subset above) |
 |---|---|---|
 | Findings | **7** (1 critical, 1 high, 1 medium, 4 low) | **0** |
 | Runtime | 112 s | 525 s (scan completed, 174 HTTP conns) |
 | Overlap | — | none (Nuclei empty set) |
 | Unique | actuator/env exposure (verified TP), CSP, HSTS, Permissions-Policy, Referrer-Policy, correlation-id, security.txt | — |
 
-AegisOps findings verbatim: critical exposed-files `/actuator/env`;
+BolaProof findings verbatim: critical exposed-files `/actuator/env`;
 high missing CSP; medium missing HSTS; low missing Permissions-Policy,
 missing Referrer-Policy, no request-correlation id, no security.txt.
-Posture score 69/100. Raw: `raw/webgoat-aegisops.json` (sha256 `a8b73cd1…`),
+Posture score 69/100. Raw: `raw/webgoat-bolaproof.json` (sha256 `a8b73cd1…`),
 `raw/webgoat-nuclei.jsonl` (empty, sha256 `e3b0c442…`).
 
 Fairness notes: unauthenticated-only handicaps both tools (WebGoat's real
 vulns are post-auth); Nuclei severity floor `low+` excluded its info-level
-header templates; AegisOps deep mode is its active mode, Nuclei subset is
+header templates; BolaProof deep mode is its active mode, Nuclei subset is
 tag-filtered, not the full 14k template set. A fairer rematch: authenticated
 profiles for both, Nuclei `-severity info+` or full templates, root-path
 target (Juice Shop) once file quota allows.
@@ -80,7 +80,7 @@ target (Juice Shop) once file quota allows.
 - `scripts/run_benchmark.sh` — reproducible runner (known wart: pid-file
   write failed once under EDQUOT; server was killed manually, ports verified free).
 - `scripts/authz-loopback.json` — loopback-lab authorization context.
-- `raw/` — aegisops json/log/time, nuclei jsonl/log, runner log, server log
+- `raw/` — bolaproof json/log/time, nuclei jsonl/log, runner log, server log
   (tail), juice-extract.err, target-hashes.txt, SHA256SUMS.txt.
 - Total wall time ≈ 23 min including downloads and failed installs.
 

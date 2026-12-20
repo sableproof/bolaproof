@@ -1,4 +1,4 @@
-"""AegisOps v11 TLS-perception tests.
+"""BolaProof v11 TLS-perception tests.
 
 v10 weak-apps eval: the TLS-untrusted shop collapsed to 20.8% recall —
 every request died at certificate verification, status 0 triggered the
@@ -14,8 +14,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import tools
-from aegisops.agent import AegisAgent
+from bolaproof import tools
+from bolaproof.agent import BolaProofAgent
 
 TLS_PORT = 28841  # unique across v11 test stubs (28831 = SQLi JuiceLike stub)
 
@@ -49,7 +49,7 @@ class TlsPerceptionTests(unittest.TestCase):
         self.assertTrue(marked, records)
 
     def test_agent_perceives_beyond_tls(self):
-        agent = AegisAgent([self.base], seed=42)
+        agent = BolaProofAgent([self.base], seed=42)
         result = agent.run()
         checks = {f["check"] for f in result["findings"]}
         # The collapse signature was: TLS findings only + inconclusive

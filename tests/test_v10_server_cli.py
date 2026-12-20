@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: SaaS TenantStore isolation, the HTTP API surface,
+"""BolaProof v10 tests: SaaS TenantStore isolation, the HTTP API surface,
 scheduled runs, and the CLI contract (formats, --fail-on exit codes,
 passive mode, artifacts/evidence dirs, record/replay, auth flags).
 """
@@ -18,12 +18,12 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import server as server_mod
-from aegisops import tools
-from aegisops.agent import main
-from aegisops.authz import context_for_targets
-from aegisops.evidence import verify_manifest
-from aegisops.sarif import validate_sarif
+from bolaproof import server as server_mod
+from bolaproof import tools
+from bolaproof.agent import main
+from bolaproof.authz import context_for_targets
+from bolaproof.evidence import verify_manifest
+from bolaproof.sarif import validate_sarif
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -248,7 +248,7 @@ class RunScheduledOnceTests(unittest.TestCase):
             def run(self):
                 return fake_result(55)
 
-        with mock.patch.object(server_mod, "AegisAgent", FakeAgent):
+        with mock.patch.object(server_mod, "BolaProofAgent", FakeAgent):
             executed = server_mod.run_scheduled_once(self.store)
         self.assertEqual(len(executed), 1)
         self.assertEqual(executed[0]["tenant_id"], self.tenant_id)
@@ -262,7 +262,7 @@ class RunScheduledOnceTests(unittest.TestCase):
     def test_nothing_due_executes_nothing(self):
         schedule = self.store.add_schedule(self.tenant_id, "http://a.example", 10_000)
         self.store.mark_schedule_run(self.tenant_id, schedule["schedule_id"])
-        with mock.patch.object(server_mod, "AegisAgent",
+        with mock.patch.object(server_mod, "BolaProofAgent",
                                side_effect=AssertionError("must not run")):
             self.assertEqual(server_mod.run_scheduled_once(self.store), [])
 
@@ -313,7 +313,7 @@ class HttpApiTests(unittest.TestCase):
     def test_landing_page(self):
         status, body = self.call("GET", "/")
         self.assertEqual(status, 200)
-        self.assertIn("AegisOps — Live Web Posture Agent", body)
+        self.assertIn("BolaProof — Live Web Posture Agent", body)
         for price in ("$29", "$79", "$199"):
             self.assertIn(price, body)
 
@@ -430,25 +430,25 @@ class CliTests(unittest.TestCase):
         cls.fixed_server.shutdown(); cls.fixed_server.server_close()
 
     def run_cli(self, argv, out_name="report.json"):
-        tmp = tempfile.mkdtemp(prefix="aegisops-cli-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-cli-")
         out = os.path.join(tmp, out_name)
-        old = os.environ.get("AEGISOPS_OUT")
-        os.environ["AEGISOPS_OUT"] = out
+        old = os.environ.get("BOLAPROOF_OUT")
+        os.environ["BOLAPROOF_OUT"] = out
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
                 code = main(argv)
         finally:
             if old is None:
-                os.environ.pop("AEGISOPS_OUT", None)
+                os.environ.pop("BOLAPROOF_OUT", None)
             else:
-                os.environ["AEGISOPS_OUT"] = old
+                os.environ["BOLAPROOF_OUT"] = old
         return code, out, buf.getvalue()
 
     def test_no_targets_usage_exit_2(self):
         code, _out, stdout = self.run_cli([])
         self.assertEqual(code, 2)
-        self.assertIn("usage: python -m aegisops.agent", stdout)
+        self.assertIn("usage: python -m bolaproof.agent", stdout)
 
     def test_unknown_flag_only_exit_2(self):
         code, _out, _stdout = self.run_cli(["--bogus"])
@@ -466,7 +466,7 @@ class CliTests(unittest.TestCase):
     def test_format_markdown(self):
         code, out, _ = self.run_cli([self.weak, "--passive", "--format", "md"], "r.md")
         self.assertEqual(code, 0)
-        self.assertTrue(open(out).read().startswith("# AegisOps Security Posture Report"))
+        self.assertTrue(open(out).read().startswith("# BolaProof Security Posture Report"))
 
     def test_format_html(self):
         code, out, _ = self.run_cli([self.weak, "--passive", "--format", "html"], "r.html")
@@ -491,17 +491,17 @@ class CliTests(unittest.TestCase):
         self.assertNotIn("ssrf", checks)
 
     def test_artifacts_dir_written(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-art-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-art-")
         code, _out, stdout = self.run_cli(
             [self.weak, "--passive", "--artifacts-dir", tmp])
         self.assertEqual(code, 0)
         self.assertIn("remediation files", stdout)
-        for name in ("aegisops-nginx-hardening.conf", "aegisops-hardening.patch",
-                     "security.txt", "aegisops-fix-plan.md"):
+        for name in ("bolaproof-nginx-hardening.conf", "bolaproof-hardening.patch",
+                     "security.txt", "bolaproof-fix-plan.md"):
             self.assertTrue(os.path.isfile(os.path.join(tmp, name)), name)
 
     def test_evidence_dir_manifest_verifies(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-ev-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-ev-")
         code, _out, stdout = self.run_cli(
             [self.weak, "--passive", "--evidence-dir", tmp])
         self.assertEqual(code, 0)
@@ -513,7 +513,7 @@ class CliTests(unittest.TestCase):
         self.assertTrue(any(n.endswith(".http") for n in os.listdir(tmp)))
 
     def test_targets_file_skips_comments(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-targets-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-targets-")
         path = os.path.join(tmp, "targets.txt")
         with open(path, "w") as fh:
             fh.write(f"# estate\n\n{self.fixed}\nnot-a-url\n")
@@ -544,7 +544,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("config-dockerfile", {f["check"] for f in findings})
 
     def test_package_json_with_stubbed_osv(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-pkg-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-pkg-")
         path = os.path.join(tmp, "package.json")
         with open(path, "w") as fh:
             json.dump({"dependencies": {"lodash": "4.17.20"}}, fh)
@@ -561,7 +561,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("Upgrade lodash to 4.17.21", deps[0]["fix"])
 
     def test_requirements_with_stubbed_osv(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-req-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-req-")
         path = os.path.join(tmp, "requirements.txt")
         with open(path, "w") as fh:
             fh.write("requests==2.19.0\n")
@@ -574,7 +574,7 @@ class CliTests(unittest.TestCase):
 
     def authz_file(self):
         # v14: deep CLI runs need an authorization context (test owns fixture).
-        path = os.path.join(tempfile.mkdtemp(prefix="aegisops-authz-"), "ctx.json")
+        path = os.path.join(tempfile.mkdtemp(prefix="bolaproof-authz-"), "ctx.json")
         with open(path, "w") as fh:
             json.dump(context_for_targets([self.weak, self.fixed], "test-fixture").to_dict(), fh)
         return path
@@ -598,7 +598,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(risk["paths"][0]["records"], [7, 70])
 
     def test_record_then_replay_cli(self):
-        tmp = tempfile.mkdtemp(prefix="aegisops-rec-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-rec-")
         recording = os.path.join(tmp, "recording.json")
         code, _out, stdout = self.run_cli(
             [self.weak, "--passive", "--seed", "42", "--record", recording])

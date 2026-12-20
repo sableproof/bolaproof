@@ -7,7 +7,7 @@ public contact who ship Express apps, one message, no follow-up
 on silence, honest claims only: "Express BOLA suspected→confirmed
 →verified-fix PR; confirmation rate on real apps unmeasured;
 held-out candidate review 6/15; demo 0.96s on our seeded app."
-Ask: 15-min trial (`python3 -m aegisops demo`, then static tier
+Ask: 15-min trial (`python3 -m bolaproof demo`, then static tier
 on their repo), experience, would-you-pay + how much/month
 (anchor options $0/$9/$29/$79, free-text allowed).
 
@@ -18,7 +18,7 @@ small Express SaaS owners on GitHub with public email + recent
 commits; never maintainers with undisclosed suspected findings.
 
 Template (individual): "Hi — I built BolaProof (formerly
-AegisOps), a tool that confirms broken-access-control bugs in
+BolaProof), a tool that confirms broken-access-control bugs in
 Express apps with two test accounts and proves the fix in a
 sandbox before opening a PR. Early + benchmarked honestly
 [link]. Would you try the 1-minute demo and tell me if it's

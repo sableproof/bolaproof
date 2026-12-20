@@ -1,4 +1,4 @@
-# Real-repo measurement — AegisOps v16.2.0 (Express IDOR/BOLA)
+# Real-repo measurement — BolaProof v16.2.0 (Express IDOR/BOLA)
 
 Date: 2026-12-12. Selection fixed before analysis: see `SELECTION.md` (10 repos,
 no substitutions). Local labs only, loopback, scrubbed dummy env, read-only GET
@@ -67,7 +67,7 @@ candidates − confirmed − unconfirmed.
   `loggedUser.id !== article.author.id` in the controller, which the
   route-file reader cannot see.
 
-## What this says about AegisOps (reader + confirmation)
+## What this says about BolaProof (reader + confirmation)
 
 1. **Auth-middleware recognition is brittle**: `verifyAccessToken` and
    `VerifyToken` missed (regex is case-sensitive, fixed name list); auth

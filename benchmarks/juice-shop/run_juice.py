@@ -2,7 +2,7 @@
 
 Boots nothing itself: expects a loopback Juice Shop the operator
 started (packaged release or npm start). Runs profile.json through
-aegisops.app_profile in sandbox mode and writes redacted evidence
+bolaproof.app_profile in sandbox mode and writes redacted evidence
 (status/marker/hash only) to evidence.json beside this file.
 
 Usage: python3 benchmarks/juice-shop/run_juice.py [port] [evidence-file]
@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
-from aegisops import app_profile, idor  # noqa: E402
+from bolaproof import app_profile, idor  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

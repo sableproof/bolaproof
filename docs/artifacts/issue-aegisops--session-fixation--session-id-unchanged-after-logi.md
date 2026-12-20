@@ -4,4 +4,4 @@
 **Why it matters:** If the session id survives authentication, an attacker who plants a session id rides the victim's authenticated session.
 **Fix:** Rotate the session id on every privilege change (login, role elevation).
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

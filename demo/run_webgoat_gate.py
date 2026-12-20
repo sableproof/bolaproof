@@ -17,7 +17,7 @@ import urllib.request
 import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops import idor
+from bolaproof import idor
 
 BASE = "http://127.0.0.1:8080/WebGoat"
 OWNER = ("aegis-owner", "OwnerPass1")

@@ -9,7 +9,7 @@ import json
 import os
 import unittest
 
-from aegisops import idor
+from bolaproof import idor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAB = os.path.join(ROOT, "demo", "express_idor_lab")
@@ -174,7 +174,7 @@ class WriteBolaSafetyTest(unittest.TestCase):
         # ctx built for loopback; host check must still refuse pre-request
         # authorization gate raises before any request (stronger than
         # a not-tested finding); either way zero requests are sent
-        from aegisops import safety
+        from bolaproof import safety
         with self.assertRaises(safety.ScopeError):
             idor.confirm_write_idor(_ctx(), pool, "/api/orders/:id",
                                     ALICE, BOB, 1001, sandbox=True)

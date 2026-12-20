@@ -1,4 +1,4 @@
-"""AegisOps v10 tests: safety/trust layer, vibe-coding detector pack,
+"""BolaProof v10 tests: safety/trust layer, vibe-coding detector pack,
 Jira/PR/alert/badge/LLM/triage/MCP product surface, compliance report.
 
 Covers safety.py (ownership, scope, rate limiting, audit chain,
@@ -21,14 +21,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import alerts, badge, jira, llm, mcp_server, prloop, safety, tools, triage
-from aegisops.agent import AegisAgent, main
-from aegisops.authz import context_for_targets
-from aegisops.compliance_report import (
+from bolaproof import alerts, badge, jira, llm, mcp_server, prloop, safety, tools, triage
+from bolaproof.agent import BolaProofAgent, main
+from bolaproof.authz import context_for_targets
+from bolaproof.compliance_report import (
     _control_rows, _pdf_escape, render_compliance_html, render_compliance_pdf,
     write_compliance_report,
 )
-from aegisops.evidence import bundle_completeness
+from bolaproof.evidence import bundle_completeness
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 
@@ -106,8 +106,8 @@ def serve_handler(handler):
 class OwnershipTests(unittest.TestCase):
     def test_token_shape_and_uniqueness(self):
         t1, t2 = safety.generate_verification_token(), safety.generate_verification_token()
-        self.assertTrue(t1.startswith("aegisops-verify="))
-        self.assertEqual(len(t1), len("aegisops-verify=") + 32)
+        self.assertTrue(t1.startswith("bolaproof-verify="))
+        self.assertEqual(len(t1), len("bolaproof-verify=") + 32)
         int(t1.split("=")[1], 16)
         self.assertNotEqual(t1, t2)
 
@@ -116,7 +116,7 @@ class OwnershipTests(unittest.TestCase):
         self.assertEqual(records, ["a", "b"])
 
     def test_verify_dns_hit_and_miss(self):
-        token = "aegisops-verify=0123456789abcdef0123456789abcdef"
+        token = "bolaproof-verify=0123456789abcdef0123456789abcdef"
         self.assertTrue(safety.verify_ownership_dns(
             "x.example", token, resolver=lambda h: ["other", token]))
         self.assertFalse(safety.verify_ownership_dns(
@@ -133,38 +133,38 @@ class OwnershipTests(unittest.TestCase):
 
         def fetcher(url):
             seen["url"] = url
-            return 200, "aegisops-verify=0123456789abcdef0123456789abcdef\n"
+            return 200, "bolaproof-verify=0123456789abcdef0123456789abcdef\n"
 
         self.assertTrue(safety.verify_ownership_wellknown(
-            "http://x.example/", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=fetcher))
-        self.assertEqual(seen["url"], "http://x.example/.well-known/aegisops-verification.txt")
+            "http://x.example/", "bolaproof-verify=0123456789abcdef0123456789abcdef", fetcher=fetcher))
+        self.assertEqual(seen["url"], "http://x.example/.well-known/bolaproof-verification.txt")
 
     def test_wellknown_miss_cases(self):
         self.assertFalse(safety.verify_ownership_wellknown(
-            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (200, "nope")))
+            "http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (200, "nope")))
         self.assertFalse(safety.verify_ownership_wellknown(
-            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (404, "aegisops-verify=0123456789abcdef0123456789abcdef")))
+            "http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", fetcher=lambda u: (404, "bolaproof-verify=0123456789abcdef0123456789abcdef")))
 
         def boom(url):
             raise OSError("down")
 
-        self.assertFalse(safety.verify_ownership_wellknown("http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", fetcher=boom))
+        self.assertFalse(safety.verify_ownership_wellknown("http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", fetcher=boom))
 
     def test_verify_ownership_dns_wins(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: ["aegisops-verify=0123456789abcdef0123456789abcdef"],
+            "http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: ["bolaproof-verify=0123456789abcdef0123456789abcdef"],
             fetcher=lambda u: (404, ""))
         self.assertEqual((ok, method), (True, "dns-txt"))
 
     def test_verify_ownership_wellknown_fallback(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
-            fetcher=lambda u: (200, "aegisops-verify=0123456789abcdef0123456789abcdef"))
+            "http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
+            fetcher=lambda u: (200, "bolaproof-verify=0123456789abcdef0123456789abcdef"))
         self.assertEqual((ok, method), (True, "well-known"))
 
     def test_verify_ownership_both_miss(self):
         ok, method = safety.verify_ownership(
-            "http://x.example", "aegisops-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
+            "http://x.example", "bolaproof-verify=0123456789abcdef0123456789abcdef", resolver=lambda h: [],
             fetcher=lambda u: (404, ""))
         self.assertEqual((ok, method), (False, ""))
 
@@ -381,7 +381,7 @@ class CredentialStoreTests(unittest.TestCase):
         self.assertNotIn("wonderland", raw)
         blob = json.loads(raw)
         # v14: new saves use the AEAD v2 envelope (v1 remains readable).
-        self.assertEqual(blob["format"], "aegisops-creds-v2")
+        self.assertEqual(blob["format"], "bolaproof-creds-v2")
         self.assertIn(blob["alg"], ("aes-256-gcm", "chacha20-poly1305"))
         self.assertEqual(stat.S_IMODE(os.stat(self.store).st_mode), 0o600)
 
@@ -451,38 +451,38 @@ class AgentSafetyTests(unittest.TestCase):
         tools.set_rate_limiter(None)
 
     def test_safe_mode_forces_passive(self):
-        agent = AegisAgent([self.stub], mode="safe", passive=False, log=lambda *_: None)
+        agent = BolaProofAgent([self.stub], mode="safe", passive=False, log=lambda *_: None)
         self.assertTrue(agent.passive)
         names = [n for n, _ in agent._probe_tasks(self.stub, {})]
         self.assertEqual(names, ["security-headers", "cookies", "cache", "security-txt"])
 
     def test_deep_mode_loopback_no_ownership_gate(self):
-        agent = AegisAgent([self.stub], mode="deep", passive=True, log=lambda *_: None)
+        agent = BolaProofAgent([self.stub], mode="deep", passive=True, log=lambda *_: None)
         self.assertFalse(agent.passive)
         self.assertFalse(agent.require_ownership)
 
     def test_deep_mode_remote_requires_ownership(self):
-        agent = AegisAgent(["https://shop.example"], mode="deep", log=lambda *_: None)
+        agent = BolaProofAgent(["https://shop.example"], mode="deep", log=lambda *_: None)
         self.assertTrue(agent.require_ownership)
         self.assertFalse(agent.passive)
 
     def test_scope_refusal_before_any_traffic(self):
-        agent = AegisAgent([self.stub], scope=["other.example"], log=lambda *_: None)
+        agent = BolaProofAgent([self.stub], scope=["other.example"], log=lambda *_: None)
         with self.assertRaises(safety.ScopeError):
             agent.run()
         self.assertEqual(StubHandler.hits, [])
 
     def test_scope_allows_listed_host(self):
         StubHandler.routes = {("GET", "/"): (200, {}, "ok")}
-        agent = AegisAgent([self.stub], scope=["127.0.0.1"], passive=True,
+        agent = BolaProofAgent([self.stub], scope=["127.0.0.1"], passive=True,
                            log=lambda *_: None)
         result = agent.run()
         self.assertTrue(StubHandler.hits)
         self.assertIn("score", result)
 
     def test_ownership_gate_blocks_unverified(self):
-        agent = AegisAgent([self.stub], require_ownership=True, mode="deep",
-                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", log=lambda *_: None)
+        agent = BolaProofAgent([self.stub], require_ownership=True, mode="deep",
+                           ownership_token="bolaproof-verify=0123456789abcdef0123456789abcdef", log=lambda *_: None)
         with self.assertRaises(safety.ScopeError) as ctx:
             agent.run()
         self.assertIn("ownership not verified", str(ctx.exception))
@@ -490,11 +490,11 @@ class AgentSafetyTests(unittest.TestCase):
     def test_ownership_gate_passes_with_wellknown_token(self):
         StubHandler.routes = {
             ("GET", "/"): (200, {}, "ok"),
-            ("GET", "/.well-known/aegisops-verification.txt"):
-                (200, {}, "aegisops-verify=0123456789abcdef0123456789abcdef"),
+            ("GET", "/.well-known/bolaproof-verification.txt"):
+                (200, {}, "bolaproof-verify=0123456789abcdef0123456789abcdef"),
         }
-        agent = AegisAgent([self.stub], require_ownership=True,
-                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", passive=True,
+        agent = BolaProofAgent([self.stub], require_ownership=True,
+                           ownership_token="bolaproof-verify=0123456789abcdef0123456789abcdef", passive=True,
                            log=lambda *_: None)
         # Passive mode skips the gate by design; deep (non-passive) proves it.
         agent.passive = False
@@ -505,8 +505,8 @@ class AgentSafetyTests(unittest.TestCase):
 
     def test_ownership_gate_skipped_in_passive_mode(self):
         StubHandler.routes = {("GET", "/"): (200, {}, "ok")}
-        agent = AegisAgent([self.stub], require_ownership=True,
-                           ownership_token="aegisops-verify=0123456789abcdef0123456789abcdef", passive=True,
+        agent = BolaProofAgent([self.stub], require_ownership=True,
+                           ownership_token="bolaproof-verify=0123456789abcdef0123456789abcdef", passive=True,
                            log=lambda *_: None)
         result = agent.run()
         self.assertIn("score", result)
@@ -514,7 +514,7 @@ class AgentSafetyTests(unittest.TestCase):
     def test_kill_switch_pretriggered_halts(self):
         switch = safety.KillSwitch()
         switch.stop()
-        agent = AegisAgent([self.weak], kill_switch=switch, log=lambda *_: None)
+        agent = BolaProofAgent([self.weak], kill_switch=switch, log=lambda *_: None)
         result = agent.run()
         self.assertTrue(result["halted"])
         self.assertEqual(result["findings"], [])
@@ -531,7 +531,7 @@ class AgentSafetyTests(unittest.TestCase):
                 self.calls += 1
                 return self.calls > 1  # first check (target loop) passes
 
-        agent = AegisAgent([self.weak], kill_switch=FlipSwitch(), log=lambda *_: None)
+        agent = BolaProofAgent([self.weak], kill_switch=FlipSwitch(), log=lambda *_: None)
         result = agent.run()
         self.assertTrue(result["halted"])
         self.assertEqual(result["findings"], [])
@@ -539,7 +539,7 @@ class AgentSafetyTests(unittest.TestCase):
     def test_audit_log_records_run_lifecycle(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "audit.jsonl")
-            agent = AegisAgent([self.weak], passive=True, audit_log_path=path,
+            agent = BolaProofAgent([self.weak], passive=True, audit_log_path=path,
                                log=lambda *_: None)
             agent.run()
             ok, entries, errors = safety.verify_audit_log(path)
@@ -572,7 +572,7 @@ class AgentSafetyTests(unittest.TestCase):
             tools.clear_replay()
             tools.set_rate_limiter(None)
         # Agent run with a real limiter completes and clears it afterwards.
-        agent = AegisAgent([self.weak], passive=True, rate_limit_rps=1000,
+        agent = BolaProofAgent([self.weak], passive=True, rate_limit_rps=1000,
                            log=lambda *_: None)
         agent.run()
         self.assertIsNone(tools._RATE_LIMITER)
@@ -798,12 +798,12 @@ class VibeProbeTests(unittest.TestCase):
         self.assertEqual(findings[0]["target"], self.base + "/.json")
 
     def test_vibe_tasks_gated_on_config(self):
-        plain = AegisAgent([self.base], passive=False, log=lambda *_: None)
+        plain = BolaProofAgent([self.base], passive=False, log=lambda *_: None)
         names = [n for n, _ in plain._probe_tasks(self.base, {})]
         self.assertIn("vibe-keys", names)
         self.assertNotIn("supabase-rls", names)
         self.assertNotIn("firebase-rules", names)
-        configured = AegisAgent([self.base], passive=False, vibe={"supabase_url": self.base,
+        configured = BolaProofAgent([self.base], passive=False, vibe={"supabase_url": self.base,
                                                    "anon_key": "k",
                                                    "firebase_url": self.base},
                                 log=lambda *_: None)
@@ -812,8 +812,8 @@ class VibeProbeTests(unittest.TestCase):
         self.assertIn("firebase-rules", names)
 
     def test_vibe_checks_annotated(self):
-        from aegisops import compliance, owasp
-        from aegisops.attackpath import build_paths
+        from bolaproof import compliance, owasp
+        from bolaproof.attackpath import build_paths
 
         f = F(check="vibe-keys", severity="critical", title="Stripe live secret key exposed")
         owasp.annotate([f])
@@ -864,7 +864,7 @@ class BundleCompletenessTests(unittest.TestCase):
 
 class ComplianceReportTests(unittest.TestCase):
     def annotated(self):
-        from aegisops import compliance, owasp
+        from bolaproof import compliance, owasp
 
         findings = [F(check="ssrf"), F(check="ssrf", title="second"),
                     F(check="jwt-none", title="jwt")]
@@ -911,7 +911,7 @@ class ComplianceReportTests(unittest.TestCase):
         for i in range(40):
             f = F(check="ssrf", title=f"finding {i}", target=f"http://x.example/{i}")
             findings.append(f)
-        from aegisops import compliance, owasp
+        from bolaproof import compliance, owasp
 
         owasp.annotate(findings)
         compliance.annotate_compliance(findings)
@@ -936,10 +936,10 @@ class JiraTests(unittest.TestCase):
         payload = jira.jira_payload(F(title="SSRF hole", owasp="A10:2021", cwe="CWE-918"))
         fields = payload["fields"]
         self.assertEqual(fields["project"], {"key": "SEC"})
-        self.assertEqual(fields["summary"], "[AegisOps] SSRF hole")
+        self.assertEqual(fields["summary"], "[BolaProof] SSRF hole")
         self.assertEqual(fields["issuetype"], {"name": "Bug"})
         self.assertEqual(fields["priority"], {"name": "Highest"})
-        self.assertEqual(fields["labels"], ["aegisops", "sev-critical", "check-ssrf"])
+        self.assertEqual(fields["labels"], ["bolaproof", "sev-critical", "check-ssrf"])
         self.assertEqual(jira.validate_jira_payload(payload), [])
 
     def test_summary_truncated_to_240(self):
@@ -954,7 +954,7 @@ class JiraTests(unittest.TestCase):
         text = desc["content"][0]["content"][0]["text"]
         self.assertIn("Target: http://x.example/", text)
         self.assertIn("Reproduce: curl -i http://x.example/", text)
-        self.assertIn("Filed by AegisOps", text)
+        self.assertIn("Filed by BolaProof", text)
 
     def test_reproduce_preferred_over_curl(self):
         f = F(evidenceBundle={"reproduce": ["curl REPRO"], "curl": ["curl OTHER"]})
@@ -997,7 +997,7 @@ JIRA_INVALID_CASES = [
     ("issuetype_missing", lambda p: p["fields"].update(issuetype={}), "fields.issuetype.name"),
     ("priority_invalid", lambda p: p["fields"]["priority"].update(name="Urgent"),
      "fields.priority.name"),
-    ("labels_not_list", lambda p: p["fields"].update(labels="aegisops"), "fields.labels"),
+    ("labels_not_list", lambda p: p["fields"].update(labels="bolaproof"), "fields.labels"),
     ("label_with_space", lambda p: p["fields"].update(labels=["has space"]), "fields.labels"),
 ]
 
@@ -1106,7 +1106,7 @@ class AlertsTests(unittest.TestCase):
                                    {"regressions": [F(title="Hole")], "new_critical_high": []})
         eml = alerts.email_artifact(alert, to_addr="sec@acme.example")
         self.assertTrue(eml.startswith("To: sec@acme.example\n"))
-        self.assertIn("Subject: [AegisOps] Posture alert — http://x.example (42/100)", eml)
+        self.assertIn("Subject: [BolaProof] Posture alert — http://x.example (42/100)", eml)
         self.assertIn("- REGRESSION", eml)
 
     def test_email_artifact_empty_lines(self):
@@ -1144,7 +1144,7 @@ class BadgeTests(unittest.TestCase):
         self.assertIn("13/100 · 2026-12-07", svg)
         self.assertIn("#ff6b6b", svg)
         self.assertIn("methodology: BENCHMARK.md", svg)
-        self.assertIn('aria-label="AegisOps posture: 13/100 · 2026-12-07"', svg)
+        self.assertIn('aria-label="BolaProof posture: 13/100 · 2026-12-07"', svg)
 
     def test_badge_custom_label(self):
         self.assertIn("Custom label", badge.render_badge_svg(80, label="Custom label"))
@@ -1187,8 +1187,8 @@ class PrLoopTests(unittest.TestCase):
         return {"score": 13, "findings": findings, "targets": ["http://x.example"]}
 
     def test_branch_name(self):
-        self.assertEqual(prloop.pr_branch_name(self.result()), "aegisops/fix-2-findings")
-        self.assertEqual(prloop.pr_branch_name({"findings": []}), "aegisops/fix-0-findings")
+        self.assertEqual(prloop.pr_branch_name(self.result()), "bolaproof/fix-2-findings")
+        self.assertEqual(prloop.pr_branch_name({"findings": []}), "bolaproof/fix-0-findings")
 
     def test_pr_body(self):
         body = prloop.build_pr_body(self.result())
@@ -1218,7 +1218,7 @@ class PrLoopTests(unittest.TestCase):
             self.assertTrue(os.path.isfile(paths["patch"]))
             self.assertTrue(os.path.isfile(paths["pr_body"]))
             meta = json.load(open(paths["meta"]))
-            self.assertEqual(meta["branch"], "aegisops/fix-2-findings")
+            self.assertEqual(meta["branch"], "bolaproof/fix-2-findings")
             self.assertEqual(meta["score_before"], 13)
             self.assertEqual(len(meta["findings_addressed"]), 2)
 
@@ -1226,7 +1226,7 @@ class PrLoopTests(unittest.TestCase):
         comment = prloop.verification_comment(
             13, 100, {"resolved": ["a"], "still_open": [], "new": [],
                       "fixSurvival": {"summary": "fixes survived 66/66 sibling mutations"}})
-        self.assertIn("## AegisOps retest: ✅ CLOSED", comment)
+        self.assertIn("## BolaProof retest: ✅ CLOSED", comment)
         self.assertIn("**13/100 → 100/100**", comment)
         self.assertIn("Fix-survival self-test: fixes survived 66/66", comment)
 
@@ -1438,7 +1438,7 @@ class McpTests(unittest.TestCase):
         self.assertEqual(resp["jsonrpc"], "2.0")
         self.assertEqual(resp["id"], 1)
         self.assertEqual(resp["result"]["protocolVersion"], "2024-11-05")
-        self.assertEqual(resp["result"]["serverInfo"]["name"], "aegisops")
+        self.assertEqual(resp["result"]["serverInfo"]["name"], "bolaproof")
 
     def test_tools_list(self):
         resp = mcp_server.handle_request(mcp_server.MCPState(),
@@ -1521,19 +1521,19 @@ class CliSafetyFlagsTests(unittest.TestCase):
         StubHandler.dynamic = None
 
     def run_cli(self, argv):
-        tmp = tempfile.mkdtemp(prefix="aegisops-cli2-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-cli2-")
         out = os.path.join(tmp, "report.json")
-        old = os.environ.get("AEGISOPS_OUT")
-        os.environ["AEGISOPS_OUT"] = out
+        old = os.environ.get("BOLAPROOF_OUT")
+        os.environ["BOLAPROOF_OUT"] = out
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
                 code = main(argv)
         finally:
             if old is None:
-                os.environ.pop("AEGISOPS_OUT", None)
+                os.environ.pop("BOLAPROOF_OUT", None)
             else:
-                os.environ["AEGISOPS_OUT"] = old
+                os.environ["BOLAPROOF_OUT"] = old
         return code, out, buf.getvalue()
 
     def test_safe_flag_is_passive(self):
@@ -1544,7 +1544,7 @@ class CliSafetyFlagsTests(unittest.TestCase):
 
     def test_deep_flag_loopback_runs_full(self):
         # v14: --deep requires an authorization context (test owns fixture).
-        authz = os.path.join(tempfile.mkdtemp(prefix="aegisops-authz-"), "ctx.json")
+        authz = os.path.join(tempfile.mkdtemp(prefix="bolaproof-authz-"), "ctx.json")
         with open(authz, "w") as fh:
             json.dump(context_for_targets([self.weak], "test-fixture").to_dict(), fh)
         code, out, _ = self.run_cli([self.weak, "--deep", "--authz-file", authz])
@@ -1559,7 +1559,7 @@ class CliSafetyFlagsTests(unittest.TestCase):
 
     def test_require_ownership_refusal_exit_3(self):
         code, _out, stdout = self.run_cli(
-            [self.stub, "--deep", "--require-ownership", "--ownership-token", "aegisops-verify=0123456789abcdef0123456789abcdef"])
+            [self.stub, "--deep", "--require-ownership", "--ownership-token", "bolaproof-verify=0123456789abcdef0123456789abcdef"])
         self.assertEqual(code, 3)
         self.assertIn("ownership not verified", stdout)
 
@@ -1647,7 +1647,7 @@ class EmptyTokenOwnershipRefusalTests(unittest.TestCase):
 
     def test_whitespace_and_short_tokens_refused(self):
         catchall = lambda u: (200, "anything at all")
-        for bad in ("   ", "tok", "aegisops-verify=abc", None):
+        for bad in ("   ", "tok", "bolaproof-verify=abc", None):
             self.assertFalse(safety.verify_ownership_wellknown(
                 "http://x.example", bad, fetcher=catchall))
             self.assertFalse(safety.verify_ownership_dns(

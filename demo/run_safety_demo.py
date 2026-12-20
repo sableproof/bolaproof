@@ -11,16 +11,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
-from aegisops.agent import AegisAgent
-from aegisops import safety
+from bolaproof.agent import BolaProofAgent
+from bolaproof import safety
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOKEN = "aegisops-verify=demo-token-123"
+TOKEN = "bolaproof-verify=demo-token-123"
 
 
 class TokenHandler(WeakHandler):
     def do_GET(self):
-        if self.path.split("?")[0] == "/.well-known/aegisops-verification.txt":
+        if self.path.split("?")[0] == "/.well-known/bolaproof-verification.txt":
             self._send(200, TOKEN.encode())
             return
         super().do_GET()
@@ -35,13 +35,13 @@ def serve(handler, port):
 def main():
     receipt = {}
     server = serve(TokenHandler, 8781)
-    tmp = tempfile.mkdtemp(prefix="aegisops-safety-")
+    tmp = tempfile.mkdtemp(prefix="bolaproof-safety-")
     try:
         # Ownership: well-known path (live local) + DNS path (stubbed resolver).
         ok_wk, method_wk = safety.verify_ownership("http://127.0.0.1:8781", TOKEN)
         ok_dns, method_dns = safety.verify_ownership(
             "http://shop.example", TOKEN, resolver=lambda host: [TOKEN])
-        ok_bad, _ = safety.verify_ownership("http://127.0.0.1:8781", "aegisops-verify=wrong")
+        ok_bad, _ = safety.verify_ownership("http://127.0.0.1:8781", "bolaproof-verify=wrong")
         receipt["ownership"] = {"well_known": [ok_wk, method_wk],
                                 "dns_txt": [ok_dns, method_dns],
                                 "wrong_token_rejected": not ok_bad}
@@ -50,7 +50,7 @@ def main():
 
         # Scope refusal before probing.
         try:
-            AegisAgent(["http://127.0.0.1:8781"], scope=["example.com"],
+            BolaProofAgent(["http://127.0.0.1:8781"], scope=["example.com"],
                        log=lambda *_: None).run()
             receipt["scope_refusal"] = False
         except safety.ScopeError as e:
@@ -60,8 +60,8 @@ def main():
         # Ownership gate: deep mode without token on non-loopback refused;
         # loopback with verified token runs.
         try:
-            AegisAgent(["http://shop.example"], mode="deep",
-                       ownership_token="aegisops-verify=wrong", log=lambda *_: None).run()
+            BolaProofAgent(["http://shop.example"], mode="deep",
+                       ownership_token="bolaproof-verify=wrong", log=lambda *_: None).run()
             receipt["ownership_gate"] = False
         except safety.ScopeError:
             receipt["ownership_gate"] = True
@@ -80,7 +80,7 @@ def main():
 
         # Audit log: chained, verifies, tamper detected.
         audit_path = os.path.join(tmp, "audit.jsonl")
-        agent = AegisAgent(["http://127.0.0.1:8781"], mode="safe",
+        agent = BolaProofAgent(["http://127.0.0.1:8781"], mode="safe",
                            audit_log_path=audit_path, log=lambda *_: None, seed=42)
         agent.run()
         ok, entries, errors = safety.verify_audit_log(audit_path)
@@ -98,7 +98,7 @@ def main():
         # Kill switch: pre-triggered -> halted, no probes.
         ks = safety.KillSwitch()
         ks.stop()
-        killed = AegisAgent(["http://127.0.0.1:8781"], kill_switch=ks,
+        killed = BolaProofAgent(["http://127.0.0.1:8781"], kill_switch=ks,
                             log=lambda *_: None, seed=42).run()
         receipt["kill_switch"] = {"halted": killed["halted"],
                                   "findings": len(killed["findings"])}

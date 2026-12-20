@@ -4,4 +4,4 @@
 **Why it matters:** Missing CSP allows XSS impact amplification.
 **Fix:** Add header: Content-Security-Policy (see README hardening snippets).
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

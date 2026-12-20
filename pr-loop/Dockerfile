@@ -1,4 +1,4 @@
-# Hardened by AegisOps PR loop: pinned base, non-root, no secrets in layers.
+# Hardened by BolaProof PR loop: pinned base, non-root, no secrets in layers.
 FROM python:3.12.4-slim
 WORKDIR /app
 COPY app.py /app/app.py

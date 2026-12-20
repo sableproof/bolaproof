@@ -22,7 +22,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/actuator/env",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -99,7 +99,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -176,7 +176,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -253,7 +253,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -330,7 +330,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -407,7 +407,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/metrics",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -428,7 +428,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/internal/metrics",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -449,7 +449,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/admin/metrics",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -470,7 +470,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/metrics",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -553,7 +553,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/.well-known/security.txt",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -574,7 +574,7 @@
             "method": "GET",
             "url": "http://127.0.0.1:8080/WebGoat/security.txt",
             "request_headers": {
-              "User-Agent": "AegisOps-Agent/1.0"
+              "User-Agent": "BolaProof-Agent/1.0"
             },
             "request_body": "",
             "request_body_truncated": false,
@@ -634,13 +634,13 @@
   "actions": [
     {
       "type": "github-issue",
-      "title": "[AegisOps] Sensitive file publicly reachable: /actuator/env",
-      "body": "**Target:** http://127.0.0.1:8080/WebGoat/actuator/env\n**Severity:** critical\n**Evidence:** HTTP 200, 22993 bytes, content signature: actuator env; differs from soft-404 baseline\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+      "title": "[BolaProof] Sensitive file publicly reachable: /actuator/env",
+      "body": "**Target:** http://127.0.0.1:8080/WebGoat/actuator/env\n**Severity:** critical\n**Evidence:** HTTP 200, 22993 bytes, content signature: actuator env; differs from soft-404 baseline\n**Why it matters:** Secrets/source exposure leads directly to compromise.\n**Fix:** Block the path at the edge and rotate any exposed secrets.\n\n_Filed autonomously by BolaProof; re-run to verify closure._"
     },
     {
       "type": "github-issue",
-      "title": "[AegisOps] Missing Content-Security-Policy header",
-      "body": "**Target:** http://127.0.0.1:8080/WebGoat/\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by AegisOps; re-run to verify closure._"
+      "title": "[BolaProof] Missing Content-Security-Policy header",
+      "body": "**Target:** http://127.0.0.1:8080/WebGoat/\n**Severity:** high\n**Evidence:** Response headers lack Content-Security-Policy\n**Why it matters:** Missing CSP allows XSS impact amplification.\n**Fix:** Add header: Content-Security-Policy (see README hardening snippets).\n\n_Filed autonomously by BolaProof; re-run to verify closure._"
     },
     {
       "type": "header-snippet",
@@ -670,22 +670,22 @@
     {
       "type": "fix-plan",
       "title": "Prioritized fix plan + retest",
-      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /actuator/env \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n3. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n4. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n5. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n6. [LOW] Responses carry no request-correlation id \u2014 Emit a per-request correlation id header and log it at every hop.\n7. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n\nRetest:\npython -m aegisops.agent http://127.0.0.1:8080/WebGoat/"
+      "body": "Fix in priority order:\n1. [CRITICAL] Sensitive file publicly reachable: /actuator/env \u2014 Block the path at the edge and rotate any exposed secrets.\n2. [HIGH] Missing Content-Security-Policy header \u2014 Add header: Content-Security-Policy (see README hardening snippets).\n3. [MEDIUM] Missing Strict-Transport-Security header \u2014 Add header: Strict-Transport-Security (see README hardening snippets).\n4. [LOW] Missing Permissions-Policy header \u2014 Add header: Permissions-Policy (see README hardening snippets).\n5. [LOW] Missing Referrer-Policy header \u2014 Add header: Referrer-Policy (see README hardening snippets).\n6. [LOW] Responses carry no request-correlation id \u2014 Emit a per-request correlation id header and log it at every hop.\n7. [LOW] No security.txt disclosure contact \u2014 Publish /.well-known/security.txt with a monitored contact (RFC 9116).\n\nRetest:\npython -m bolaproof.agent http://127.0.0.1:8080/WebGoat/"
     },
     {
       "type": "nginx-config",
-      "title": "aegisops-nginx-hardening.conf",
-      "body": "# AegisOps hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n\n# Block sensitive paths AegisOps found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /server-status { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
+      "title": "bolaproof-nginx-hardening.conf",
+      "body": "# BolaProof hardening \u2014 include inside the server {} block.\n# Generated from live findings; review before deploying.\nadd_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\nadd_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\nadd_header Referrer-Policy \"no-referrer\" always;\nadd_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n\n# Block sensitive paths BolaProof found publicly reachable:\nlocation = /.aws/credentials { return 404; }\nlocation = /.env { return 404; }\nlocation = /.git/config { return 404; }\nlocation = /actuator/env { return 404; }\nlocation = /backup.sql { return 404; }\nlocation = /server-status { return 404; }\nlocation ~ /\\.(env|git|svn|aws) { return 404; }\n"
     },
     {
       "type": "apache-config",
-      "title": "aegisops-apache-hardening.conf",
-      "body": "# AegisOps hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Referrer-Policy \"no-referrer\"\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n</IfModule>\n\n# Block sensitive paths AegisOps found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n"
+      "title": "bolaproof-apache-hardening.conf",
+      "body": "# BolaProof hardening \u2014 place in the VirtualHost or .htaccess.\n# Generated from live findings; review before deploying.\n<IfModule mod_headers.c>\n  Header always set Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\"\n  Header always set Permissions-Policy \"camera=(), microphone=(), geolocation=()\"\n  Header always set Referrer-Policy \"no-referrer\"\n  Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"\n</IfModule>\n\n# Block sensitive paths BolaProof found publicly reachable:\n<LocationMatch \"^/.aws/credentials$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/.git/config$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/actuator/env$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/backup.sql$\">\n  Require all denied\n</LocationMatch>\n<LocationMatch \"^/server-status$\">\n  Require all denied\n</LocationMatch>\n"
     },
     {
       "type": "patch",
-      "title": "aegisops-hardening.patch",
-      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add AegisOps hardening headers @@\n+    add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\n+    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n+    add_header Referrer-Policy \"no-referrer\" always;\n+    add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /server-status { return 404; }\n"
+      "title": "bolaproof-hardening.patch",
+      "body": "--- a/nginx.conf\n+++ b/nginx.conf\n@@ server block: add BolaProof hardening headers @@\n+    add_header Content-Security-Policy \"default-src 'self'; frame-ancestors 'none'\" always;\n+    add_header Permissions-Policy \"camera=(), microphone=(), geolocation=()\" always;\n+    add_header Referrer-Policy \"no-referrer\" always;\n+    add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\n+    location = /.aws/credentials { return 404; }\n+    location = /.env { return 404; }\n+    location = /.git/config { return 404; }\n+    location = /actuator/env { return 404; }\n+    location = /backup.sql { return 404; }\n+    location = /server-status { return 404; }\n"
     },
     {
       "type": "security-txt",
@@ -698,7 +698,7 @@
   "trace": [
     {
       "phase": "START",
-      "message": "AegisOps run over 1 target(s)"
+      "message": "BolaProof run over 1 target(s)"
     },
     {
       "phase": "PERCEIVE",

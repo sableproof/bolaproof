@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <rect width="1920" height="1080" fill="#050a14"/>
-<text x="96" y="100" font-family="sans-serif" font-size="42" font-weight="bold" fill="#e6edf3">AegisOps — Live Web Posture Agent</text>
+<text x="96" y="100" font-family="sans-serif" font-size="42" font-weight="bold" fill="#e6edf3">BolaProof — Live Web Posture Agent</text>
 <text x="96" y="140" font-family="sans-serif" font-size="24" fill="#9db2d5">perceive → plan → act → verify → drift-monitor</text>
 <g font-family="sans-serif">
   <g><rect x="96" y="220" width="380" height="300" rx="18" fill="#0d1628" stroke="#26324d" stroke-width="2"/>

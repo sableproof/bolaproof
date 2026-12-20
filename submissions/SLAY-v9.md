@@ -1,4 +1,4 @@
-# AegisOps — Live Web Posture Agent (SLAY HACKS submission, v9)
+# BolaProof — Live Web Posture Agent (SLAY HACKS submission, v9)
 
 > **⏱ 60-second judge walkthrough (zero setup):** open the live demo →
 > click **“Run full judge walkthrough”**. In ~19 seconds you will see the
@@ -7,14 +7,14 @@
 > fixed deployment and flip every probe to PASS as the score animates to
 > **100/100** — **38 resolved · 5 still open (dependency advisories) · 0 new**.
 > Then paste any URL into “Run on your URL” for live browser checks.
-> Live demo: https://2t2ot.github.io/aegisops/ · Repo: https://github.com/2t2ot/aegisops
+> Live demo: https://2t2ot.github.io/bolaproof/ · Repo: https://github.com/2t2ot/bolaproof
 
 ## Inspiration
 Security scanners tell you what *might* be wrong. Nobody proves the fix
-worked on the live site. AegisOps closes that loop autonomously.
+worked on the live site. BolaProof closes that loop autonomously.
 
 ## What it does
-AegisOps is an autonomous security-posture agent. It probes a live web
+BolaProof is an autonomous security-posture agent. It probes a live web
 deployment with **26 OWASP-mapped probes** (headers/TLS/cookies/CORS, SSRF,
 IDOR, cache poisoning, race conditions, template injection, JWT alg=none,
 path traversal, mass assignment, object injection, GraphQL introspection,
@@ -80,6 +80,6 @@ Python · SARIF 2.1.0 · OWASP Top 10 · CWE · OSV.dev · GitHub Actions ·
 GitHub Pages · Piper TTS · ffmpeg · Pillow · ThreadingHTTPServer · HTML/JS
 
 ## Try it
-- Live demo (Judge Mode): https://2t2ot.github.io/aegisops/
-- Repo: https://github.com/2t2ot/aegisops
+- Live demo (Judge Mode): https://2t2ot.github.io/bolaproof/
+- Repo: https://github.com/2t2ot/bolaproof
 - Local: `python3 demo/run_demo_v9.py` (60 seconds, loopback only)

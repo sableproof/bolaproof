@@ -4,4 +4,4 @@
 **Why it matters:** Write-side authorization is missing: any authenticated account can modify other customers' objects (authenticated IDOR, write).
 **Fix:** Enforce ownership/tenant checks on writes as well as reads; return 403/404 for foreign objects.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

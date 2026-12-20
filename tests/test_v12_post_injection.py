@@ -8,8 +8,8 @@ new checks.
 import os, subprocess, sys, time, unittest, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops import tools
-from aegisops.discovery import discover_routes
+from bolaproof import tools
+from bolaproof.discovery import discover_routes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -148,7 +148,7 @@ class TestLiveWeakFixed(unittest.TestCase):
 
 class TestV12Mappings(unittest.TestCase):
     def test_new_checks_mapped_everywhere(self):
-        from aegisops import attackpath, compliance, owasp
+        from bolaproof import attackpath, compliance, owasp
         for check in ("sqli-post", "nosqli"):
             self.assertIn(check, owasp.MAPPING)
             self.assertIn(check, compliance.MAPPING)
@@ -157,12 +157,12 @@ class TestV12Mappings(unittest.TestCase):
             self.assertIn(check, attackpath.STEP_LABELS)
 
     def test_nosqli_maps_to_cwe_943(self):
-        from aegisops import owasp
+        from bolaproof import owasp
         self.assertEqual(owasp.MAPPING["nosqli"][1], "CWE-943")
 
     def test_agent_registers_both_probes(self):
-        from aegisops.agent import AegisAgent
-        agent = AegisAgent(["http://127.0.0.1:9"], passive=False, log=lambda *a: None)
+        from bolaproof.agent import BolaProofAgent
+        agent = BolaProofAgent(["http://127.0.0.1:9"], passive=False, log=lambda *a: None)
         names = [n for n, _fn in agent._probe_tasks("http://127.0.0.1:9", {}, 200, [], "")]
         self.assertIn("sqli-post", names)
         self.assertIn("nosqli", names)

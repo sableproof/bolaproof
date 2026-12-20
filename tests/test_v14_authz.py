@@ -20,14 +20,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import mcp_server, safety
-from aegisops.agent import AegisAgent, main
-from aegisops.authz import (AuthorizationContext, check_scope,
+from bolaproof import mcp_server, safety
+from bolaproof.agent import BolaProofAgent, main
+from bolaproof.authz import (AuthorizationContext, check_scope,
                             context_for_targets, context_from_ownership)
-import aegisops.server as server_mod
+import bolaproof.server as server_mod
 from demo.target_server import WeakHandler
 
-TOKEN = "aegisops-verify=0123456789abcdef0123456789abcdef"
+TOKEN = "bolaproof-verify=0123456789abcdef0123456789abcdef"
 PASSIVE_CHECKS = {"security-headers", "cookies", "cache", "security-txt",
                   "tls", "https-redirect", "info-leak"}
 
@@ -162,7 +162,7 @@ class AgentGateTests(unittest.TestCase):
 
     def run_agent(self, **kw):
         kw.setdefault("log", lambda *_: None)
-        return AegisAgent([self.stub], **kw).run()
+        return BolaProofAgent([self.stub], **kw).run()
 
     def test_default_is_passive_and_works_without_context(self):
         result = self.run_agent()
@@ -184,7 +184,7 @@ class AgentGateTests(unittest.TestCase):
 
     def test_unknown_mode_rejected(self):
         with self.assertRaises(ValueError) as cm:
-            AegisAgent([self.stub], mode="turbo", log=lambda *_: None)
+            BolaProofAgent([self.stub], mode="turbo", log=lambda *_: None)
         self.assertIn("unknown scan mode", str(cm.exception))
 
     def test_expired_context_refused(self):
@@ -226,7 +226,7 @@ class AgentGateTests(unittest.TestCase):
         self.assertIn("ssrf", probes)
 
     def test_legacy_ownership_token_flow_allows_deep(self):
-        StubHandler.routes[("GET", "/.well-known/aegisops-verification.txt")] = \
+        StubHandler.routes[("GET", "/.well-known/bolaproof-verification.txt")] = \
             (200, {}, TOKEN)
         result = self.run_agent(mode="deep", require_ownership=True,
                                 ownership_token=TOKEN)
@@ -255,23 +255,23 @@ class CliGateTests(unittest.TestCase):
         StubHandler.hits = []
 
     def run_cli(self, argv):
-        tmp = tempfile.mkdtemp(prefix="aegisops-v14-cli-")
+        tmp = tempfile.mkdtemp(prefix="bolaproof-v14-cli-")
         out = os.path.join(tmp, "report.json")
-        old = os.environ.get("AEGISOPS_OUT")
-        os.environ["AEGISOPS_OUT"] = out
+        old = os.environ.get("BOLAPROOF_OUT")
+        os.environ["BOLAPROOF_OUT"] = out
         buf = io.StringIO()
         try:
             with contextlib.redirect_stdout(buf):
                 code = main(argv)
         finally:
             if old is None:
-                os.environ.pop("AEGISOPS_OUT", None)
+                os.environ.pop("BOLAPROOF_OUT", None)
             else:
-                os.environ["AEGISOPS_OUT"] = old
+                os.environ["BOLAPROOF_OUT"] = old
         return code, out, buf.getvalue()
 
     def authz_file(self, url):
-        path = os.path.join(tempfile.mkdtemp(prefix="aegisops-v14-authz-"),
+        path = os.path.join(tempfile.mkdtemp(prefix="bolaproof-v14-authz-"),
                             "ctx.json")
         with open(path, "w") as fh:
             json.dump(deep_ctx(url).to_dict(), fh)
@@ -302,7 +302,7 @@ class CliGateTests(unittest.TestCase):
         self.assertIn("cors", checks)
 
     def test_cli_deep_with_ownership_token_runs(self):
-        StubHandler.routes[("GET", "/.well-known/aegisops-verification.txt")] = \
+        StubHandler.routes[("GET", "/.well-known/bolaproof-verification.txt")] = \
             (200, {}, TOKEN)
         code, _out, _ = self.run_cli(
             [self.stub, "--deep", "--require-ownership",
@@ -374,7 +374,7 @@ class ServerGateTests(unittest.TestCase):
         self.assertIn("unknown scan mode", body)
 
     def test_api_run_deep_with_verified_token_runs_and_stores_context(self):
-        StubHandler.routes[("GET", "/.well-known/aegisops-verification.txt")] = \
+        StubHandler.routes[("GET", "/.well-known/bolaproof-verification.txt")] = \
             (200, {}, TOKEN)
         status, body = self.call(
             "POST", "/api/run",
@@ -446,7 +446,7 @@ class ServerGateTests(unittest.TestCase):
 
     # -- retest ---------------------------------------------------------------
     def _stored_deep_run(self):
-        result = AegisAgent([self.weak], log=lambda *_: None, mode="deep",
+        result = BolaProofAgent([self.weak], log=lambda *_: None, mode="deep",
                             authorization_context=deep_ctx(self.weak)).run()
         return self.store.save_run(self.tenant_id, result, [self.weak])
 
@@ -466,7 +466,7 @@ class ServerGateTests(unittest.TestCase):
         self.assertIn("score_after", record)
 
     def test_retest_passive_run_stays_passive_without_context(self):
-        result = AegisAgent([self.weak], log=lambda *_: None).run()
+        result = BolaProofAgent([self.weak], log=lambda *_: None).run()
         summary = self.store.save_run(self.tenant_id, result, [self.weak])
         record = server_mod.retest_run(self.store, self.tenant_id,
                                        summary["run_id"], self.weak)

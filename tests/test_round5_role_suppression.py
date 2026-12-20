@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 
-from aegisops import idor
+from bolaproof import idor
 
 
 def only(code):

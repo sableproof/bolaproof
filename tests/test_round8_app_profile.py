@@ -8,7 +8,7 @@ earned by control + marker/state evidence, never status alone.
 import json
 import unittest
 
-from aegisops import app_profile, idor
+from bolaproof import app_profile, idor
 
 BASE = "http://127.0.0.1:3000"
 
@@ -418,8 +418,8 @@ class BystanderTests(unittest.TestCase):
         self.assertEqual(write["state"], "suspected")
         self.assertIn("disagree", write["evidence"])
         for addr in app.addresses.values():
-            self.assertNotIn("aegisops-attack-", addr["fullName"])
-            self.assertNotIn("aegisops-bystander-", addr["fullName"])
+            self.assertNotIn("bolaproof-attack-", addr["fullName"])
+            self.assertNotIn("bolaproof-bystander-", addr["fullName"])
 
     def test_suspected_reason_codes_are_machine_readable(self):
         app = FakeApp(weak=True)

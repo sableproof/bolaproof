@@ -29,7 +29,7 @@ def generate_demo_cert(directory, days=10):
 
 def serve_tls_weak(port):
     """Start the weak shop over HTTPS. Returns (server, base_url)."""
-    tmp = tempfile.mkdtemp(prefix="aegisops-tls-")
+    tmp = tempfile.mkdtemp(prefix="bolaproof-tls-")
     cert, key = generate_demo_cert(tmp)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.load_cert_chain(cert, key)

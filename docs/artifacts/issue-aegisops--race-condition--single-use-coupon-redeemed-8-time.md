@@ -4,4 +4,4 @@
 **Why it matters:** Check-then-act without atomicity lets one single-use coupon (or balance, or seat) be spent many times.
 **Fix:** Redeem atomically (conditional UPDATE ... WHERE used=0, or a lock/unique constraint); verify with a concurrent retest.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

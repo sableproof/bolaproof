@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.vibe_app import VibeWeakHandler, VibeFixedHandler, ANON_KEY
-from aegisops.agent import AegisAgent
+from bolaproof.agent import BolaProofAgent
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -27,9 +27,9 @@ def main():
                      "firebase_url": "http://127.0.0.1:8795"}
         vibe_fixed = {"supabase_url": "http://127.0.0.1:8796", "anon_key": ANON_KEY,
                       "firebase_url": "http://127.0.0.1:8796"}
-        weak_result = AegisAgent(["http://127.0.0.1:8795"], vibe=vibe_weak,
+        weak_result = BolaProofAgent(["http://127.0.0.1:8795"], vibe=vibe_weak,
                                  log=lambda *_: None, seed=42).run()
-        fixed_result = AegisAgent(["http://127.0.0.1:8796"], vibe=vibe_fixed,
+        fixed_result = BolaProofAgent(["http://127.0.0.1:8796"], vibe=vibe_fixed,
                                   log=lambda *_: None, seed=42).run()
         vibe_checks = ("vibe-keys", "supabase-rls", "firebase-rules")
         weak_vibe = [f for f in weak_result["findings"] if f["check"] in vibe_checks]

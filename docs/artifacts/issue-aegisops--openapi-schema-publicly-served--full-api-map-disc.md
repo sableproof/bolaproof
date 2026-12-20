@@ -4,4 +4,4 @@
 **Why it matters:** A public schema enumerates every endpoint, parameter, and admin route — blind probing becomes targeted exploitation.
 **Fix:** Require authentication for schema/docs endpoints in production, or publish a redacted public subset.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

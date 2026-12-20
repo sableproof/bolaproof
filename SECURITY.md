@@ -1,6 +1,6 @@
 # Security policy
 
-AegisOps is a security tool; its own security matters. This policy is
+BolaProof is a security tool; its own security matters. This policy is
 deliberately honest about what a small, pre-launch project can promise.
 
 ## Supported versions
@@ -24,7 +24,7 @@ issues:
 
 Include: affected version/commit, a minimal reproduction against a
 target you own, and the impact you believe it has. Do not test against
-third-party systems you are not authorized to test — AegisOps' own
+third-party systems you are not authorized to test — BolaProof' own
 authorization model (see `docs/THREAT-MODEL.md`) applies to its
 researchers too.
 
@@ -38,7 +38,7 @@ security team. Honestly:
 - Confirmed vulnerabilities get a fix on the development branch and a
   note in `CHANGELOG.md`; credit is given to the reporter unless they
   ask otherwise.
-- There is currently **no paid bug-bounty program** for AegisOps
+- There is currently **no paid bug-bounty program** for BolaProof
   itself. Reports are welcome on a goodwill basis; we will not pretend
   otherwise.
 - Coordinated disclosure: please give us a reasonable window to fix
@@ -47,9 +47,9 @@ security team. Honestly:
 
 ## Scope notes
 
-- AegisOps is designed to run only against systems the operator owns
+- BolaProof is designed to run only against systems the operator owns
   or is authorized to test. Deep (active) probing requires verified
-  domain ownership (DNS TXT or `/.well-known/aegisops-verification.txt`)
+  domain ownership (DNS TXT or `/.well-known/bolaproof-verification.txt`)
   for non-loopback targets; see `docs/adr/ADR-001-authorization-engine.md`.
 - Findings that amount to "the scanner can be pointed at a target the
   operator chose" are operator misuse, not vulnerabilities — the

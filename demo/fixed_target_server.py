@@ -1,4 +1,4 @@
-"""Fixed demo target: the same shop after AegisOps remediation (loopback only).
+"""Fixed demo target: the same shop after BolaProof remediation (loopback only).
 
 Used by the verify loop: every finding the weak target triggers must be
 resolved here, with no regressions.

@@ -1,4 +1,4 @@
-"""AegisOps v14 tests (PR-2): dashboard XSS hardening.
+"""BolaProof v14 tests (PR-2): dashboard XSS hardening.
 
 The dashboard renders target-controlled strings (error messages,
 finding titles/targets/fixes, trace lines). These tests prove the
@@ -18,7 +18,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import server as server_mod
+from bolaproof import server as server_mod
 
 SINKS = ("innerHTML", "outerHTML", "document.write", "insertAdjacentHTML",
          "eval(", "new Function")

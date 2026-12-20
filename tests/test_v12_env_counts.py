@@ -9,7 +9,7 @@ README can never appear to disagree.
 import os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops.report import environment_summary, render_html, render_markdown
+from bolaproof.report import environment_summary, render_html, render_markdown
 
 
 def _finding(check, title, severity="high", source="runtime"):

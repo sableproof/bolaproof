@@ -10,11 +10,11 @@ Fix in priority order:
 9. [CRITICAL] Unauthenticated IDOR: sequential order objects readable and writable — Require authentication and per-object ownership checks on every verb (read and write); use unguessable ids as defense-in-depth, never as the control.
 10. [HIGH] Server config does not block sensitive paths — Add explicit deny rules for sensitive paths (defense in depth).
 11. [HIGH] Server config does not block sensitive paths — Add explicit deny rules for sensitive paths (defense in depth).
-12. [HIGH] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx — Upgrade to a fixed version; re-run AegisOps to verify.
-13. [HIGH] express 4.17.1 affected by GHSA-rv95-896h-c2vc — Upgrade to a fixed version; re-run AegisOps to verify.
-14. [HIGH] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9 — Upgrade to a fixed version; re-run AegisOps to verify.
-15. [HIGH] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm — Upgrade to a fixed version; re-run AegisOps to verify.
-16. [HIGH] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc — Upgrade to a fixed version; re-run AegisOps to verify.
+12. [HIGH] express 4.17.1 affected by GHSA-qw6h-vgh9-j6wx — Upgrade to a fixed version; re-run BolaProof to verify.
+13. [HIGH] express 4.17.1 affected by GHSA-rv95-896h-c2vc — Upgrade to a fixed version; re-run BolaProof to verify.
+14. [HIGH] lodash 4.17.20 affected by GHSA-29mw-wpgm-hmr9 — Upgrade to a fixed version; re-run BolaProof to verify.
+15. [HIGH] lodash 4.17.20 affected by GHSA-35jh-r3h4-6jhm — Upgrade to a fixed version; re-run BolaProof to verify.
+16. [HIGH] lodash 4.17.20 affected by GHSA-r5fr-rjxr-66jc — Upgrade to a fixed version; re-run BolaProof to verify.
 17. [HIGH] Dockerfile pipes remote script into a shell — Download, verify (checksum/signature), then execute pinned installers.
 18. [HIGH] Dockerfile runs as root (no non-root USER) — Add a non-root USER and drop capabilities at runtime.
 19. [HIGH] Missing Content-Security-Policy header — Add header: Content-Security-Policy (see README hardening snippets).
@@ -68,4 +68,4 @@ Fix in priority order:
 67. [LOW] X-Powered-By header discloses stack — Remove X-Powered-By at the server/framework layer.
 
 Retest:
-python -m aegisops.agent http://127.0.0.1:8765
+python -m bolaproof.agent http://127.0.0.1:8765

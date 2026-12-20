@@ -3,8 +3,8 @@
 Point 2 of the Dec 14 plan. One command, no setup, no network:
 
 ```bash
-python3 -m aegisops agent-demo          # narrated agent loop (~2s)
-python3 -m aegisops agent-demo --json   # full structured state log
+python3 -m bolaproof agent-demo          # narrated agent loop (~2s)
+python3 -m bolaproof agent-demo --json   # full structured state log
 ```
 
 Measured on this VM 14 Dec: full loop 1.63s, proof 5/5, decoy
@@ -16,8 +16,8 @@ The real-app evidence is Juice Shop (RESULTS.md), shown after.
 
 | time | on screen | say |
 |---|---|---|
-| 0:00 | terminal, empty | "AegisOps is an AI-powered security engineer that finds vulnerabilities, generates fixes, and proves they are fixed." |
-| 0:10 | run `python3 -m aegisops agent-demo` | "One command. The agent plans its tools first — investigate, fix, prove — and the plan is validated before anything runs." |
+| 0:00 | terminal, empty | "BolaProof is an AI-powered security engineer that finds vulnerabilities, generates fixes, and proves they are fixed." |
+| 0:10 | run `python3 -m bolaproof agent-demo` | "One command. The agent plans its tools first — investigate, fix, prove — and the plan is validated before anything runs." |
 | 0:25 | `[plan]` + `[investigate]` lines | "It maps the routes and confirms with two accounts: owner Alice reads her order, attacker Bob reads it too — marker leaked. That's a confirmed BOLA. The three decoy routes with real ownership checks stay clean; zero false confirmations." |
 | 0:55 | `[explain]` line | "The explanation is bound to the evidence. If a model phrases it, a validator rejects anything the evidence doesn't support — the model can never invent a finding." |
 | 1:15 | `[fix]` diff | "It generates the root-cause patch — a per-object ownership check — and shows the diff before applying anything." |

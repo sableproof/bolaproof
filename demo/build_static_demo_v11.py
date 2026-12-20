@@ -8,9 +8,9 @@ import json, os, shutil, sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops.sarif import render_sarif, validate_sarif
-from aegisops.owasp import coverage_table, MAPPING
-from aegisops.agent import SEV_DEDUCTION
+from bolaproof.sarif import render_sarif, validate_sarif
+from bolaproof.owasp import coverage_table, MAPPING
+from bolaproof.agent import SEV_DEDUCTION
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO = os.path.join(ROOT, "static-demo-v11")
@@ -66,31 +66,31 @@ PROBE_NAMES = {
 }
 
 COVERAGE = [
-    {"feature": "Live runtime probing of the deployed site (50 probes + route discovery)", "aegisops": True,
-     "field": "PatchGuard/AegisPR audit repos statically", "evidence": "BENCHMARK.md + aegisops/tools.py"},
-    {"feature": "Attack-path graph: findings chained into breach scenarios", "aegisops": True,
-     "field": "Field lists findings; chaining is manual", "evidence": "attackPaths in aegisops-report-v11.json"},
-    {"feature": "Evidence bundle per finding (curl + raw HTTP + hash chain)", "aegisops": True,
+    {"feature": "Live runtime probing of the deployed site (50 probes + route discovery)", "bolaproof": True,
+     "field": "PatchGuard/AegisPR audit repos statically", "evidence": "BENCHMARK.md + bolaproof/tools.py"},
+    {"feature": "Attack-path graph: findings chained into breach scenarios", "bolaproof": True,
+     "field": "Field lists findings; chaining is manual", "evidence": "attackPaths in bolaproof-report-v11.json"},
+    {"feature": "Evidence bundle per finding (curl + raw HTTP + hash chain)", "bolaproof": True,
      "field": "Reports assert; receipts are rare", "evidence": "evidence-v11/ + completeness 100%"},
-    {"feature": "Fix-survival proof: 66 sibling mutations resisted", "aegisops": True,
+    {"feature": "Fix-survival proof: 66 sibling mutations resisted", "bolaproof": True,
      "field": "Re-probe checks the fix; mutation-proof is unheard of", "evidence": "verify-v11.json"},
-    {"feature": "Published ground-truth benchmark (recall + FP rates)", "aegisops": True,
+    {"feature": "Published ground-truth benchmark (recall + FP rates)", "bolaproof": True,
      "field": "SecondLook: 137-run eval; accuracy rates unpublished", "evidence": "BENCHMARK.md + EVAL-V11.md"},
-    {"feature": "PR loop: finding → fix branch → retest → proof comment", "aegisops": True,
+    {"feature": "PR loop: finding → fix branch → retest → proof comment", "bolaproof": True,
      "field": "Code/dependency fixers leave DAST findings manual", "evidence": "pr-loop-receipt.json"},
-    {"feature": "Full test suite beyond the field (unit/detector/integration)", "aegisops": True,
+    {"feature": "Full test suite beyond the field (unit/detector/integration)", "bolaproof": True,
      "field": "ChartLock: 319 tests; Gatekeeper: 322 tests", "evidence": "tests/ (count in V11-REPORT.md)"},
-    {"feature": "Deterministic replay (seed + recorded responses)", "aegisops": True,
+    {"feature": "Deterministic replay (seed + recorded responses)", "bolaproof": True,
      "field": "Scanner runs are rarely reproducible offline", "evidence": "--replay recording-v11.json → hash match"},
-    {"feature": "Tenant-scoped SaaS core + agency rollup (local proof)", "aegisops": True,
+    {"feature": "Tenant-scoped SaaS core + agency rollup (local proof)", "bolaproof": True,
      "field": "Hackathon tools stop at single-user CLI", "evidence": "saas-receipt.json + SAAS-ROADMAP.md"},
-    {"feature": "Trust infrastructure: ownership gate, scope, audit log, kill switch", "aegisops": True,
+    {"feature": "Trust infrastructure: ownership gate, scope, audit log, kill switch", "bolaproof": True,
      "field": "Most scanners have no production-safety story", "evidence": "safety-receipt.json"},
-    {"feature": "Safe Mode default; Deep Mode behind ownership verification", "aegisops": True,
+    {"feature": "Safe Mode default; Deep Mode behind ownership verification", "bolaproof": True,
      "field": "Passive modes exist; gated deep mode is rarer", "evidence": "--safe / --deep + safety tests"},
-    {"feature": "Zero third-party dependencies (stdlib only)", "aegisops": True,
-     "field": "Typical agents need API keys + packages", "evidence": "grep imports in aegisops/"},
-    {"feature": "One-click judge walkthrough (60s, zero setup)", "aegisops": True,
+    {"feature": "Zero third-party dependencies (stdlib only)", "bolaproof": True,
+     "field": "Typical agents need API keys + packages", "evidence": "grep imports in bolaproof/"},
+    {"feature": "One-click judge walkthrough (60s, zero setup)", "bolaproof": True,
      "field": "AegisFlow: 60-second walkthrough", "evidence": "Judge Mode in this demo"},
 ]
 
@@ -103,7 +103,7 @@ def load(name, default=None):
 
 
 def main():
-    report = load("aegisops-report-v11.json")
+    report = load("bolaproof-report-v11.json")
     sarif = render_sarif(report)
     assert validate_sarif(sarif) == []
     findings = report["findings"]
@@ -179,7 +179,7 @@ def main():
         }}
 
     # What-if payload: finding ids + path memberships + score constants.
-    from aegisops.risk import expected_loss_range
+    from bolaproof.risk import expected_loss_range
     fid = {f["title"] + "|" + f["target"]: f"f{i}" for i, f in enumerate(findings)}
     whatif_findings = [{"id": fid[f["title"] + "|" + f["target"]], "title": f["title"],
                         "severity": f["severity"], "check": f["check"],
@@ -251,9 +251,9 @@ def main():
     if os.path.isdir(art_out):
         shutil.rmtree(art_out)
     shutil.copytree(os.path.join(ROOT, "artifacts-v11"), art_out)
-    json.dump(sarif, open(os.path.join(art_out, "aegisops-report.sarif.json"), "w"), indent=2)
-    shutil.copy(os.path.join(ROOT, "aegisops-report-v11.json"),
-                os.path.join(art_out, "aegisops-report-v11.json"))
+    json.dump(sarif, open(os.path.join(art_out, "bolaproof-report.sarif.json"), "w"), indent=2)
+    shutil.copy(os.path.join(ROOT, "bolaproof-report-v11.json"),
+                os.path.join(art_out, "bolaproof-report-v11.json"))
     print(f"demo-data.json: {len(findings)} findings, {len(probes)} probes, "
           f"{len(report.get('attackPaths', []))} paths, verify {data['recordedRun']['verify']}")
     print(f"artifacts: {len(os.listdir(art_out))} files; real50={'yes' if real50 else 'pending'} "

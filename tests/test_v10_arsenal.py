@@ -1,4 +1,4 @@
-"""AegisOps v10 arsenal-pack tests (full-arsenal directive, Dec 7 13:32 EET).
+"""BolaProof v10 arsenal-pack tests (full-arsenal directive, Dec 7 13:32 EET).
 
 Studied techniques added as honest probes: JWT kid path traversal, login
 user enumeration, CORS null-origin reflection, cookie-prefix rules, and
@@ -18,7 +18,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import attackpath, compliance, mutations, owasp, tools
+from bolaproof import attackpath, compliance, mutations, owasp, tools
 from demo.fixed_target_server import FixedHandler, LOGIN_FAILURES
 from demo.target_server import WeakHandler, STATE
 

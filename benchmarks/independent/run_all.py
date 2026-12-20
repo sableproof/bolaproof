@@ -18,22 +18,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 ROWS = [
     # target, split, tool, findings, note
-    ("WebGoat 2023.4 (unauthenticated)", "held-out", "AegisOps",
+    ("WebGoat 2023.4 (unauthenticated)", "held-out", "BolaProof",
      7, "6 header/hygiene + 1 critical /actuator/env (verified); "
         "0 behind-auth findings — missed all lesson vulns"),
     ("WebGoat 2023.4 (unauthenticated)", "held-out", "Nuclei v3.11.1",
      0, "6,516 templates low+; missed /actuator/env too"),
-    ("Juice Shop", "held-out", "AegisOps+Nuclei", None,
+    ("Juice Shop", "held-out", "BolaProof+Nuclei", None,
      "BLOCKED: VM file quota (EDQUOT) during install"),
-    ("DVWA", "held-out", "AegisOps+Nuclei", None,
+    ("DVWA", "held-out", "BolaProof+Nuclei", None,
      "BLOCKED: no MariaDB/MySQL on VM"),
-    ("NodeGoat", "held-out", "AegisOps+Nuclei", None,
+    ("NodeGoat", "held-out", "BolaProof+Nuclei", None,
      "BLOCKED: no MongoDB on VM"),
-    ("crAPI", "held-out", "AegisOps+Nuclei", None,
+    ("crAPI", "held-out", "BolaProof+Nuclei", None,
      "BLOCKED: Docker-only, no Docker on VM"),
-    ("Weak apps x8 (276 GT)", "dev-adjacent", "AegisOps", 236,
+    ("Weak apps x8 (276 GT)", "dev-adjacent", "BolaProof", 236,
      "recall 236/276 = 85.5%, precision 99.6% (BENCHMARK.md)"),
-    ("Seeded estate (63 GT, ours)", "dev", "AegisOps", 62,
+    ("Seeded estate (63 GT, ours)", "dev", "BolaProof", 62,
      "62/63 sanity gate only — circular, never headline"),
 ]
 

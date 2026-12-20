@@ -1,4 +1,4 @@
-# AegisOps — Live Web Posture Agent (SLAY HACKS submission, v10)
+# BolaProof — Live Web Posture Agent (SLAY HACKS submission, v10)
 
 > **⏱ 60-second judge walkthrough (zero setup):** open the live demo →
 > click **“Run full judge walkthrough”**. In ~19 seconds you will see the
@@ -9,15 +9,15 @@
 > · 5 still open (dependency advisories) · 0 new**, with every fix
 > surviving **66 sibling mutations**. Then toggle fixes in the what-if
 > simulator and watch attack paths break.
-> Live demo: https://2t2ot.github.io/aegisops/ · Repo: https://github.com/2t2ot/aegisops
+> Live demo: https://2t2ot.github.io/bolaproof/ · Repo: https://github.com/2t2ot/bolaproof
 
 ## Inspiration
 Security scanners tell you what *might* be wrong. Nobody proves the fix
 worked on the live site, nobody shows how the holes combine into a breach,
-and nobody publishes their accuracy numbers. AegisOps does all three.
+and nobody publishes their accuracy numbers. BolaProof does all three.
 
 ## What it does
-AegisOps is an autonomous security-posture agent. It probes a live web
+BolaProof is an autonomous security-posture agent. It probes a live web
 deployment with **39 OWASP-mapped probes** running in parallel
 (headers with *value* analysis, deep TLS, SSRF, IDOR, cache poisoning,
 race conditions, template injection, JWT alg=none, path traversal, mass
@@ -40,7 +40,7 @@ OSV dependency advisories — shown honestly; they close by upgrading
 packages, not by web config.
 
 ## Innovation & AI integration
-- **Attack-path graph**: competitors list findings; AegisOps shows how
+- **Attack-path graph**: competitors list findings; BolaProof shows how
   they combine into breaches ("exposed .env + cross-account IDOR →
   customer-data theft"), scored and priced as labeled risk ranges.
 - **Fix-survival proof**: verification doesn't stop at "the trigger died" —
@@ -121,6 +121,6 @@ Python · SARIF 2.1.0 · OWASP Top 10 · CWE · CIS Controls · SOC 2 · ISO
 Piper TTS · ffmpeg · Pillow · HTML/JS
 
 ## Try it
-- Live demo (Judge Mode): https://2t2ot.github.io/aegisops/
-- Repo: https://github.com/2t2ot/aegisops
+- Live demo (Judge Mode): https://2t2ot.github.io/bolaproof/
+- Repo: https://github.com/2t2ot/bolaproof
 - Local: `python3 demo/run_demo_v10.py` (loopback only)

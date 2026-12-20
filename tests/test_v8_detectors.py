@@ -1,4 +1,4 @@
-"""AegisOps v8 detector tests: every new check fires on the weak target and
+"""BolaProof v8 detector tests: every new check fires on the weak target and
 stays silent on the fixed target (loopback only)."""
 import os
 import sys
@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import tools
+from bolaproof import tools
 from demo.fixed_target_server import FixedHandler
 from demo.target_server import WeakHandler
 

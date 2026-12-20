@@ -8,7 +8,7 @@ recall. Aggregate output only; repo names stay in raw/ (gitignored).
 """
 import json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
-from aegisops import idor
+from bolaproof import idor
 
 REPOS = [  # zero-candidate held-out repos with readable endpoints
     "mzubair481/express-boilerplate", "Hazrat-Ali9/Mobile-Backend",
@@ -155,7 +155,7 @@ def idiom_plants():
             orig = open(path, encoding="utf-8", errors="replace").read()
             for variant, name in (("repo-idiom", idiom),
                                   ("canonical", "requireAuth")):
-                plant = ("\nrouter.get('/aegisops-seeded-%s/:id', %s, "
+                plant = ("\nrouter.get('/bolaproof-seeded-%s/:id', %s, "
                          "async (req, res) => { const o = await "
                          "Thing.findById(req.params.id); "
                          "res.json(o); });\n" % (variant, name))
@@ -163,7 +163,7 @@ def idiom_plants():
                 try:
                     c2, s2 = idor.static_candidates(
                         idor.read_express_code(d))
-                    found = any("aegisops-seeded" in x.path for x in c2)
+                    found = any("bolaproof-seeded" in x.path for x in c2)
                     rows.append({"repo": repo, "outcome": "planted",
                                  "variant": variant, "auth_name": name,
                                  "found": found})

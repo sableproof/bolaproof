@@ -1,12 +1,12 @@
 # Submission text (draft — SLAY Dec 26 / Zyrelyx Dec 31)
 
 **One sentence:** For broken access control on Node/Express,
-AegisOps goes from suspected bug to confirmed exploit to
+BolaProof goes from suspected bug to confirmed exploit to
 sandbox-verified fix PR, with fewer false positives and less human
 time than a scanner plus manual triage.
 
 **Try it (30 seconds, nothing touches your code):**
-`python3 -m aegisops demo` — seeded app we wrote, loopback only,
+`python3 -m bolaproof demo` — seeded app we wrote, loopback only,
 full loop in ~4s, decoy false-confirmations 0. Clean-room timing
 Dec 12 (same VM, fresh venv): venv 10.9s + `pip install .` 9.4s +
 demo output 3.1s ≈ 23s. Demo pinned to the frozen tag at freeze

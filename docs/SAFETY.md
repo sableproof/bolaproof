@@ -1,4 +1,4 @@
-# Safety: what AegisOps sends, and what it never does
+# Safety: what BolaProof sends, and what it never does
 
 One page. If anything here contradicts the code, the code wins and this
 page is a bug — please report it.
@@ -17,8 +17,8 @@ page is a bug — please report it.
   loopback-lab flag. Ownership proof is technical evidence of control,
   not legal authorization — only test what you are allowed to test.
 - **Pre-seeded credentials only**: confirmation uses the owner/attacker
-  accounts or bearer tokens *you* supply (`aegisops/credentials.py`).
-  AegisOps never registers users, guesses credentials, or tries lists.
+  accounts or bearer tokens *you* supply (`bolaproof/credentials.py`).
+  BolaProof never registers users, guesses credentials, or tries lists.
 
 ## What it sends
 
@@ -56,4 +56,4 @@ page is a bug — please report it.
 Zero runtime dependencies (Python 3.12 stdlib). Clean-room timing on
 our VM (Dec 12, 2026): `python3 -m venv` 5.9s, `pip install .` 14.3s
 (local build; PyPI publish pending trusted-publisher registration),
-then `aegisops --help` works immediately.
+then `bolaproof --help` works immediately.

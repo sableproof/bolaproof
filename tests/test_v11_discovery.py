@@ -1,4 +1,4 @@
-"""AegisOps v11 route-discovery tests.
+"""BolaProof v11 route-discovery tests.
 
 Discovery is the fix for the weakest v10 generalization signal (S2
 shifted routes 47.9%): harvest routes from HTML links/forms, JS bundle
@@ -14,7 +14,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import discovery, tools
+from bolaproof import discovery, tools
 
 BASE = "http://127.0.0.1:28811"
 
@@ -264,7 +264,7 @@ class RecordingRoutesTests(unittest.TestCase):
     """v11 recordings store the route inventory; replay reuses it."""
 
     def test_build_recording_stores_routes(self):
-        from aegisops.replay import build_recording
+        from bolaproof.replay import build_recording
         result = {"findings": [], "score": 100, "probeTimings": [],
                   "discoveredRoutes": {"http://x": [{"path": "/a"}]}}
         rec = build_recording(result, [], [], {})

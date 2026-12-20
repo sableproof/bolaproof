@@ -9,8 +9,8 @@ import json, os, shutil, sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops.sarif import render_sarif, validate_sarif
-from aegisops.owasp import coverage_table
+from bolaproof.sarif import render_sarif, validate_sarif
+from bolaproof.owasp import coverage_table
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO = os.path.join(ROOT, "static-demo")
@@ -45,32 +45,32 @@ PROBES = [
 ]
 
 COVERAGE = [
-    {"feature": "Live runtime probing of the deployed site", "aegisops": True,
-     "field": "PatchGuard/AegisPR audit repos statically", "evidence": "EVAL.md + aegisops/tools.py"},
-    {"feature": "Re-probe verification after remediation (closed loop)", "aegisops": True,
-     "field": "GuardRail replays exploits; most scanners stop at the report", "evidence": "verify block in aegisops-report-v9.json"},
-    {"feature": "SARIF 2.1.0 export", "aegisops": True,
-     "field": "AegisPR/VeriMesh export SARIF", "evidence": "aegisops/sarif.py + validator tests"},
-    {"feature": "Downloadable .patch + server configs", "aegisops": True,
+    {"feature": "Live runtime probing of the deployed site", "bolaproof": True,
+     "field": "PatchGuard/AegisPR audit repos statically", "evidence": "EVAL.md + bolaproof/tools.py"},
+    {"feature": "Re-probe verification after remediation (closed loop)", "bolaproof": True,
+     "field": "GuardRail replays exploits; most scanners stop at the report", "evidence": "verify block in bolaproof-report-v9.json"},
+    {"feature": "SARIF 2.1.0 export", "bolaproof": True,
+     "field": "AegisPR/VeriMesh export SARIF", "evidence": "bolaproof/sarif.py + validator tests"},
+    {"feature": "Downloadable .patch + server configs", "bolaproof": True,
      "field": "AegisPR exports .patch/PRs", "evidence": "static-demo/artifacts/"},
-    {"feature": "26 probes incl. race, SSRF, JWT, traversal, mass assignment", "aegisops": True,
+    {"feature": "26 probes incl. race, SSRF, JWT, traversal, mass assignment", "bolaproof": True,
      "field": "Field leaders run 5-stage static pipelines", "evidence": "tests/test_v9_detectors.py"},
-    {"feature": "Eval on real public targets (passive, honest)", "aegisops": True,
+    {"feature": "Eval on real public targets (passive, honest)", "bolaproof": True,
      "field": "SecondLook: 137-run eval; ChartLock: 319 tests", "evidence": "EVAL.md"},
-    {"feature": "Agent decision traces for judges", "aegisops": True,
+    {"feature": "Agent decision traces for judges", "bolaproof": True,
      "field": "Zyrelyx judges examine agent traces", "evidence": "agent-trace-v9.log"},
-    {"feature": "CI + full test suite (unit, detector, SARIF, demo-data)", "aegisops": True,
+    {"feature": "CI + full test suite (unit, detector, SARIF, demo-data)", "bolaproof": True,
      "field": "Gatekeeper: 322 tests; AegisPR: CI", "evidence": ".github/workflows/ci.yml + tests/"},
-    {"feature": "Passive mode for third-party-safe posture checks", "aegisops": True,
+    {"feature": "Passive mode for third-party-safe posture checks", "bolaproof": True,
      "field": "Most scanners have no third-party-safe mode", "evidence": "--passive + test_passive_mode_excludes_intrusive_checks"},
-    {"feature": "Zero third-party dependencies (stdlib only)", "aegisops": True,
-     "field": "Typical agents need API keys + packages", "evidence": "grep imports in aegisops/"},
-    {"feature": "One-click judge walkthrough (60s, zero setup)", "aegisops": True,
+    {"feature": "Zero third-party dependencies (stdlib only)", "bolaproof": True,
+     "field": "Typical agents need API keys + packages", "evidence": "grep imports in bolaproof/"},
+    {"feature": "One-click judge walkthrough (60s, zero setup)", "bolaproof": True,
      "field": "AegisFlow: 60-second walkthrough", "evidence": "Judge Mode in this demo"},
 ]
 
 def main():
-    report = json.load(open(os.path.join(ROOT, "aegisops-report-v9.json")))
+    report = json.load(open(os.path.join(ROOT, "bolaproof-report-v9.json")))
     sarif = render_sarif(report)
     assert validate_sarif(sarif) == []
     findings = report["findings"]
@@ -115,7 +115,7 @@ def main():
     if os.path.isdir(art_out):
         shutil.rmtree(art_out)
     shutil.copytree(os.path.join(ROOT, "artifacts-v9"), art_out)
-    json.dump(sarif, open(os.path.join(art_out, "aegisops-report.sarif.json"), "w"), indent=2)
+    json.dump(sarif, open(os.path.join(art_out, "bolaproof-report.sarif.json"), "w"), indent=2)
     print(f"demo-data.json: {len(findings)} findings, {len(probes)} probes, "
           f"verify {data['recordedRun']['verify']}")
     print(f"artifacts: {len(os.listdir(art_out))} files")

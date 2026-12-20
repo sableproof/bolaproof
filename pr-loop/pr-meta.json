@@ -1,5 +1,5 @@
 {
-  "branch": "aegisops/fix-67-findings",
+  "branch": "bolaproof/fix-67-findings",
   "score_before": 13,
   "findings_addressed": [
     "Sensitive file publicly reachable: /.env",

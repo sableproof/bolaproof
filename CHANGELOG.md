@@ -1,5 +1,16 @@
 # Changelog
 
+## v16.12.0 (Dec 20, 2026) — renamed AegisOps → BolaProof
+
+- Name collision with an unrelated AegisOps project; renamed across
+  package (`bolaproof/`), pyproject, README, docs, CI, GitHub Action,
+  class `BolaProofAgent` (compat alias `AegisAgent` kept), env vars.
+  Entries below and historical docs keep the old name where they
+  record past runs. Clearance re-verified Dec 20 (GitHub/PyPI/npm
+  name free). Added Juice Shop matrix GitHub Actions workflow
+  (legs B/C + stock rerun), refusal-demo script, readiness checklist
+  (docs/READINESS.md).
+
 ## v16.11.0 (Dec 20, 2026) — redirect-hop adjudication (round 10)
 
 - Profile engine no longer follows redirects blindly. The default

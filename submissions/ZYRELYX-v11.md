@@ -1,4 +1,4 @@
-# AegisOps — Live Web Posture Agent (Zyrelyx Global AI submission, v11)
+# BolaProof — Live Web Posture Agent (Zyrelyx Global AI submission, v11)
 
 > **⏱ 60-second judge walkthrough (zero setup):** open the live demo →
 > click **“Run full judge walkthrough”**. In ~19 seconds you will see the
@@ -12,17 +12,17 @@
 > the bundled fallback is labeled a recorded snapshot, never passed off
 > as live. The full agent trace is on screen and in the repo for
 > inspection.
-> Live demo: https://2t2ot.github.io/aegisops/ · Repo: https://github.com/2t2ot/aegisops
+> Live demo: https://2t2ot.github.io/bolaproof/ · Repo: https://github.com/2t2ot/bolaproof
 > Video demo: VIDEO_URL (v10 approved demo; numbers below are v11)
 
 ## Inspiration
 Security scanners tell you what *might* be wrong. Nobody proves the fix
 worked on the live site, nobody shows how the holes combine into a breach,
-and nobody publishes their accuracy numbers. AegisOps does all three —
+and nobody publishes their accuracy numbers. BolaProof does all three —
 autonomously, with an auditable decision trace at every step.
 
 ## What it does
-AegisOps is an autonomous security-posture agent running a
+BolaProof is an autonomous security-posture agent running a
 perceive → plan → act → verify → monitor loop. Perception starts with
 **route discovery**: HTML links/forms, JS bundles (absolute, relative,
 and `${host}/…` template paths), source maps, robots.txt, sitemap.xml,
@@ -123,6 +123,6 @@ Python · SARIF 2.1.0 · OWASP · CWE · CIS · SOC 2 · ISO 27001 · ATT&CK ·
 KEV · OSV.dev · GitHub Actions/Pages · Piper TTS · ffmpeg · HTML/JS
 
 ## Try it
-- Live demo (Judge Mode): https://2t2ot.github.io/aegisops/
-- Repo: https://github.com/2t2ot/aegisops
+- Live demo (Judge Mode): https://2t2ot.github.io/bolaproof/
+- Repo: https://github.com/2t2ot/bolaproof
 - Local: `python3 demo/run_demo_v11.py` (loopback only)

@@ -1,6 +1,6 @@
-# AegisOps plugin API
+# BolaProof plugin API
 
-Extend AegisOps with custom probes — no fork required. A plugin is a
+Extend BolaProof with custom probes — no fork required. A plugin is a
 Python module in a plugins directory exposing `register(registry)`.
 
 ## Contract
@@ -26,7 +26,7 @@ def register(registry):
   `title`, `target`, `evidence`, `why`, `fix`. The agent adds OWASP/CWE
   (from registration), compliance mapping defaults, priority, and an
   evidence bundle automatically.
-- **Transport:** use `aegisops.tools.http_get / http_request / http_send`
+- **Transport:** use `bolaproof.tools.http_get / http_request / http_send`
   so your probe inherits evidence recording, deterministic replay, and
   per-target rate limiting.
 - **Crash isolation:** a raising probe becomes an honest `info` finding
@@ -38,7 +38,7 @@ def register(registry):
 ## Run it
 
 ```bash
-python3 -m aegisops.agent https://your-site.example --plugins plugins/
+python3 -m bolaproof.agent https://your-site.example --plugins plugins/
 ```
 
 ## Shipped example

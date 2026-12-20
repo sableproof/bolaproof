@@ -1,4 +1,4 @@
-"""AegisOps v11 mapping tests: new probe classes carry OWASP/CWE,
+"""BolaProof v11 mapping tests: new probe classes carry OWASP/CWE,
 compliance (CIS/SOC2/ATT&CK/ISO), and attack-path chaining rules."""
 import os
 import sys
@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from aegisops import attackpath, compliance, owasp
+from bolaproof import attackpath, compliance, owasp
 
 V11_CHECKS = ("sqli", "xxe", "dom-xss", "prototype-pollution",
               "subdomain-takeover", "discovered-reflection",

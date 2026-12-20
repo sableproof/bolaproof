@@ -1,12 +1,12 @@
-# Static repo scanners vs AegisOps — Live Web Posture Agent
+# Static repo scanners vs BolaProof — Live Web Posture Agent
 
 Most security agents in this field audit **code or repos statically**: they read
-source, run rules, and report what *might* be wrong. AegisOps probes the
+source, run rules, and report what *might* be wrong. BolaProof probes the
 **live deployed site**, chains findings into attack paths, and then
 **re-probes it after remediation** to prove closure — with published
 accuracy numbers. That difference is structural, not cosmetic:
 
-| Axis | Static repo scanners (PatchGuard / AegisPR style) | AegisOps — Live Web Posture Agent |
+| Axis | Static repo scanners (PatchGuard / AegisPR style) | BolaProof — Live Web Posture Agent |
 |---|---|---|
 | What is examined | Source code, PR diffs, dependency manifests | The running deployment: real HTTP responses, headers *and their values*, cookies, cache behavior, auth flows, server configs |
 | Proof standard | Pattern/rule match + static verification | Canary read-back on the live target (SSRF canary, traversal canary, JWT admin acceptance, race wins) + a curl command that reproduces every finding |
@@ -20,18 +20,18 @@ accuracy numbers. That difference is structural, not cosmetic:
 | Reproducibility | Runs vary | Deterministic replay: seed + recorded responses reproduce the identical findings hash offline |
 | Production safety | "Run at your own risk" | Safe Mode default; Deep Mode behind ownership verification; scope allowlist, rate limits, hash-chained audit log, kill switch |
 | Test suite | Varies (field leaders: 319–322) | **1535 tests**, CI-gated, incl. detector, replay, safety, SaaS-isolation, and demo-data integrity tests |
-| Setup | API keys, GitHub app installs | Stdlib-only Python, zero keys: `python -m aegisops.agent <url> --safe` |
+| Setup | API keys, GitHub app installs | Stdlib-only Python, zero keys: `python -m bolaproof.agent <url> --safe` |
 | Judge experience | Screenshots of findings | Judge Mode: 60-second walkthrough + what-if simulator + run-on-your-URL live checks |
 
 **Where static scanners are genuinely stronger** (honest): deep code-level
 taint analysis inside a repo (AegisPR's PR review), and findings that only
-exist in source paths never deployed. AegisOps complements that layer: it
+exist in source paths never deployed. BolaProof complements that layer: it
 answers the question static analysis cannot — *is the deployed site actually
 exploitable right now, how do the holes combine into a breach, and did the
 fix actually close it?* Its config-as-code scan also meets static tools on
 their own axis: nginx/Apache/Dockerfile findings merge with runtime
 findings, source-labeled.
 
-Evidence for every AegisOps cell: `BENCHMARK.md`, `EVAL-V10.md`,
-`aegisops-report-v10.json`, `verify-v10.json`, `estate-receipt.json`,
+Evidence for every BolaProof cell: `BENCHMARK.md`, `EVAL-V10.md`,
+`bolaproof-report-v10.json`, `verify-v10.json`, `estate-receipt.json`,
 `pr-loop-receipt.json`, `safety-receipt.json`, `tests/` (1535 tests).

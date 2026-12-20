@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AegisOps composite-action runner (v14 hardened).
+# BolaProof composite-action runner (v14 hardened).
 #
 # Security contract (reviewer finding, verified in v13): NO GitHub
 # expression interpolation of user inputs into shell. action.yml passes
@@ -9,24 +9,24 @@
 # or embedded newlines is rejected or passed as inert argv data —
 # never executed.
 #
-# Env in:  AEGISOPS_TARGET (required), AEGISOPS_MODE (safe|deep),
-#          AEGISOPS_OWNERSHIP_TOKEN, AEGISOPS_FAIL_ON
-#          (critical|high|medium|low), AEGISOPS_PACKAGES,
-#          AEGISOPS_OUT, AEGISOPS_PYTHON, GITHUB_OUTPUT (optional).
+# Env in:  BOLAPROOF_TARGET (required), BOLAPROOF_MODE (safe|deep),
+#          BOLAPROOF_OWNERSHIP_TOKEN, BOLAPROOF_FAIL_ON
+#          (critical|high|medium|low), BOLAPROOF_PACKAGES,
+#          BOLAPROOF_OUT, BOLAPROOF_PYTHON, GITHUB_OUTPUT (optional).
 set -uo pipefail
 
 fail() {
-  echo "::error::aegisops action: $1" >&2
+  echo "::error::bolaproof action: $1" >&2
   exit 2
 }
 
-TARGET="${AEGISOPS_TARGET:-}"
-MODE="${AEGISOPS_MODE:-safe}"
-TOKEN="${AEGISOPS_OWNERSHIP_TOKEN:-}"
-FAIL_ON="${AEGISOPS_FAIL_ON:-high}"
-PACKAGES="${AEGISOPS_PACKAGES:-}"
-OUT="${AEGISOPS_OUT:-aegisops.sarif.json}"
-PYTHON_BIN="${AEGISOPS_PYTHON:-python3}"
+TARGET="${BOLAPROOF_TARGET:-}"
+MODE="${BOLAPROOF_MODE:-safe}"
+TOKEN="${BOLAPROOF_OWNERSHIP_TOKEN:-}"
+FAIL_ON="${BOLAPROOF_FAIL_ON:-high}"
+PACKAGES="${BOLAPROOF_PACKAGES:-}"
+OUT="${BOLAPROOF_OUT:-bolaproof.sarif.json}"
+PYTHON_BIN="${BOLAPROOF_PYTHON:-python3}"
 
 # --- Strict validation ---------------------------------------------------
 # Target: single http/https URL, no whitespace or shell metacharacters.
@@ -49,8 +49,8 @@ case "$FAIL_ON" in
   *) fail "fail-on must be one of critical|high|medium|low" ;;
 esac
 
-# Ownership token: aegisops-verify=<hex-ish> shape, no metacharacters.
-if [[ -n "$TOKEN" && ! "$TOKEN" =~ ^aegisops-verify=[A-Za-z0-9_-]{16,}$ ]]; then
+# Ownership token: bolaproof-verify=<hex-ish> shape, no metacharacters.
+if [[ -n "$TOKEN" && ! "$TOKEN" =~ ^bolaproof-verify=[A-Za-z0-9_-]{16,}$ ]]; then
   fail "ownership-token has an invalid format"
 fi
 
@@ -70,8 +70,8 @@ if [[ ! "$OUT" =~ ^[A-Za-z0-9._/-]+$ ]]; then
 fi
 
 # --- Build argv as an array (no word splitting, no eval) -----------------
-ARGS=(-m aegisops.agent "$TARGET" --format sarif --fail-on "$FAIL_ON"
-      --artifacts-dir aegisops-artifacts --evidence-dir aegisops-evidence)
+ARGS=(-m bolaproof.agent "$TARGET" --format sarif --fail-on "$FAIL_ON"
+      --artifacts-dir bolaproof-artifacts --evidence-dir bolaproof-evidence)
 if [[ "$MODE" == "deep" ]]; then
   ARGS+=(--deep)
 else

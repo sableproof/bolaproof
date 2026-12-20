@@ -1,6 +1,6 @@
-"""Intentionally weak demo target for the AegisOps walkthrough (loopback only).
+"""Intentionally weak demo target for the BolaProof walkthrough (loopback only).
 
-Every weakness here maps to a real AegisOps probe; demo/fixed_target_server.py
+Every weakness here maps to a real BolaProof probe; demo/fixed_target_server.py
 is the same shop after remediation, used by the verify loop.
 
 v8 additions (each maps to a v8 detector):
@@ -18,7 +18,7 @@ from urllib.parse import urlparse, parse_qs
 
 # v9 virtual file store: secret.txt lives OUTSIDE the public root.
 PUBLIC_FILES = {"public.txt": "public demo file\n"}
-TRAVERSAL_SECRET = "AEGISOPS-TRAVERSAL-CANARY demo-secret-outside-root\n"
+TRAVERSAL_SECRET = "BOLAPROOF-TRAVERSAL-CANARY demo-secret-outside-root\n"
 USERS = {}
 
 ORDERS = {
@@ -29,7 +29,7 @@ STATE = {"next_id": 2000, "coupons": {}}
 PROFILE = {"name": "demo", "role": "user", "is_admin": False}
 # v10 auth estate: demo test accounts (loopback only).
 USERS_DB = {"alice": "wonderland", "bob": "builder"}
-CANARY_KEY = "AKIA-AEGISOPS-CANARY-7f3a"
+CANARY_KEY = "AKIA-BOLAPROOF-CANARY-7f3a"
 
 # --- PHP-serialize parse-only model (v9) -----------------------------------
 # Hand-written parser for a subset of PHP's serialize() format. It builds
@@ -109,7 +109,7 @@ class WeakHandler(BaseHTTPRequestHandler):
             "/actuator/env": (200, b'{"propertySources":[{"name":"demo","properties":{"db.password":{"value":"demo"}}}]}'),
             "/server-status": (200, b"<h1>Apache Server Status</h1><p>demo</p>"),
             "/files/": (200, b"<title>Index of /files</title><h1>Index of /files</h1><a href='backup.sql'>backup.sql</a>"),
-            "/internal-canary": (200, b"AEGISOPS-INTERNAL-CANARY secret=demo-internal"),
+            "/internal-canary": (200, b"BOLAPROOF-INTERNAL-CANARY secret=demo-internal"),
             "/admin": (403, b"forbidden"),
             "/admin/": (200, b"<h1>Admin Console</h1><p>demo admin</p>"),
             # v10 estate additions
@@ -319,7 +319,7 @@ class WeakHandler(BaseHTTPRequestHandler):
             resp = {"imported": True}
             # Modeled gadget side effect: an AdminExport object "wakes up".
             if isinstance(parsed, dict) and parsed.get("__class__") == "AdminExport":
-                resp["wakeup"] = "AEGISOPS-OBJECT-INJECTION-CANARY"
+                resp["wakeup"] = "BOLAPROOF-OBJECT-INJECTION-CANARY"
             self._json(200, resp)
             return
         if path == "/graphql":

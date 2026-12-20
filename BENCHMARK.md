@@ -1,14 +1,14 @@
-# AegisOps Benchmark — published methodology and measured accuracy
+# BolaProof Benchmark — published methodology and measured accuracy
 
 The market for automated security scanning is full of promises and short
-on numbers. This document publishes AegisOps's measured accuracy —
+on numbers. This document publishes BolaProof's measured accuracy —
 recall on known-vulnerable targets, precision on real sites, and the
 exact method used to produce both — so any reader can judge the tool,
 reproduce the measurements, or falsify them.
 
-**Tool version:** AegisOps v12 (recorded run Dec 8, 2026; 52 checks).
+**Tool version:** BolaProof v12 (recorded run Dec 8, 2026; 52 checks).
 **Reproducibility:** every recorded run ships a seed + recorded responses;
-`python3 -m aegisops.agent --replay recording-v12.json` reproduces the
+`python3 -m bolaproof.agent --replay recording-v12.json` reproduces the
 identical findings hash offline (verified: hash match, 0 misses).
 
 ## Results summary
@@ -23,9 +23,9 @@ detector correctness, not a coverage claim.
 | v12 POST/JSON injection eval | **3/3 seeded classes fire on the weak app** (POST form SQLi, POST JSON SQLi, NoSQL operator auth bypass), **0 findings on the fixed twin** | `evaluation-v12/post-injection.json`, `demo/run_post_injection_eval.py` |
 | v15 DOM-XSS dataflow eval | **18/18 weak/fixed pattern pairs pass** (flow-sensitive taint, interprocedural helpers, React/Vue/Angular/Svelte/jQuery sinks, postMessage origin modeling); HTTP bundles: **4 findings weak / 0 fixed** | `evaluation-v15/domxss.json`, `demo/run_domxss_eval.py` |
 | Seeded-estate ground truth (63 items, regression gate) | **62/63 detected** (63/63 with the example plugin) | `benchmark-results.json`, `benchmark/GROUND-TRUTH.md` |
-| Fixed twin (false-positive proof) | **0 findings** on the remediated deployment | `benchmark-results.json`, `aegisops-report-v12.json` |
-| Evidence completeness | **100%** — 67/67 findings carry raw request + raw response + reproducing curl | `aegisops-report-v12.json` (`evidenceCompleteness`) |
-| Finding counts (environment-labeled) | **67 with OSV dependency data** (62 runtime/config + 5 lodash/express advisories); the same run without OSV reports **63** (62 + 1 "OSV lookup unavailable" notice) | `environment` field in `aegisops-report-v12.json`, rendered identically in Markdown/HTML reports |
+| Fixed twin (false-positive proof) | **0 findings** on the remediated deployment | `benchmark-results.json`, `bolaproof-report-v12.json` |
+| Evidence completeness | **100%** — 67/67 findings carry raw request + raw response + reproducing curl | `bolaproof-report-v12.json` (`evidenceCompleteness`) |
+| Finding counts (environment-labeled) | **67 with OSV dependency data** (62 runtime/config + 5 lodash/express advisories); the same run without OSV reports **63** (62 + 1 "OSV lookup unavailable" notice) | `environment` field in `bolaproof-report-v12.json`, rendered identically in Markdown/HTML reports |
 | Fix survival | **74/74 sibling mutations resisted, 0 breached** | `verify-v12.json` |
 | 50 real sites, passive checks only | **precision 98.23%** (333 TP / 6 FP), archived-response measurement | `evaluation-v11/real50/`, `EVAL-V11.md` |
 
@@ -107,7 +107,7 @@ is what the shipped core does.
 **Targets:** 8 intentionally vulnerable applications on
 loopback (third-party training apps where installable in this VM, plus
 seeded mini-apps covering classes the estate does not, including
-classes AegisOps cannot detect — SQL injection via black-box probing is
+classes BolaProof cannot detect — SQL injection via black-box probing is
 the honest example). Full active mode.
 
 **Method:** per app, a ground-truth list of shipped vulnerability
@@ -171,7 +171,7 @@ A test in the suite asserts 100% completeness on the recorded run
 ```bash
 python3 demo/run_benchmark.py        # seeded ground truth (writes benchmark/GROUND-TRUTH.md)
 python3 demo/run_demo_v12.py         # recorded run + verify + fix-survival
-python3 -m aegisops.agent --replay recording-v12.json   # offline reproduction, hash-checked
+python3 -m bolaproof.agent --replay recording-v12.json   # offline reproduction, hash-checked
 python3 evaluation-v11/real50/run_real50.py             # 50-site passive-checks eval (rate-limited)
 python3 evaluation-v11/weak-apps/run_weak_apps.py       # weak-apps eval (loopback only)
 python3 demo/run_post_injection_eval.py                 # v12 POST/JSON injection eval (loopback only)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Independent AegisOps vs Nuclei benchmark — LOCAL LOOPBACK LABS ONLY.
+# Independent BolaProof vs Nuclei benchmark — LOCAL LOOPBACK LABS ONLY.
 # Targets are intentionally-vulnerable apps we run ourselves on 127.0.0.1.
 # Usage: bash run_benchmark.sh webgoat   (jar must exist in ../targets/)
 set -u
@@ -33,13 +33,13 @@ for i in $(seq 1 90); do
 done
 curl -s -o "raw/$TARGET-home.html" -w 'home HTTP %{http_code} %{size_download}B\n' "$URL"
 
-echo "[$(stamp)] AegisOps deep (loopback lab)"
+echo "[$(stamp)] BolaProof deep (loopback lab)"
 T0=$(date +%s)
-AEGISOPS_ALLOW_LOOPBACK_LAB=1 AEGISOPS_OUT="$PWD/raw/$TARGET-aegisops.json" \
-  timeout 900 python3 -m aegisops.agent "$URL" --deep --format json --seed 42 \
+BOLAPROOF_ALLOW_LOOPBACK_LAB=1 BOLAPROOF_OUT="$PWD/raw/$TARGET-bolaproof.json" \
+  timeout 900 python3 -m bolaproof.agent "$URL" --deep --format json --seed 42 \
   --authz-file "$PWD/scripts/authz-loopback.json" \
-  > "raw/$TARGET-aegisops.log" 2>&1
-echo "aegisops exit=$? secs=$(( $(date +%s)-T0 ))" | tee "raw/$TARGET-aegisops.time"
+  > "raw/$TARGET-bolaproof.log" 2>&1
+echo "bolaproof exit=$? secs=$(( $(date +%s)-T0 ))" | tee "raw/$TARGET-bolaproof.time"
 
 echo "[$(stamp)] Nuclei (tags cve,misconfig,exposure,default-login; sev low+)"
 T0=$(date +%s)

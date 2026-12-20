@@ -4,4 +4,4 @@
 **Why it matters:** Uncanonicalized file paths read arbitrary files (config, credentials, source) outside the web root.
 **Fix:** Canonicalize the resolved path and require it to stay under the public root; serve an allowlist of basenames; reject .. and encoded separators.
 
-_Filed autonomously by AegisOps; re-run to verify closure._
+_Filed autonomously by BolaProof; re-run to verify closure._

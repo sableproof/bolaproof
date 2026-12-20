@@ -22,9 +22,9 @@ from http.server import ThreadingHTTPServer
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from demo.target_server import WeakHandler
 from demo.fixed_target_server import FixedHandler
-from aegisops.agent import AegisAgent
-from aegisops import prloop
-from aegisops.configscan import scan_config_dir, parse_nginx_headers, parse_nginx_blocked_paths
+from bolaproof.agent import BolaProofAgent
+from bolaproof import prloop
+from bolaproof.configscan import scan_config_dir, parse_nginx_headers, parse_nginx_blocked_paths
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUTH = {"username": "alice", "password": "wonderland",
@@ -39,8 +39,8 @@ def serve(handler, port):
 
 
 def git(repo, *args):
-    subprocess.run(["git", "-C", repo, "-c", "user.email=aegisops@demo",
-                    "-c", "user.name=AegisOps", *args],
+    subprocess.run(["git", "-C", repo, "-c", "user.email=bolaproof@demo",
+                    "-c", "user.name=BolaProof", *args],
                    check=True, capture_output=True)
 
 
@@ -76,9 +76,9 @@ def make_config_applied_handler(nginx_conf_text):
 def main():
     weak = serve(WeakHandler, 8791)
     fixed = serve(FixedHandler, 8792)
-    repo = tempfile.mkdtemp(prefix="aegisops-prloop-")
+    repo = tempfile.mkdtemp(prefix="bolaproof-prloop-")
     try:
-        agent = AegisAgent(["http://127.0.0.1:8791"],
+        agent = BolaProofAgent(["http://127.0.0.1:8791"],
                            [("lodash", "4.17.20", "npm"), ("express", "4.17.1", "npm")],
                            auth=AUTH, config_dir=os.path.join(ROOT, "demo", "configs"),
                            log=lambda *_: None, seed=42)
@@ -101,9 +101,9 @@ def main():
             if name in paths:
                 shutil.copy(paths[name], os.path.join(repo, name))
         shutil.copy(paths["pr_body"], os.path.join(repo, "PR-BODY.md"))
-        git(repo, "add", "-A"); git(repo, "commit", "-qm", "AegisOps security fix")
+        git(repo, "add", "-A"); git(repo, "commit", "-qm", "BolaProof security fix")
         git(repo, "checkout", "-q", "main")
-        git(repo, "merge", "-q", "--no-ff", branch, "-m", "merge AegisOps fix PR")
+        git(repo, "merge", "-q", "--no-ff", branch, "-m", "merge BolaProof fix PR")
         log = subprocess.run(["git", "-C", repo, "log", "--oneline"],
                              capture_output=True, text=True).stdout.strip().splitlines()
 
@@ -114,7 +114,7 @@ def main():
         applied = serve(make_config_applied_handler(nginx_text), 8793)
         try:
             before_titles = {f["title"] for f in result["findings"]}
-            after = AegisAgent(["http://127.0.0.1:8793"], auth=AUTH,
+            after = BolaProofAgent(["http://127.0.0.1:8793"], auth=AUTH,
                                log=lambda *_: None, seed=42).run()
             after_titles = {f["title"] for f in after["findings"]}
             header_closed = sorted(t for t in before_titles - after_titles
@@ -124,7 +124,7 @@ def main():
         # Full verification vs the fixed deployment (the PR's retest gate).
         agent.config_dir = os.path.join(ROOT, "demo", "configs-fixed")
         verification = agent.verify_against(["http://127.0.0.1:8792"])
-        fixed_result = AegisAgent(["http://127.0.0.1:8792"], auth=AUTH,
+        fixed_result = BolaProofAgent(["http://127.0.0.1:8792"], auth=AUTH,
                                   log=lambda *_: None, seed=42).run()
         comment = prloop.verification_comment(result["score"], fixed_result["score"],
                                               verification)

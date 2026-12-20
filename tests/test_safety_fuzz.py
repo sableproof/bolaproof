@@ -8,7 +8,7 @@ import random
 import string
 import unittest
 
-from aegisops import safety
+from bolaproof import safety
 
 
 class AllowlistBypassTest(unittest.TestCase):
@@ -94,7 +94,7 @@ class ParserFuzzTest(unittest.TestCase):
                 self.assertFalse(ok)
 
     def test_ownership_token_short_never_valid(self):
-        for token in ["", "tok", "aegisops-verify=abc", None, 123, " aegisops-verify=" + "a" * 32]:
+        for token in ["", "tok", "bolaproof-verify=abc", None, 123, " bolaproof-verify=" + "a" * 32]:
             with self.subTest(token=token):
                 self.assertFalse(safety._valid_ownership_token(token))
 

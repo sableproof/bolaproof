@@ -1,4 +1,4 @@
-"""Drift monitoring exercise: two scheduled AegisOps runs over the demo estate
+"""Drift monitoring exercise: two scheduled BolaProof runs over the demo estate
 with one seeded change between them.
 
 Run 1 probes the weak shop. Then the estate changes: the XSS reflection is
@@ -13,7 +13,7 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from aegisops.agent import AegisAgent, posture_score
+from bolaproof.agent import BolaProofAgent, posture_score
 from demo.target_server import WeakHandler
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -52,10 +52,10 @@ def diff_runs(before, after):
 
 def main():
     weak = serve(WeakHandler, 8767)
-    run1 = AegisAgent(["http://127.0.0.1:8767"], log=lambda *_: None).run()
+    run1 = BolaProofAgent(["http://127.0.0.1:8767"], log=lambda *_: None).run()
     weak.shutdown(); weak.server_close()
     drifted = serve(DriftedHandler, 8768)
-    run2 = AegisAgent(["http://127.0.0.1:8768"], log=lambda *_: None).run()
+    run2 = BolaProofAgent(["http://127.0.0.1:8768"], log=lambda *_: None).run()
     drifted.shutdown(); drifted.server_close()
     diff = diff_runs(run1["findings"], run2["findings"])
     report = {
@@ -65,7 +65,7 @@ def main():
         **diff,
     }
     json.dump(report, open(os.path.join(ROOT, "drift-report.json"), "w"), indent=2)
-    lines = ["# AegisOps drift report — scheduled re-probe diff", "",
+    lines = ["# BolaProof drift report — scheduled re-probe diff", "",
              f"Seeded change between runs: {report['seededChange']}.",
              f"Posture score: {report['scoreBefore']} → {report['scoreAfter']} · "
              f"Findings: {report['findingsBefore']} → {report['findingsAfter']}", "",
@@ -75,7 +75,7 @@ def main():
     lines += [f"- 🔴 {t}" for t in diff["new"]] or ["- (none)"]
     lines += ["", "## Drifted (same finding, changed evidence/severity)"]
     lines += [f"- 🟡 {t}" for t in diff["drifted"]] or ["- (none)"]
-    lines += ["", "AegisOps drift mode re-probes on a schedule and diffs runs, so a deploy "
+    lines += ["", "BolaProof drift mode re-probes on a schedule and diffs runs, so a deploy "
               "that fixes one hole while opening another is caught the same day — "
               "continuous posture monitoring, not one-shot scanning."]
     open(os.path.join(ROOT, "drift-report.md"), "w").write("\n".join(lines) + "\n")

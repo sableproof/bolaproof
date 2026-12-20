@@ -6,7 +6,7 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from aegisops import bootstrap, credentials
+from bolaproof import bootstrap, credentials
 
 
 class CredentialConfigTest(unittest.TestCase):
@@ -51,10 +51,10 @@ class CredentialConfigTest(unittest.TestCase):
             self.assertNotIn("s3cr3t", str(e))
 
     def test_env_and_file(self):
-        env = {"AEGISOPS_OWNER_USERNAME": "alice",
-               "AEGISOPS_OWNER_PASSWORD": "pw1",
-               "AEGISOPS_ATTACKER_TOKEN": "tok",
-               "AEGISOPS_LOGIN_PATH": "/api/login"}
+        env = {"BOLAPROOF_OWNER_USERNAME": "alice",
+               "BOLAPROOF_OWNER_PASSWORD": "pw1",
+               "BOLAPROOF_ATTACKER_TOKEN": "tok",
+               "BOLAPROOF_LOGIN_PATH": "/api/login"}
         cfg = credentials.from_env(env)
         self.assertEqual(cfg.login_path, "/api/login")
         self.assertEqual(cfg.attacker.bearer_token, "tok")
