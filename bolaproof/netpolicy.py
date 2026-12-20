@@ -61,7 +61,11 @@ import socket
 
 
 def _env_flag(name):
-    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
+    # Legacy AEGISOPS_* env names still honoured (rename Dec 20, 2026;
+    # CI workflows cannot be updated without workflow scope).
+    legacy = name.replace("BOLAPROOF_", "AEGISOPS_", 1)
+    val = os.environ.get(name, "") or os.environ.get(legacy, "")
+    return val.strip().lower() in ("1", "true", "yes")
 from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
