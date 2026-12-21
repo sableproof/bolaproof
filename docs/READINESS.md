@@ -21,7 +21,7 @@ Owner for all remaining items: Muse unless marked ashly.
   with workflow scope (or edits workflows in GitHub UI), then apply
   bolaproof names in ci/codeql/sbom, add juice-matrix workflow from
   docs/juice-matrix-workflow.yml, delete shim.
-- [ ] Juice Shop legs B/C + stock rerun on current build — workflow
+- [x] Juice Shop legs B/C + stock rerun on current build — DONE Dec 21 locally (round 11), matrix --check exit 0; workflow route no longer needed for this. Was: — workflow
   `docs/juice-matrix-workflow.yml` prepared Dec 20 (move to
   .github/workflows/ once workflow scope available) (hosted runner,
   md5-verified 20.5.0, pre-registered flips in matrix.py). Run it,

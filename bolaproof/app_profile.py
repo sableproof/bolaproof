@@ -622,15 +622,32 @@ class _Runner:
         def non_owner_attempt(role, canary):
             status = write_as(role, canary)
             hopped = write_hopped()
-            _s, after = owner_state()
+            o_status, after = owner_state()
             changed = after == canary
+            transferred = False
+            if not changed and (o_status not in (200, 201)
+                                or after is None):
+                # Ownership-transfer shape (found on Juice Shop
+                # 20.5.0, Dec 21 matrix leg C): the write handler
+                # stamps the writer as the object's owner, so the
+                # owner-scoped re-read now denies the real owner and
+                # "state unchanged" would be a false suspected. The
+                # canary is unique to this attempt: if the writer's
+                # own re-read shows it, the write landed. A denied
+                # write leaves the canary nowhere, so this cannot
+                # manufacture a confirmation.
+                _ws, _t, w_payload, _e = self.request(
+                    role, "GET", read_path)
+                if _json_path(w_payload, state_path) == canary:
+                    changed = True
+                    transferred = True
             write_as("owner", original)  # restore before next attempt
-            return status, changed, hopped
+            return status, changed, hopped, transferred
 
-        a_status, a_changed, a_hopped = non_owner_attempt(
-            "attacker", attack_canary)
-        b_status, b_changed, b_hopped = non_owner_attempt(
-            "bystander", bystander_canary)
+        a_status, a_changed, a_hopped, a_transferred = \
+            non_owner_attempt("attacker", attack_canary)
+        b_status, b_changed, b_hopped, b_transferred = \
+            non_owner_attempt("bystander", bystander_canary)
         if a_hopped or b_hopped:
             write_as("owner", original)
             _s, after_restore = owner_state()
@@ -646,11 +663,14 @@ class _Runner:
         restore_note = (f"restore -> {r_status} "
                         f"({'verified' if restored else 'FAILED: state DIRTY, reset sandbox'})")
         if a_changed and b_changed:
+            where = ("each canary in writer re-read after ownership "
+                     "transfer (owner re-read denied)"
+                     if a_transferred and b_transferred else
+                     "each canary in owner re-read")
             return "confirmed", (
                 f"owner control write verified; attacker AND bystander "
                 f"(two unrelated non-owners) {cell['method']} {path} "
-                f"-> {a_status}/{b_status}, each canary in owner "
-                f"re-read; {restore_note}")
+                f"-> {a_status}/{b_status}, {where}; {restore_note}")
         if a_changed != b_changed:
             who = "attacker" if a_changed else "bystander"
             return "suspected", (
@@ -722,6 +742,8 @@ class _Runner:
 def _reason_code(state, why):
     """Machine-readable adjudication reason (Claude round 9): the
     suspected bucket must be measurable by cause, not a prose pile."""
+    if state == "confirmed" and "ownership transfer" in why:
+        return "two-nonowners-agree-ownership-transfer"
     if state == "confirmed":
         return "two-nonowners-agree-leak"
     if state == "clean":

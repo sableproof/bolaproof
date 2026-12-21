@@ -27,13 +27,17 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEGS = [("A stock", "evidence.json"),
+LEGS = [("A stock (current engine, Dec 21)", "evidence-stock-current.json"),
         ("B basket-fixed fork (fixture)", "evidence-fixed.json"),
         ("C broken-clean-cell fork (fixture)", "evidence-broken.json")]
-# RESULTS.md, 13 Dec authenticated run: 2 confirmed, 1 public-exposure,
-# 2 clean, 1 suspected, 1 not-tested, of 7.
-STOCK_EXPECTED = {"confirmed": 2, "public-exposure": 1, "clean": 2,
-                  "suspected": 1, "not-tested": 1}
+# Dec 21 current-engine stock rerun: 3 confirmed (basket-read,
+# address-write via ownership transfer, complaint-list),
+# 1 public-exposure, 2 clean, 1 not-tested, of 7. The Dec 13
+# two-account evidence.json (2/1/2/1/1) stays as historical record;
+# address-write moved suspected->confirmed by the round-11
+# ownership-transfer adjudication, mechanism in RESULTS.md.
+STOCK_EXPECTED = {"confirmed": 3, "public-exposure": 1, "clean": 2,
+                  "not-tested": 1}
 FLIPS = {"B": {"basket-read": ("confirmed", "clean")},
          "C": {"address-read": ("clean", "confirmed")}}
 

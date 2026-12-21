@@ -1,5 +1,25 @@
 # Changelog
 
+## v16.13.0 (Dec 21, 2026) — Juice Shop matrix legs B/C + ownership-transfer adjudication (round 11)
+
+- Three-build differential matrix DONE locally (file-quota headroom
+  recovered, lean extraction, fresh DB per leg): leg B flips only
+  basket-read confirmed->clean; leg C flips only address-read
+  clean->confirmed; matrix.py --check exit 0. Stock rerun under
+  the current three-account engine: 3 confirmed, 1 public-exposure,
+  2 clean, 1 not-tested of 7.
+- Deviation found by the matrix and fixed: leg C initially flipped
+  address-write too. Mechanism verified in Juice Shop source —
+  PUT /api/Addresss/:id stamps the writer as owner
+  (appendUserId + generic update), so the owner-scoped re-read
+  denied the real owner and stock read suspected. Engine now
+  checks the writer's re-read for the unique attempt canary when
+  the owner re-read is denied (reason
+  two-nonowners-agree-ownership-transfer); denied writes and
+  canary-absent transfers never confirm (sabotage tests).
+- 5 new tests. Fixture patches remain hand-applied test fixtures,
+  never generated fixes. Dec 13 counts stay historical.
+
 ## v16.12.0 (Dec 20, 2026) — renamed AegisOps → BolaProof
 
 - Name collision with an unrelated AegisOps project; renamed across

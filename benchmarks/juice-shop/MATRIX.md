@@ -12,8 +12,8 @@ BolaProof-generated fixes and must never be pitched as such.
 | leg | build | status |
 |---|---|---|
 | A | stock Juice Shop 20.5.0 | **DONE 13 Dec** — 2 confirmed, 1 public-exposure, 2 clean, 1 suspected, 1 not-tested of 7, each cell ×2 with controls (RESULTS.md, evidence.json) |
-| B | basket-fixed fork: ownership check added to basket fetch-by-id | NOT RUN |
-| C | broken-clean-cell fork: owner scoping removed from address read | NOT RUN |
+| B | basket-fixed fork: ownership check added to basket fetch-by-id | **DONE 21 Dec** — only basket-read flipped confirmed->clean |
+| C | broken-clean-cell fork: owner scoping removed from address read | **DONE 21 Dec** — only address-read flipped clean->confirmed (after round-11 ownership-transfer fix; deviation + mechanism in RESULTS.md) |
 
 Pre-registered expectations (in matrix.py, before B/C run):
 B flips only basket-read confirmed→clean; C flips only address-read

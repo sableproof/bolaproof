@@ -7,7 +7,7 @@ pre-run (1c7fbfd). Seeded recall n=40 done — stop expanding it
 (Claude round 8); no new probes/classes before freeze.
 
 Next, biggest lever first:
-1. Juice Shop three-build matrix legs B/C: stock DONE Dec 13;
+1. Juice Shop three-build matrix legs B/C: DONE Dec 21 (round 11, local run, matrix --check exit 0; ownership-transfer engine fix found by leg C deviation). Historical note: stock DONE Dec 13;
    fixture patches ready in benchmarks/juice-shop/fixtures/;
    Dec 16+20 blocked by VM file quota (EDQUOT hit again Dec 20
    during round 10 doc edits) + Mac unreachable. Claude round 10

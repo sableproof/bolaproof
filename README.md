@@ -96,8 +96,7 @@ supplied, in a sandbox, with an owner control and a state re-read.
 In the profile engine it additionally requires two unrelated
 non-owner accounts (attacker + bystander) to agree — an
 attacker-only leak may be an explicit share, so it is suspected,
-and clean means both non-owners were denied (added Dec 18; the
-Dec 13 Juice Shop counts below predate it and are not retro-claimed).
+and clean means both non-owners were denied (added Dec 18; Juice Shop rerun under it Dec 21, see table).
 Anything else is suspected / clean / not-tested. Full claims ledger:
 `python3 -m bolaproof verify` (local checks PASS/FAIL; frozen-artifact
 rows marked NOT-RERUN with hashes).
@@ -114,7 +113,7 @@ Full methodology and raw hashes: [BENCHMARK.md](BENCHMARK.md),
 | Seeded recall (12 zero-candidate repos, Dec 12) | idiom auth names **0/4 surfaced before fix, 3/4 after** (dev set), canonical 4/4; ownership-removal plants 0/12 plantable. Seeded, not real-world recall. [benchmarks/seeded-recall/RESULTS.md](benchmarks/seeded-recall/RESULTS.md) |
 | Suppression re-audit (14 items, post-freeze) | **1/14 false negative found and rule fixed**: user-level role no longer demotes; only admin/internal-only does |
 | Real-repo boot measurement (10 repos, Dec 12) | booted 1/10, authenticated 0/10, 20 candidates, **0 confirmed** — confirmation rate on real apps still unmeasured. [benchmarks/real-repos/RESULTS.md](benchmarks/real-repos/RESULTS.md) |
-| Juice Shop authenticated BOLA (Dec 13, dev set) | **2 confirmed** (basket read, complaint list), 1 public-exposure (recycle, anonymous-visible), 2 clean, 1 suspected, 1 not-tested, of 7 pre-registered cells (each cell run twice = 14 cell-runs, verdict per cell; counts, never a rate) with owner + attacker-positive controls, produced by the v16.8 two-account engine — the v16.10 bystander rule has not been rerun on it yet; expected verdicts committed before first run (cells chosen by us from Juice Shop's public challenge set, so pre-registration proves no post-hoc cell picking, not blindness). First confirmation on a real third-party app; counts, not rates. [benchmarks/juice-shop/RESULTS.md](benchmarks/juice-shop/RESULTS.md) |
+| Juice Shop authenticated BOLA (Dec 21, dev set, current engine) | **3 confirmed** (basket read, address write via ownership transfer, complaint list), 1 public-exposure (recycle, anonymous-visible), 2 clean, 1 not-tested, of 7 pre-registered cells (each cell run twice, counts never a rate), three accounts (owner/attacker/bystander must agree). Three-build differential matrix DONE Dec 21: basket-fixed fork flips only basket-read confirmed->clean, broken fork flips only address-read clean->confirmed, no other cell moved (`matrix.py --check` exit 0). Dec 13 two-account counts (2 confirmed, 1 suspected) are the historical record; address-write suspected->confirmed is the round-11 ownership-transfer adjudication fix, mechanism in RESULTS.md. Cells chosen by us from Juice Shop's public challenge set — pre-registration proves no post-hoc cell picking, not blindness. [benchmarks/juice-shop/RESULTS.md](benchmarks/juice-shop/RESULTS.md) |
 | Weak apps (local, active; self-selected, not held out; **earlier detector era**, not the current confirmation engine) | recall 85.5% (236/276), precision 99.6%, 8 intentionally vulnerable apps we did not build — misses ~1 in 7 seeded issues. Historical detector number; the confirmation engine's real-repo record is the 0-confirmed row above |
 | Demo estate | 67 findings with OSV data; 63 without (5 OSV advisories close by upgrading packages, shown open, never hidden) |
 

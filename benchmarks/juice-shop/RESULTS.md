@@ -73,3 +73,34 @@ Expected verdicts were not changed after any run. Extraction
 completed by deleting frontend/src and node_modules *.map/*.md
 (runtime-irrelevant) to fit VM file quota; server booted
 loopback :3100, stopped after the run.
+
+## Three-build matrix — DONE (21 Dec 2026, round 11)
+
+Legs B/C ran locally (VM file-quota headroom recovered: >=14,000
+files probed; lean extraction 11,784 files, md5-verified tgz
+unchanged). Same extracted tree sequentially, fresh sqlite per leg,
+fixture patches applied verbatim (patch files lack hunk line
+numbers, so applied by exact-string insertion, syntax-checked).
+
+Deviation found and fixed first: leg C flipped TWO cells
+(address-read clean->confirmed as pre-registered, plus
+address-write suspected->confirmed). A/B/A reruns proved the GET
+fixture caused the write flip. Mechanism, verified in source:
+PUT /api/Addresss/:id runs appendUserId() then a generic finale
+update by id, so a non-owner write stamps the writer as owner;
+the owner-scoped re-read then denies the real owner, and the
+engine read "state unchanged" = suspected on stock. That was an
+engine false-suspected, not a fixture side effect. Round 11 fix:
+when the owner re-read is denied after a non-owner write, check
+the writer's own re-read for the unique attempt canary
+(reason two-nonowners-agree-ownership-transfer); sabotage tests
+pin denied-write=clean and canary-absent=never-confirmed.
+
+All three legs rerun with the fixed engine (evidence-*.json,
+matrix.py --check exit 0): stock 3 confirmed (basket-read,
+address-write, complaint-list), 1 public-exposure, 2 clean,
+1 not-tested of 7; leg B flips only basket-read confirmed->clean;
+leg C flips only address-read clean->confirmed. No other cell
+moved in either direction. Dec 13 counts remain the historical
+two-account record; address-write suspected->confirmed is the
+round-11 adjudication change, not a Juice Shop change.

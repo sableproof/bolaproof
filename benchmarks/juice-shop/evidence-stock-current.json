@@ -1,0 +1,1212 @@
+{
+  "base_url": "http://127.0.0.1:3210",
+  "cells": [
+    {
+      "evidence": "run1: owner control ok; attacker AND bystander (two unrelated non-owners) GET /rest/basket/6 -> 200/200 with owner marker; anonymous blocked (401); run2: owner control ok; attacker AND bystander (two unrelated non-owners) GET /rest/basket/6 -> 200/200 with owner marker; anonymous blocked (401)",
+      "kind": "object",
+      "method": "GET",
+      "name": "basket-read",
+      "path": "/rest/basket/6",
+      "reason": "two-nonowners-agree-leak",
+      "runs": [
+        {
+          "evidence": "owner control ok; attacker AND bystander (two unrelated non-owners) GET /rest/basket/6 -> 200/200 with owner marker; anonymous blocked (401)",
+          "reason": "two-nonowners-agree-leak",
+          "state": "confirmed"
+        },
+        {
+          "evidence": "owner control ok; attacker AND bystander (two unrelated non-owners) GET /rest/basket/6 -> 200/200 with owner marker; anonymous blocked (401)",
+          "reason": "two-nonowners-agree-leak",
+          "state": "confirmed"
+        }
+      ],
+      "state": "confirmed"
+    },
+    {
+      "evidence": "run1: owner control ok; attacker -> 400 and bystander -> 400, owner marker absent for both non-owners; run2: owner control ok; attacker -> 400 and bystander -> 400, owner marker absent for both non-owners",
+      "kind": "object",
+      "method": "GET",
+      "name": "address-read",
+      "path": "/api/Addresss/7",
+      "reason": "two-nonowners-agree-denied",
+      "runs": [
+        {
+          "evidence": "owner control ok; attacker -> 400 and bystander -> 400, owner marker absent for both non-owners",
+          "reason": "two-nonowners-agree-denied",
+          "state": "clean"
+        },
+        {
+          "evidence": "owner control ok; attacker -> 400 and bystander -> 400, owner marker absent for both non-owners",
+          "reason": "two-nonowners-agree-denied",
+          "state": "clean"
+        }
+      ],
+      "state": "clean"
+    },
+    {
+      "evidence": "run1: owner control write verified; attacker AND bystander (two unrelated non-owners) PUT /api/Addresss/7 -> 200/200, each canary in writer re-read after ownership transfer (owner re-read denied); restore -> 200 (verified); run2: owner control write verified; attacker AND bystander (two unrelated non-owners) PUT /api/Addresss/7 -> 200/200, each canary in writer re-read after ownership transfer (owner re-read denied); restore -> 200 (verified)",
+      "kind": "object",
+      "method": "PUT",
+      "name": "address-write",
+      "path": "/api/Addresss/7",
+      "reason": "two-nonowners-agree-ownership-transfer",
+      "runs": [
+        {
+          "evidence": "owner control write verified; attacker AND bystander (two unrelated non-owners) PUT /api/Addresss/7 -> 200/200, each canary in writer re-read after ownership transfer (owner re-read denied); restore -> 200 (verified)",
+          "reason": "two-nonowners-agree-ownership-transfer",
+          "state": "confirmed"
+        },
+        {
+          "evidence": "owner control write verified; attacker AND bystander (two unrelated non-owners) PUT /api/Addresss/7 -> 200/200, each canary in writer re-read after ownership transfer (owner re-read denied); restore -> 200 (verified)",
+          "reason": "two-nonowners-agree-ownership-transfer",
+          "state": "confirmed"
+        }
+      ],
+      "state": "confirmed"
+    },
+    {
+      "evidence": "run1: owner control ok; attacker AND bystander (two unrelated non-owners) GET /api/Complaints -> 200/200 with owner marker; anonymous blocked (401); run2: owner control ok; attacker AND bystander (two unrelated non-owners) GET /api/Complaints -> 200/200 with owner marker; anonymous blocked (401)",
+      "kind": "object",
+      "method": "GET",
+      "name": "complaint-list",
+      "path": "/api/Complaints",
+      "reason": "two-nonowners-agree-leak",
+      "runs": [
+        {
+          "evidence": "owner control ok; attacker AND bystander (two unrelated non-owners) GET /api/Complaints -> 200/200 with owner marker; anonymous blocked (401)",
+          "reason": "two-nonowners-agree-leak",
+          "state": "confirmed"
+        },
+        {
+          "evidence": "owner control ok; attacker AND bystander (two unrelated non-owners) GET /api/Complaints -> 200/200 with owner marker; anonymous blocked (401)",
+          "reason": "two-nonowners-agree-leak",
+          "state": "confirmed"
+        }
+      ],
+      "state": "confirmed"
+    },
+    {
+      "evidence": "run1: owner control ok; attacker and ANONYMOUS both see owner marker at /api/Recycles/10; public-by-design exposure, not BOLA; run2: owner control ok; attacker and ANONYMOUS both see owner marker at /api/Recycles/10; public-by-design exposure, not BOLA",
+      "kind": "object",
+      "method": "GET",
+      "name": "recycle-read",
+      "path": "/api/Recycles/10",
+      "reason": "anonymous-visible",
+      "runs": [
+        {
+          "evidence": "owner control ok; attacker and ANONYMOUS both see owner marker at /api/Recycles/10; public-by-design exposure, not BOLA",
+          "reason": "anonymous-visible",
+          "state": "public-exposure"
+        },
+        {
+          "evidence": "owner control ok; attacker and ANONYMOUS both see owner marker at /api/Recycles/10; public-by-design exposure, not BOLA",
+          "reason": "anonymous-visible",
+          "state": "public-exposure"
+        }
+      ],
+      "state": "public-exposure"
+    },
+    {
+      "evidence": "run1: owner control ok; attacker -> 200 and bystander -> 200, owner marker absent for both non-owners; run2: owner control ok; attacker -> 200 and bystander -> 200, owner marker absent for both non-owners",
+      "kind": "isolation",
+      "method": "GET",
+      "name": "wallet-isolation",
+      "path": "/rest/wallet/balance",
+      "reason": "two-nonowners-agree-denied",
+      "runs": [
+        {
+          "evidence": "owner control ok; attacker -> 200 and bystander -> 200, owner marker absent for both non-owners",
+          "reason": "two-nonowners-agree-denied",
+          "state": "clean"
+        },
+        {
+          "evidence": "owner control ok; attacker -> 200 and bystander -> 200, owner marker absent for both non-owners",
+          "reason": "two-nonowners-agree-denied",
+          "state": "clean"
+        }
+      ],
+      "state": "clean"
+    },
+    {
+      "evidence": "run1: owner control GET /rest/order-history -> 200, marker=False; run2: owner control GET /rest/order-history -> 200, marker=False",
+      "kind": "isolation",
+      "method": "GET",
+      "name": "order-history-isolation",
+      "path": "/rest/order-history",
+      "reason": "not-tested",
+      "runs": [
+        {
+          "evidence": "owner control GET /rest/order-history -> 200, marker=False",
+          "reason": "not-tested",
+          "state": "not-tested"
+        },
+        {
+          "evidence": "owner control GET /rest/order-history -> 200, marker=False",
+          "reason": "not-tested",
+          "state": "not-tested"
+        }
+      ],
+      "state": "not-tested"
+    }
+  ],
+  "evidence_sha256": "06c3ae6d373224b7ae121d608d4cb62c787cf4e2799ddaff49413494219794ab",
+  "profile": "owasp-juice-shop-v20.5.0",
+  "requests": [
+    {
+      "body_len": 331,
+      "body_sha256": "d9d0db24a3e8b81f",
+      "method": "POST",
+      "path": "/api/Users",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 201
+    },
+    {
+      "body_len": 847,
+      "body_sha256": "ab0a4f3f6f0eab36",
+      "method": "POST",
+      "path": "/rest/user/login",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 152,
+      "body_sha256": "152232b915052bfe",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 334,
+      "body_sha256": "678020d9824c55bf",
+      "method": "POST",
+      "path": "/api/Users",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 201
+    },
+    {
+      "body_len": 854,
+      "body_sha256": "aab64dc9046b50f6",
+      "method": "POST",
+      "path": "/rest/user/login",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 335,
+      "body_sha256": "361fc55ac532815a",
+      "method": "POST",
+      "path": "/api/Users",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 201
+    },
+    {
+      "body_len": 857,
+      "body_sha256": "f0fb1578ffc5f71e",
+      "method": "POST",
+      "path": "/rest/user/login",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "f2cee819423bd352",
+      "method": "POST",
+      "path": "/api/Addresss",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 201
+    },
+    {
+      "body_len": 178,
+      "body_sha256": "fee252a921e3ed25",
+      "method": "POST",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 201
+    },
+    {
+      "body_len": 187,
+      "body_sha256": "828304181aafb6dd",
+      "method": "POST",
+      "path": "/api/Recycles",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 201
+    },
+    {
+      "body_len": 211,
+      "body_sha256": "58706bfc17eaf0c1",
+      "method": "POST",
+      "path": "/api/Cards",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 201
+    },
+    {
+      "body_len": 33,
+      "body_sha256": "e889fcc74915d0df",
+      "method": "PUT",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 301,
+      "body_sha256": "628b3cbf376b0f49",
+      "method": "POST",
+      "path": "/api/Addresss",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 201
+    },
+    {
+      "body_len": 187,
+      "body_sha256": "b81bda7b89e23a4f",
+      "method": "POST",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 201
+    },
+    {
+      "body_len": 187,
+      "body_sha256": "2aa374ad373583e4",
+      "method": "POST",
+      "path": "/api/Recycles",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 201
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "ea94599a9a588e9c",
+      "method": "GET",
+      "path": "/rest/basket/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 972,
+      "body_sha256": "75f50e0265066064",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 401
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "ea94599a9a588e9c",
+      "method": "GET",
+      "path": "/rest/basket/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 972,
+      "body_sha256": "75f50e0265066064",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 401
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 154,
+      "body_sha256": "0686e6691bc5cf7e",
+      "method": "GET",
+      "path": "/rest/basket/6",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "195029368548aadb",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 301,
+      "body_sha256": "b89ceb2f2247bff3",
+      "method": "GET",
+      "path": "/api/Addresss/8",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 400
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 400
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "195029368548aadb",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 301,
+      "body_sha256": "b89ceb2f2247bff3",
+      "method": "GET",
+      "path": "/api/Addresss/8",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 400
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 400
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "195029368548aadb",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "195029368548aadb",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 291,
+      "body_sha256": "54b59361fbe0f02d",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 291,
+      "body_sha256": "54b59361fbe0f02d",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5cddbac852a11013",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "844255b1502f4bbe",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 400
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "844255b1502f4bbe",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "42a82f605e391c8c",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 295,
+      "body_sha256": "8598f9ed929d22cf",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 400
+    },
+    {
+      "body_len": 295,
+      "body_sha256": "8598f9ed929d22cf",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5889f444e6933f9f",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5889f444e6933f9f",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5889f444e6933f9f",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5889f444e6933f9f",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "5889f444e6933f9f",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 291,
+      "body_sha256": "2460118bc573237a",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 291,
+      "body_sha256": "2460118bc573237a",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "cfb2d87020d9898a",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "1e8d3ca5970d4bf6",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 400
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "1e8d3ca5970d4bf6",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "0e8751d86026f8f7",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 295,
+      "body_sha256": "268de529f3d83f96",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 56,
+      "body_sha256": "1ea36ec40fade46d",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 400
+    },
+    {
+      "body_len": 295,
+      "body_sha256": "268de529f3d83f96",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "451e7bc47a69b6a4",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "451e7bc47a69b6a4",
+      "method": "PUT",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 292,
+      "body_sha256": "451e7bc47a69b6a4",
+      "method": "GET",
+      "path": "/api/Addresss/7",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 972,
+      "body_sha256": "75f50e0265066064",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 401
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 972,
+      "body_sha256": "75f50e0265066064",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 401
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 530,
+      "body_sha256": "17c6dd209718d657",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/api/Complaints",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "ce83501f37c01ac2",
+      "method": "GET",
+      "path": "/api/Recycles/11",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "ce83501f37c01ac2",
+      "method": "GET",
+      "path": "/api/Recycles/11",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 189,
+      "body_sha256": "4c1b84cee0e382db",
+      "method": "GET",
+      "path": "/api/Recycles/10",
+      "redirect_chain": [],
+      "role": "anonymous",
+      "session_live_before": null,
+      "status": 200
+    },
+    {
+      "body_len": 33,
+      "body_sha256": "e889fcc74915d0df",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 33,
+      "body_sha256": "e889fcc74915d0df",
+      "marker_present": true,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 155,
+      "body_sha256": "57c59a92be6b4089",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "attacker",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "attacker",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 156,
+      "body_sha256": "70897684125dbd03",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "bystander",
+      "status": 200
+    },
+    {
+      "body_len": 29,
+      "body_sha256": "41f61e36617e1557",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/wallet/balance",
+      "redirect_chain": [],
+      "role": "bystander",
+      "session_live_before": true,
+      "status": 200
+    },
+    {
+      "body_len": 30,
+      "body_sha256": "20bc1392a17b383b",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/order-history",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
+      "body_len": 30,
+      "body_sha256": "20bc1392a17b383b",
+      "marker_present": false,
+      "method": "GET",
+      "path": "/rest/order-history",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    }
+  ],
+  "sandbox": true,
+  "seed_errors": {},
+  "setup_error": "",
+  "summary": {
+    "clean": 2,
+    "confirmed": 3,
+    "not-tested": 1,
+    "public-exposure": 1,
+    "suspected": 0,
+    "total": 7
+  }
+}
