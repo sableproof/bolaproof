@@ -7,6 +7,11 @@ pre-run (1c7fbfd). Seeded recall n=40 done — stop expanding it
 (Claude round 8); no new probes/classes before freeze.
 
 Next, biggest lever first:
+0. Claude round 11 (Dec 21): surface bounded AI step up front
+   (orchestrator planner/model adapter exists v16.9 — lead README/
+   demo with AI-proposes-code-decides + matrix flips; cut by
+   Dec 23, video Dec 24). No multi-agent theatre, no new targets
+   before Dec 25.
 1. Juice Shop three-build matrix legs B/C: DONE Dec 21 (round 11, local run, matrix --check exit 0; ownership-transfer engine fix found by leg C deviation). Historical note: stock DONE Dec 13;
    fixture patches ready in benchmarks/juice-shop/fixtures/;
    Dec 16+20 blocked by VM file quota (EDQUOT hit again Dec 20

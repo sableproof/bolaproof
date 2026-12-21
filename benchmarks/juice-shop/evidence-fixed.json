@@ -149,12 +149,12 @@
       "state": "not-tested"
     }
   ],
-  "evidence_sha256": "ff250375b1a9ccde5afcce281b01d666de7226738712e6f27618be65a64e456a",
+  "evidence_sha256": "4b3197c44cb13a4021b38eed703a9bfd1e1fbabf8e21263cbec82a4ee4314c45",
   "profile": "owasp-juice-shop-v20.5.0",
   "requests": [
     {
       "body_len": 331,
-      "body_sha256": "39578717d15185b6",
+      "body_sha256": "2f5d57e5a1e003ad",
       "method": "POST",
       "path": "/api/Users",
       "redirect_chain": [],
@@ -163,7 +163,7 @@
     },
     {
       "body_len": 847,
-      "body_sha256": "8cd3d211a137052d",
+      "body_sha256": "e3f9f240ba1e3a18",
       "method": "POST",
       "path": "/rest/user/login",
       "redirect_chain": [],
@@ -172,7 +172,7 @@
     },
     {
       "body_len": 152,
-      "body_sha256": "077ac7676934d904",
+      "body_sha256": "35dca3dc8c1652f6",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -181,7 +181,7 @@
     },
     {
       "body_len": 334,
-      "body_sha256": "e8b8eded7ddec0a5",
+      "body_sha256": "2f12cb50ac9d3b36",
       "method": "POST",
       "path": "/api/Users",
       "redirect_chain": [],
@@ -190,7 +190,7 @@
     },
     {
       "body_len": 854,
-      "body_sha256": "dd1f8604d8597894",
+      "body_sha256": "d023377023c547b1",
       "method": "POST",
       "path": "/rest/user/login",
       "redirect_chain": [],
@@ -199,7 +199,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -208,7 +208,7 @@
     },
     {
       "body_len": 335,
-      "body_sha256": "946e691a69609290",
+      "body_sha256": "fb4905d20517064c",
       "method": "POST",
       "path": "/api/Users",
       "redirect_chain": [],
@@ -217,7 +217,7 @@
     },
     {
       "body_len": 857,
-      "body_sha256": "5c57da7a83a4d088",
+      "body_sha256": "5bcc957601e023fe",
       "method": "POST",
       "path": "/rest/user/login",
       "redirect_chain": [],
@@ -226,7 +226,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -235,7 +235,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "c0955bb9ecbee094",
+      "body_sha256": "13e2580362804c84",
       "method": "POST",
       "path": "/api/Addresss",
       "redirect_chain": [],
@@ -244,7 +244,7 @@
     },
     {
       "body_len": 178,
-      "body_sha256": "1ca8090e10787731",
+      "body_sha256": "b9fd43cea1926120",
       "method": "POST",
       "path": "/api/Complaints",
       "redirect_chain": [],
@@ -253,7 +253,7 @@
     },
     {
       "body_len": 187,
-      "body_sha256": "efd3b1d95d3b99cf",
+      "body_sha256": "59ca67fab9c0d132",
       "method": "POST",
       "path": "/api/Recycles",
       "redirect_chain": [],
@@ -262,7 +262,7 @@
     },
     {
       "body_len": 211,
-      "body_sha256": "548a090f8a3fc9f7",
+      "body_sha256": "68c8f4bf1052d3db",
       "method": "POST",
       "path": "/api/Cards",
       "redirect_chain": [],
@@ -280,7 +280,7 @@
     },
     {
       "body_len": 301,
-      "body_sha256": "c0d09b0d81c4abab",
+      "body_sha256": "462d8a10e56967bf",
       "method": "POST",
       "path": "/api/Addresss",
       "redirect_chain": [],
@@ -289,7 +289,7 @@
     },
     {
       "body_len": 187,
-      "body_sha256": "e19d245c90c22dcf",
+      "body_sha256": "107712b3687a85ac",
       "method": "POST",
       "path": "/api/Complaints",
       "redirect_chain": [],
@@ -298,7 +298,7 @@
     },
     {
       "body_len": 187,
-      "body_sha256": "4f7804e5b1eab938",
+      "body_sha256": "1487f4ed6b5414a5",
       "method": "POST",
       "path": "/api/Recycles",
       "redirect_chain": [],
@@ -307,7 +307,7 @@
     },
     {
       "body_len": 154,
-      "body_sha256": "5abf6fedfade5f66",
+      "body_sha256": "e5227d4137416848",
       "method": "GET",
       "path": "/rest/basket/6",
       "redirect_chain": [],
@@ -316,7 +316,7 @@
     },
     {
       "body_len": 154,
-      "body_sha256": "375f996c2a76396f",
+      "body_sha256": "32e7fff0c2cf36a2",
       "method": "GET",
       "path": "/rest/basket/7",
       "redirect_chain": [],
@@ -325,7 +325,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -344,7 +344,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -363,7 +363,7 @@
     },
     {
       "body_len": 154,
-      "body_sha256": "5abf6fedfade5f66",
+      "body_sha256": "e5227d4137416848",
       "method": "GET",
       "path": "/rest/basket/6",
       "redirect_chain": [],
@@ -372,7 +372,7 @@
     },
     {
       "body_len": 154,
-      "body_sha256": "375f996c2a76396f",
+      "body_sha256": "32e7fff0c2cf36a2",
       "method": "GET",
       "path": "/rest/basket/7",
       "redirect_chain": [],
@@ -381,7 +381,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -400,7 +400,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -419,7 +419,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "8326c390550b73a5",
+      "body_sha256": "40252b2a9d0507fd",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Addresss/7",
@@ -429,7 +429,7 @@
     },
     {
       "body_len": 301,
-      "body_sha256": "75bc211d4d6ee1fa",
+      "body_sha256": "62af937e9b993b95",
       "method": "GET",
       "path": "/api/Addresss/8",
       "redirect_chain": [],
@@ -438,7 +438,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -458,7 +458,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -478,7 +478,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "8326c390550b73a5",
+      "body_sha256": "40252b2a9d0507fd",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Addresss/7",
@@ -488,7 +488,7 @@
     },
     {
       "body_len": 301,
-      "body_sha256": "75bc211d4d6ee1fa",
+      "body_sha256": "62af937e9b993b95",
       "method": "GET",
       "path": "/api/Addresss/8",
       "redirect_chain": [],
@@ -497,7 +497,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -517,7 +517,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -537,7 +537,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "8326c390550b73a5",
+      "body_sha256": "40252b2a9d0507fd",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -546,7 +546,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "8326c390550b73a5",
+      "body_sha256": "40252b2a9d0507fd",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -555,7 +555,7 @@
     },
     {
       "body_len": 291,
-      "body_sha256": "b2bf315c9ca75f87",
+      "body_sha256": "e6fafc06a6f95528",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -564,7 +564,7 @@
     },
     {
       "body_len": 291,
-      "body_sha256": "b2bf315c9ca75f87",
+      "body_sha256": "e6fafc06a6f95528",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -573,7 +573,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "1116cacc47a4e708",
+      "body_sha256": "f9d06d58741c2c82",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -582,7 +582,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "800852e2d9aa7469",
+      "body_sha256": "c96490126820b101",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -600,7 +600,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "800852e2d9aa7469",
+      "body_sha256": "c96490126820b101",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -608,8 +608,17 @@
       "status": 200
     },
     {
+      "body_len": 152,
+      "body_sha256": "35dca3dc8c1652f6",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
       "body_len": 292,
-      "body_sha256": "480f49d70ac75e1a",
+      "body_sha256": "48085acedf3ca352",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -618,7 +627,7 @@
     },
     {
       "body_len": 295,
-      "body_sha256": "229d78682048e945",
+      "body_sha256": "31d1699b8b739998",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -636,7 +645,7 @@
     },
     {
       "body_len": 295,
-      "body_sha256": "229d78682048e945",
+      "body_sha256": "31d1699b8b739998",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -644,8 +653,17 @@
       "status": 200
     },
     {
+      "body_len": 152,
+      "body_sha256": "35dca3dc8c1652f6",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
       "body_len": 292,
-      "body_sha256": "2b9162cb37147d3c",
+      "body_sha256": "f6e1a8ac1de60632",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -654,7 +672,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "2b9162cb37147d3c",
+      "body_sha256": "f6e1a8ac1de60632",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -663,7 +681,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "2b9162cb37147d3c",
+      "body_sha256": "f6e1a8ac1de60632",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -672,7 +690,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "2b9162cb37147d3c",
+      "body_sha256": "f6e1a8ac1de60632",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -681,7 +699,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "2b9162cb37147d3c",
+      "body_sha256": "f6e1a8ac1de60632",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -690,7 +708,7 @@
     },
     {
       "body_len": 291,
-      "body_sha256": "107497f489b9537b",
+      "body_sha256": "86681b9a90d7ce6d",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -699,7 +717,7 @@
     },
     {
       "body_len": 291,
-      "body_sha256": "107497f489b9537b",
+      "body_sha256": "86681b9a90d7ce6d",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -708,7 +726,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "bf912aff7cdc8bbe",
+      "body_sha256": "cda1aa5fc6bd8694",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -717,7 +735,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "55791d77a83fb351",
+      "body_sha256": "eb519a52f4ad72ff",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -735,7 +753,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "55791d77a83fb351",
+      "body_sha256": "eb519a52f4ad72ff",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -743,8 +761,17 @@
       "status": 200
     },
     {
+      "body_len": 152,
+      "body_sha256": "35dca3dc8c1652f6",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
       "body_len": 292,
-      "body_sha256": "93db7813c60a3d3a",
+      "body_sha256": "bbc3aa48b131d495",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -753,7 +780,7 @@
     },
     {
       "body_len": 295,
-      "body_sha256": "bac5c74fc41b50c2",
+      "body_sha256": "86095cbe4792d04c",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -771,7 +798,7 @@
     },
     {
       "body_len": 295,
-      "body_sha256": "bac5c74fc41b50c2",
+      "body_sha256": "86095cbe4792d04c",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -779,8 +806,17 @@
       "status": 200
     },
     {
+      "body_len": 152,
+      "body_sha256": "35dca3dc8c1652f6",
+      "method": "GET",
+      "path": "/rest/user/whoami",
+      "redirect_chain": [],
+      "role": "owner",
+      "status": 200
+    },
+    {
       "body_len": 292,
-      "body_sha256": "5e94d35210d08e46",
+      "body_sha256": "dd04c6b476c02f1c",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -789,7 +825,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "5e94d35210d08e46",
+      "body_sha256": "dd04c6b476c02f1c",
       "method": "PUT",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -798,7 +834,7 @@
     },
     {
       "body_len": 292,
-      "body_sha256": "5e94d35210d08e46",
+      "body_sha256": "dd04c6b476c02f1c",
       "method": "GET",
       "path": "/api/Addresss/7",
       "redirect_chain": [],
@@ -807,7 +843,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -817,7 +853,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "method": "GET",
       "path": "/api/Complaints",
       "redirect_chain": [],
@@ -826,7 +862,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -835,7 +871,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -857,7 +893,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -866,7 +902,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -877,7 +913,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -887,7 +923,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "method": "GET",
       "path": "/api/Complaints",
       "redirect_chain": [],
@@ -896,7 +932,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -905,7 +941,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -927,7 +963,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -936,7 +972,7 @@
     },
     {
       "body_len": 530,
-      "body_sha256": "524602e6857161ff",
+      "body_sha256": "723e7b2a6a8184e9",
       "marker_present": true,
       "method": "GET",
       "path": "/api/Complaints",
@@ -947,7 +983,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -956,7 +992,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "32445847fe5b94b0",
+      "body_sha256": "62398460cfecc0a7",
       "method": "GET",
       "path": "/api/Recycles/11",
       "redirect_chain": [],
@@ -965,7 +1001,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -974,7 +1010,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -984,7 +1020,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -994,7 +1030,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -1003,7 +1039,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "32445847fe5b94b0",
+      "body_sha256": "62398460cfecc0a7",
       "method": "GET",
       "path": "/api/Recycles/11",
       "redirect_chain": [],
@@ -1012,7 +1048,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -1021,7 +1057,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -1031,7 +1067,7 @@
     },
     {
       "body_len": 189,
-      "body_sha256": "75010a6bd042b505",
+      "body_sha256": "db41c09638f1ea9b",
       "method": "GET",
       "path": "/api/Recycles/10",
       "redirect_chain": [],
@@ -1060,7 +1096,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -1080,7 +1116,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -1119,7 +1155,7 @@
     },
     {
       "body_len": 155,
-      "body_sha256": "7494ee63faadf5cc",
+      "body_sha256": "778d459fd369c00e",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],
@@ -1139,7 +1175,7 @@
     },
     {
       "body_len": 156,
-      "body_sha256": "723a685f8e10d759",
+      "body_sha256": "9cab271cc6c07b98",
       "method": "GET",
       "path": "/rest/user/whoami",
       "redirect_chain": [],

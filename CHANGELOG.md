@@ -17,7 +17,14 @@
   the owner re-read is denied (reason
   two-nonowners-agree-ownership-transfer); denied writes and
   canary-absent transfers never confirm (sabotage tests).
-- 5 new tests. Fixture patches remain hand-applied test fixtures,
+- Claude round 11 review applied same session: transfer
+  confirmation now requires the owner session provably alive
+  (whoami canary; dead-session sabotage test), restore evidence
+  already owner-read-verified. Claude's top move (surface the
+  bounded AI planner step up front; orchestrator model adapter
+  exists since v16.9) queued as next session's lever before the
+  Dec 25 SLAY edit close; multi-agent theatre rejected.
+- 6 new tests. Fixture patches remain hand-applied test fixtures,
   never generated fixes. Dec 13 counts stay historical.
 
 ## v16.12.0 (Dec 20, 2026) — renamed AegisOps → BolaProof

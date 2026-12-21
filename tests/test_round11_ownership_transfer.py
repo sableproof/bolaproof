@@ -78,6 +78,23 @@ class OwnershipTransferTests(unittest.TestCase):
         states = {c["name"]: c["state"] for c in result["cells"]}
         self.assertEqual(states["address-read"], "clean")
 
+    def test_dead_owner_session_never_confirms_transfer(self):
+        # Claude round 11 sabotage: owner session dies mid-run, so
+        # the denied owner re-read proves nothing about transfer.
+        class DeadOwnerApp(TransferApp):
+            def __call__(self, method, url, headers, body):
+                path = url[len("http://127.0.0.1:3000"):]
+                email = self.tokens.get(
+                    (headers or {}).get("Authorization", "")
+                    .replace("Bearer ", ""))
+                if path == "/rest/user/whoami" and email \
+                        and "owner" in email and self.addresses:
+                    import json
+                    return 401, {}, json.dumps({"error": "expired"})
+                return super().__call__(method, url, headers, body)
+        cell = _write_cell(_run(DeadOwnerApp()))
+        self.assertNotEqual(cell["state"], "confirmed")
+
     def test_profile_fixture_is_the_round8_one(self):
         # Guard: this suite adjudicates the same profile shape the
         # Juice Shop matrix uses (PUT + read_path + state_path).

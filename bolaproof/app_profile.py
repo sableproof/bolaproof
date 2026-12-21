@@ -638,7 +638,13 @@ class _Runner:
                 # manufacture a confirmation.
                 _ws, _t, w_payload, _e = self.request(
                     role, "GET", read_path)
-                if _json_path(w_payload, state_path) == canary:
+                # Claude round 11: a dead owner session produces the
+                # same denied owner re-read; transfer confirms only
+                # with the owner session provably alive (whoami
+                # canary). No whoami in profile = unprovable = the
+                # cell stays suspected, never guessed confirmed.
+                if _json_path(w_payload, state_path) == canary \
+                        and self._session_live("owner"):
                     changed = True
                     transferred = True
             write_as("owner", original)  # restore before next attempt
